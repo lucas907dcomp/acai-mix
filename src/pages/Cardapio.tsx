@@ -1,28 +1,31 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Bike, ChevronDown, Minus, MessageCircle, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
+import { Bike, Check, ChevronDown, Copy, MessageCircle, ShoppingBag, Store, Trash2, X } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import {
+  COLUNAS_CARDAPIO,
+  CSS_CARDAPIO,
+  brl,
+  iniciais,
+  tokensDaCor,
+  centavos,
+  juntarLinha,
+  paraBanco,
+  temTamanhos,
+  type ItemCardapio as Item,
+  type Linha,
+} from '@/lib/cardapio'
+import { pixCopiaECola } from '@/lib/pix'
+import { Foto, ItemSheet, Sheet, Stepper } from '@/components/cardapio/Partes'
 
 // Cardápio virtual por loja: /cardapio/<id da loja>. Lê o cardápio e a vitrine
-// do banco; o pedido vira mensagem no WhatsApp da loja, onde a IA confere o
-// preço no código e confirma.
+// do banco; o pedido fecha aqui mesmo (fn_pedido_site recalcula o preço) e cai
+// na tela Delivery do PDV. O WhatsApp da loja avisa o cliente de cada fase.
 
 const DEMO = 'de000000-0000-4000-8000-000000000001'
 const COR_PADRAO = '#5B1A6B'
 const PAGAMENTOS = ['Pix', 'Cartão na entrega', 'Dinheiro'] as const
 
-type Tamanho = { nome: string; preco: number }
-type Item = {
-  id: string
-  secao: string
-  nome: string
-  descricao: string | null
-  tamanhos: Tamanho[]
-  foto_url: string | null
-  acomp_inclusos: number | null
-  acomp_extra: number | null
-  acomp_opcoes: string[] | null
-}
 type Loja = {
   nome: string
   logo_url: string | null
@@ -31,44 +34,7 @@ type Loja = {
   taxa: number
   info: string | null
 }
-type Linha = {
-  chave: string
-  nome: string
-  tamanho: string
-  acomps: string[]
-  obs: string
-  preco: number
-  qtd: number
-}
-
-const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-const centavos = (v: number) => Math.round(v * 100) / 100
-// Mesma conta da Edge Function delivery-agente: extra só acima dos inclusos.
-const precoUnit = (i: Item, t: Tamanho, n: number) =>
-  centavos(t.preco + Math.max(0, n - (i.acomp_inclusos ?? 0)) * Number(i.acomp_extra ?? 0))
-const temTamanhos = (i: Item) => i.tamanhos.length > 1
-const iniciais = (s: string) =>
-  s
-    .split(/\s+/)
-    .filter((p) => p.length > 2)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase()
-
-const CSS = `
-@keyframes cv-sobe { from { transform: translateY(100%) } to { transform: none } }
-@keyframes cv-fade { from { opacity: 0 } to { opacity: 1 } }
-@keyframes cv-entra { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
-@keyframes cv-pulo { 0%,100% { transform: scale(1) } 40% { transform: scale(1.06) } }
-@keyframes cv-boia { 0%,100% { transform: translate(0,0) } 50% { transform: translate(12px,-10px) } }
-.cv-sheet { animation: cv-sobe .32s cubic-bezier(.2,.9,.3,1) }
-.cv-veu { animation: cv-fade .2s ease-out }
-.cv-card { animation: cv-entra .45s ease-out both }
-.cv-pulo { animation: cv-pulo .35s ease-out }
-.cv-boia { animation: cv-boia 9s ease-in-out infinite }
-@media (prefers-reduced-motion: reduce) { .cv-sheet,.cv-veu,.cv-card,.cv-pulo,.cv-boia { animation: none } }
-`
+type Feito = { numero: number; total: number; pagamento: string; pix: string | null }
 
 export default function Cardapio() {
   const { loja: lojaId = DEMO } = useParams()
@@ -78,6 +44,7 @@ export default function Cardapio() {
   const [linhas, setLinhas] = useState<Linha[]>([])
   const [aberto, setAberto] = useState<Item | null>(null)
   const [sacola, setSacola] = useState(false)
+  const [feito, setFeito] = useState<Feito | null>(null)
   const [verInfo, setVerInfo] = useState(false)
   const [secaoAtiva, setSecaoAtiva] = useState('')
   const secoesRef = useRef<Record<string, HTMLElement | null>>({})
@@ -89,7 +56,7 @@ export default function Cardapio() {
       supabase
         .from('delivery_menu')
         .select(
-          'id, secao, nome, descricao, tamanhos, foto_url, acomp_inclusos, acomp_extra, acomp_opcoes'
+          COLUNAS_CARDAPIO
         )
         .eq('location_id', lojaId)
         .order('ordem'),
@@ -137,20 +104,10 @@ export default function Cardapio() {
   const subtotal = centavos(linhas.reduce((s, l) => s + l.preco * l.qtd, 0))
   const qtdTotal = linhas.reduce((s, l) => s + l.qtd, 0)
   const cor = loja?.cor ?? COR_PADRAO
-  const tokens = {
-    '--cor': cor,
-    '--cor-escura': `color-mix(in oklab, ${cor} 70%, black)`,
-    '--cor-clara': `color-mix(in oklab, ${cor} 9%, white)`,
-    '--cor-media': `color-mix(in oklab, ${cor} 22%, white)`,
-  } as CSSProperties
+  const tokens = tokensDaCor(cor)
 
   function adicionar(l: Omit<Linha, 'chave'>) {
-    const chave = [l.nome, l.tamanho, l.acomps.join('+'), l.obs].join('|')
-    setLinhas((a) =>
-      a.some((x) => x.chave === chave)
-        ? a.map((x) => (x.chave === chave ? { ...x, qtd: x.qtd + l.qtd } : x))
-        : [...a, { ...l, chave }]
-    )
+    setLinhas((a) => juntarLinha(a, l))
     setAberto(null)
   }
 
@@ -174,7 +131,7 @@ export default function Cardapio() {
 
   return (
     <div style={tokens} className="min-h-screen bg-[#FAF7FB] pb-32 text-[#2B1630] antialiased">
-      <style>{CSS}</style>
+      <style>{CSS_CARDAPIO}</style>
 
       <header className="relative overflow-hidden bg-[var(--cor-escura)] px-5 pb-16 pt-10 text-white">
         {capa && (
@@ -192,7 +149,7 @@ export default function Cardapio() {
             <img
               src={loja.logo_url}
               alt=""
-              className="h-24 w-24 rounded-full object-cover shadow-2xl ring-4 ring-white/80"
+              className="h-24 w-24 rounded-full bg-white object-contain p-1.5 shadow-2xl ring-4 ring-white/80"
             />
           ) : (
             <div className="grid h-24 w-24 place-items-center rounded-full bg-white text-3xl font-black tracking-tight text-[var(--cor)] shadow-2xl ring-4 ring-white/40">
@@ -203,10 +160,10 @@ export default function Cardapio() {
           <div className="mt-4 flex flex-wrap justify-center gap-2 text-[13px] font-semibold">
             <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 backdrop-blur">
               <Bike className="h-4 w-4" />{' '}
-              {loja.taxa > 0 ? `Entrega ${brl(loja.taxa)}` : 'Entrega grátis'}
+              {loja.taxa > 0 ? `Entrega ${brl(loja.taxa)}` : 'Entrega ou retirada'}
             </span>
             <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 backdrop-blur">
-              <MessageCircle className="h-4 w-4" /> Pedido pelo WhatsApp
+              <MessageCircle className="h-4 w-4" /> Peça por aqui
             </span>
           </div>
         </div>
@@ -307,9 +264,6 @@ export default function Cardapio() {
             </div>
           </section>
         ))}
-        <p className="pb-4 text-center text-xs text-[#A898AE]">
-          Preços conferidos pela loja na confirmação do pedido.
-        </p>
       </main>
 
       {qtdTotal > 0 && !sacola && !aberto && (
@@ -339,295 +293,103 @@ export default function Cardapio() {
       {sacola && (
         <Sacola
           loja={loja}
+          lojaId={lojaId}
           linhas={linhas}
           subtotal={subtotal}
           mudarQtd={mudarQtd}
           onFechar={() => setSacola(false)}
+          onFeito={(f) => {
+            setLinhas([])
+            setSacola(false)
+            setFeito(f)
+          }}
         />
       )}
+      {feito && <Confirmado feito={feito} loja={loja} onFechar={() => setFeito(null)} />}
     </div>
-  )
-}
-
-function Foto({ item, className }: { item: Item; className: string }) {
-  if (item.foto_url)
-    return <img src={item.foto_url} alt="" loading="lazy" className={`${className} object-cover`} />
-  return (
-    <div
-      className={`${className} relative grid place-items-center overflow-hidden bg-[radial-gradient(circle_at_30%_25%,var(--cor-media),var(--cor-clara)_70%)]`}
-    >
-      <span className="absolute -bottom-3 -right-3 h-12 w-12 rounded-full bg-[var(--cor)] opacity-15" />
-      <span className="text-2xl font-black tracking-tight text-[var(--cor)] opacity-80">
-        {iniciais(item.nome) || item.nome[0]}
-      </span>
-    </div>
-  )
-}
-
-function Sheet({
-  onFechar,
-  titulo,
-  children,
-}: {
-  onFechar: () => void
-  titulo: string
-  children: React.ReactNode
-}) {
-  useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onFechar()
-    document.addEventListener('keydown', esc)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', esc)
-      document.body.style.overflow = ''
-    }
-  }, [onFechar])
-  return (
-    <div
-      className="cv-veu fixed inset-0 z-30 flex items-end bg-[#1A0B1E]/50 backdrop-blur-[2px]"
-      onClick={onFechar}
-    >
-      <div
-        role="dialog"
-        aria-label={titulo}
-        onClick={(e) => e.stopPropagation()}
-        className="cv-sheet mx-auto flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-t-[28px] bg-white"
-      >
-        {children}
-      </div>
-    </div>
-  )
-}
-
-function Stepper({
-  qtd,
-  onMenos,
-  onMais,
-  min = 1,
-}: {
-  qtd: number
-  onMenos: () => void
-  onMais: () => void
-  min?: number
-}) {
-  return (
-    <div className="flex items-center gap-1 rounded-full bg-[var(--cor-clara)] p-1">
-      <button
-        onClick={onMenos}
-        disabled={qtd <= min}
-        aria-label="Menos"
-        className="grid h-9 w-9 place-items-center rounded-full bg-white text-[var(--cor)] disabled:opacity-40"
-      >
-        <Minus className="h-4 w-4" />
-      </button>
-      <span className="w-7 text-center font-black">{qtd}</span>
-      <button
-        onClick={onMais}
-        aria-label="Mais"
-        className="grid h-9 w-9 place-items-center rounded-full bg-[var(--cor)] text-white"
-      >
-        <Plus className="h-4 w-4" />
-      </button>
-    </div>
-  )
-}
-
-function ItemSheet({
-  item,
-  onFechar,
-  onAdicionar,
-}: {
-  item: Item
-  onFechar: () => void
-  onAdicionar: (l: Omit<Linha, 'chave'>) => void
-}) {
-  const [tam, setTam] = useState(item.tamanhos[Math.min(1, item.tamanhos.length - 1)])
-  const [acomps, setAcomps] = useState<string[]>([])
-  const [qtd, setQtd] = useState(1)
-  const [obs, setObs] = useState('')
-  const montar = !!item.acomp_opcoes?.length
-  const inclusos = item.acomp_inclusos ?? 0
-  const unit = precoUnit(item, tam, acomps.length)
-
-  return (
-    <Sheet onFechar={onFechar} titulo={item.nome}>
-      <div className="overflow-y-auto">
-        <div className="relative">
-          <Foto item={item} className="h-48 w-full" />
-          <button
-            onClick={onFechar}
-            aria-label="Fechar"
-            className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 shadow"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <div className="space-y-6 p-5">
-          <div>
-            <h2 className="text-2xl font-black tracking-tight">{item.nome}</h2>
-            {item.descricao && (
-              <p className="mt-1 text-[14.5px] leading-snug text-[#7A6882]">{item.descricao}</p>
-            )}
-          </div>
-
-          {temTamanhos(item) && (
-            <fieldset>
-              <legend className="mb-2 text-sm font-extrabold uppercase tracking-wide text-[#9A8AA1]">
-                Tamanho
-              </legend>
-              <div className="grid grid-cols-3 gap-2">
-                {item.tamanhos.map((t) => {
-                  const on = t.nome === tam.nome
-                  return (
-                    <button
-                      key={t.nome}
-                      onClick={() => setTam(t)}
-                      aria-pressed={on}
-                      className={`rounded-2xl border-2 px-2 py-3 text-center transition-all ${
-                        on
-                          ? 'border-[var(--cor)] bg-[var(--cor-clara)] shadow-sm'
-                          : 'border-[#EFE6F1]'
-                      }`}
-                    >
-                      <span className="block text-[13px] font-bold">{t.nome}</span>
-                      <span className="mt-0.5 block text-sm font-black text-[var(--cor)]">
-                        {brl(t.preco)}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            </fieldset>
-          )}
-
-          {montar && (
-            <fieldset>
-              <legend className="mb-2 flex w-full items-baseline justify-between text-sm font-extrabold uppercase tracking-wide text-[#9A8AA1]">
-                Acompanhamentos
-                <span className="text-xs font-semibold normal-case tracking-normal">
-                  {Math.min(acomps.length, inclusos)} de {inclusos} inclusos
-                  {Number(item.acomp_extra) > 0 && ` · extra ${brl(Number(item.acomp_extra))}`}
-                </span>
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {item.acomp_opcoes!.map((a) => {
-                  const on = acomps.includes(a)
-                  const pago = on && acomps.indexOf(a) >= inclusos
-                  return (
-                    <button
-                      key={a}
-                      onClick={() => setAcomps((x) => (on ? x.filter((y) => y !== a) : [...x, a]))}
-                      aria-pressed={on}
-                      className={`rounded-full px-4 py-2 text-sm font-semibold transition-all active:scale-95 ${
-                        on
-                          ? 'bg-[var(--cor)] text-white shadow'
-                          : 'bg-[var(--cor-clara)] text-[#4A3352]'
-                      }`}
-                    >
-                      {a}
-                      {pago && (
-                        <span className="ml-1 opacity-80">+{brl(Number(item.acomp_extra))}</span>
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-            </fieldset>
-          )}
-
-          <label className="block">
-            <span className="mb-2 block text-sm font-extrabold uppercase tracking-wide text-[#9A8AA1]">
-              Alguma observação?
-            </span>
-            <input
-              value={obs}
-              onChange={(e) => setObs(e.target.value.slice(0, 120))}
-              placeholder="Ex.: sem banana, zero açúcar"
-              className="w-full rounded-2xl border-2 border-[#EFE6F1] px-4 py-3 text-[15px] focus:border-[var(--cor)] focus:outline-none"
-            />
-          </label>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-3 border-t border-[#F2EAF3] p-4">
-        <Stepper
-          qtd={qtd}
-          onMenos={() => setQtd((q) => q - 1)}
-          onMais={() => setQtd((q) => q + 1)}
-        />
-        <button
-          onClick={() =>
-            onAdicionar({
-              nome: item.nome,
-              tamanho: temTamanhos(item) ? tam.nome : '',
-              acomps,
-              obs: obs.trim(),
-              preco: unit,
-              qtd,
-            })
-          }
-          className="flex flex-1 items-center justify-between rounded-2xl bg-[var(--cor)] px-5 py-3.5 font-extrabold text-white active:scale-[0.99]"
-        >
-          <span>Adicionar</span>
-          <span>{brl(centavos(unit * qtd))}</span>
-        </button>
-      </div>
-    </Sheet>
   )
 }
 
 function Sacola({
   loja,
+  lojaId,
   linhas,
   subtotal,
   mudarQtd,
   onFechar,
+  onFeito,
 }: {
   loja: Loja
+  lojaId: string
   linhas: Linha[]
   subtotal: number
   mudarQtd: (chave: string, d: number) => void
   onFechar: () => void
+  onFeito: (f: Feito) => void
 }) {
-  const [nome, setNome] = useState('')
-  const [endereco, setEndereco] = useState('')
+  const [nome, setNome] = useState(() => localStorage.getItem('cv-nome') ?? '')
+  const [fone, setFone] = useState(() => localStorage.getItem('cv-fone') ?? '')
+  const [retirada, setRetirada] = useState(false)
+  const [endereco, setEndereco] = useState(() => localStorage.getItem('cv-endereco') ?? '')
   const [pagamento, setPagamento] = useState<(typeof PAGAMENTOS)[number]>('Pix')
   const [troco, setTroco] = useState('')
-  const total = centavos(subtotal + loja.taxa)
-  const pode = linhas.length > 0 && nome.trim() && endereco.trim().length >= 8
+  const [enviando, setEnviando] = useState(false)
+  const [erro, setErro] = useState('')
+  const taxa = retirada ? 0 : loja.taxa
+  const total = centavos(subtotal + taxa)
+  const digitos = fone.replace(/\D/g, '')
+  const falta = !nome.trim()
+    ? 'Preencha seu nome'
+    : digitos.length < 10
+      ? 'Preencha seu WhatsApp com DDD'
+      : !retirada && endereco.trim().length < 8
+        ? 'Preencha o endereço completo'
+        : ''
 
   useEffect(() => {
     if (!linhas.length) onFechar()
   }, [linhas.length, onFechar])
 
-  function enviar() {
-    const texto = [
-      `Olá! Quero fazer este pedido pelo cardápio:`,
-      '',
-      ...linhas.map((l) =>
-        [
-          `• ${l.qtd}x ${l.nome}${l.tamanho ? ` (${l.tamanho})` : ''}: ${brl(l.preco * l.qtd)}`,
-          l.acomps.length ? `   com ${l.acomps.join(', ')}` : '',
-          l.obs ? `   obs.: ${l.obs}` : '',
-        ]
-          .filter(Boolean)
-          .join('\n')
-      ),
-      '',
-      `Subtotal: ${brl(subtotal)}`,
-      `Entrega: ${brl(loja.taxa)}`,
-      `*Total: ${brl(total)}*`,
-      '',
-      `Nome: ${nome.trim()}`,
-      `Endereço: ${endereco.trim()}`,
-      `Pagamento: ${pagamento}${pagamento === 'Dinheiro' && troco.trim() ? ` (troco para ${troco.trim()})` : ''}`,
-    ].join('\n')
-    const destino = loja.whatsapp ? `https://wa.me/${loja.whatsapp}` : 'https://wa.me/'
-    window.open(`${destino}?text=${encodeURIComponent(texto)}`, '_blank')
+  async function pedir() {
+    setEnviando(true)
+    setErro('')
+    const { data, error } = await supabase.rpc('fn_pedido_site', {
+      p_loja: lojaId,
+      p_nome: nome.trim(),
+      p_telefone: digitos,
+      p_endereco: endereco.trim(),
+      p_itens: paraBanco(linhas),
+      p_pagamento: pagamento,
+      p_troco: Number(troco.replace(',', '.')) || undefined,
+      p_retirada: retirada,
+    })
+    setEnviando(false)
+    if (error || !data) {
+      setErro(error?.message?.replace(/^.*?: /, '') || 'Não consegui enviar. Tente de novo.')
+      return
+    }
+    localStorage.setItem('cv-nome', nome.trim())
+    localStorage.setItem('cv-fone', fone)
+    if (!retirada) localStorage.setItem('cv-endereco', endereco.trim())
+    const r = data as unknown as { id: string; numero: number; total: number; pix_chave: string | null; pix_nome: string | null; pix_cidade: string | null }
+    // Confirmação no WhatsApp do cliente; falhar aqui não desfaz o pedido.
+    supabase.functions.invoke('delivery-agente', { body: { confirmar_site: r.id } }).catch(() => {})
+    onFeito({
+      numero: r.numero,
+      total: Number(r.total),
+      pagamento,
+      pix: r.pix_chave
+        ? pixCopiaECola({ chave: r.pix_chave, nome: r.pix_nome ?? loja.nome, cidade: r.pix_cidade ?? 'BRASIL', valor: Number(r.total), txid: `PED${r.numero}` })
+        : null,
+    })
   }
 
   const campo =
     'w-full rounded-2xl border-2 border-[#EFE6F1] px-4 py-3 text-[15px] placeholder:text-[#B3A5B8] focus:border-[var(--cor)] focus:outline-none'
+  const opcao = (on: boolean) =>
+    `flex items-center justify-center gap-2 rounded-2xl px-2 py-3 text-[13.5px] font-bold transition-colors ${
+      on ? 'bg-[var(--cor)] text-white' : 'bg-[var(--cor-clara)] text-[#4A3352]'
+    }`
 
   return (
     <Sheet onFechar={onFechar} titulo="Sua sacola">
@@ -648,18 +410,14 @@ function Sacola({
               <div className="min-w-0 flex-1">
                 <p className="font-bold leading-tight">
                   {l.nome}
-                  {l.tamanho && (
-                    <span className="font-semibold text-[#7A6882]"> · {l.tamanho}</span>
-                  )}
+                  {l.tamanho && <span className="font-semibold text-[#7A6882]"> · {l.tamanho}</span>}
                 </p>
-                {l.acomps.length > 0 && (
-                  <p className="text-[13px] text-[#7A6882]">{l.acomps.join(', ')}</p>
-                )}
+                {l.opcoes.length > 0 && <p className="text-[13px] text-[#7A6882]">{l.opcoes.join(', ')}</p>}
                 {l.obs && <p className="text-[13px] italic text-[#7A6882]">{l.obs}</p>}
                 <p className="mt-1 text-sm font-black text-[var(--cor)]">{brl(l.preco * l.qtd)}</p>
               </div>
-              {l.qtd === 1 ? (
-                <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1">
+                {l.qtd === 1 && (
                   <button
                     onClick={() => mudarQtd(l.chave, -1)}
                     aria-label={`Remover ${l.nome}`}
@@ -667,24 +425,58 @@ function Sacola({
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
-                  <Stepper
-                    qtd={1}
-                    min={0}
-                    onMenos={() => mudarQtd(l.chave, -1)}
-                    onMais={() => mudarQtd(l.chave, 1)}
-                  />
-                </div>
-              ) : (
-                <Stepper
-                  qtd={l.qtd}
-                  min={0}
-                  onMenos={() => mudarQtd(l.chave, -1)}
-                  onMais={() => mudarQtd(l.chave, 1)}
-                />
-              )}
+                )}
+                <Stepper qtd={l.qtd} min={0} onMenos={() => mudarQtd(l.chave, -1)} onMais={() => mudarQtd(l.chave, 1)} />
+              </div>
             </li>
           ))}
         </ul>
+
+        <div className="grid grid-cols-2 gap-2">
+          <button onClick={() => setRetirada(false)} aria-pressed={!retirada} className={opcao(!retirada)}>
+            <Bike className="h-4 w-4" /> Entrega
+          </button>
+          <button onClick={() => setRetirada(true)} aria-pressed={retirada} className={opcao(retirada)}>
+            <Store className="h-4 w-4" /> Retirar na loja
+          </button>
+        </div>
+
+        <div className="space-y-3">
+          <input className={campo} placeholder="Seu nome" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value.slice(0, 80))} />
+          <input
+            className={campo}
+            placeholder="WhatsApp com DDD"
+            inputMode="tel"
+            autoComplete="tel"
+            value={fone}
+            onChange={(e) => setFone(e.target.value.slice(0, 20))}
+          />
+          {!retirada && (
+            <textarea
+              className={campo}
+              rows={2}
+              placeholder="Endereço: rua, número, bairro e referência"
+              value={endereco}
+              onChange={(e) => setEndereco(e.target.value.slice(0, 300))}
+            />
+          )}
+          <div className="grid grid-cols-3 gap-2">
+            {PAGAMENTOS.map((p) => (
+              <button key={p} onClick={() => setPagamento(p)} aria-pressed={pagamento === p} className={opcao(pagamento === p)}>
+                {retirada && p === 'Cartão na entrega' ? 'Cartão' : p}
+              </button>
+            ))}
+          </div>
+          {pagamento === 'Dinheiro' && (
+            <input
+              className={campo}
+              inputMode="decimal"
+              placeholder="Troco para quanto? (opcional)"
+              value={troco}
+              onChange={(e) => setTroco(e.target.value.slice(0, 12))}
+            />
+          )}
+        </div>
 
         <div className="space-y-1.5 rounded-2xl bg-[var(--cor-clara)] p-4 text-[15px]">
           <p className="flex justify-between">
@@ -693,68 +485,65 @@ function Sacola({
           </p>
           <p className="flex justify-between">
             <span>Entrega</span>
-            <span>{loja.taxa > 0 ? brl(loja.taxa) : 'Grátis'}</span>
+            <span>{retirada ? 'Retirada' : taxa > 0 ? brl(taxa) : 'Grátis'}</span>
           </p>
           <p className="flex justify-between pt-1 text-lg font-black">
             <span>Total</span>
             <span className="text-[var(--cor)]">{brl(total)}</span>
           </p>
         </div>
-
-        <div className="space-y-3">
-          <input
-            className={campo}
-            placeholder="Seu nome"
-            value={nome}
-            onChange={(e) => setNome(e.target.value.slice(0, 80))}
-          />
-          <textarea
-            className={campo}
-            rows={2}
-            placeholder="Endereço: rua, número, bairro e referência"
-            value={endereco}
-            onChange={(e) => setEndereco(e.target.value.slice(0, 300))}
-          />
-          <div className="grid grid-cols-3 gap-2">
-            {PAGAMENTOS.map((p) => (
-              <button
-                key={p}
-                onClick={() => setPagamento(p)}
-                aria-pressed={pagamento === p}
-                className={`rounded-2xl px-2 py-3 text-[13px] font-bold transition-colors ${
-                  pagamento === p
-                    ? 'bg-[var(--cor)] text-white'
-                    : 'bg-[var(--cor-clara)] text-[#4A3352]'
-                }`}
-              >
-                {p}
-              </button>
-            ))}
-          </div>
-          {pagamento === 'Dinheiro' && (
-            <input
-              className={campo}
-              inputMode="decimal"
-              placeholder="Troco para quanto?"
-              value={troco}
-              onChange={(e) => setTroco(e.target.value.slice(0, 12))}
-            />
-          )}
-        </div>
       </div>
       <div className="border-t border-[#F2EAF3] p-4">
+        {erro && <p className="mb-2 text-center text-[13.5px] font-semibold text-red-600">{erro}</p>}
         <button
-          onClick={enviar}
-          disabled={!pode}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1FAF5A] py-4 text-[17px] font-extrabold text-white transition-opacity disabled:opacity-40"
+          onClick={pedir}
+          disabled={!!falta || enviando}
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--cor)] py-4 text-[17px] font-extrabold text-white transition-opacity disabled:opacity-40"
         >
-          <MessageCircle className="h-5 w-5" /> Enviar pedido no WhatsApp
+          {enviando ? 'Enviando…' : `Fazer pedido · ${brl(total)}`}
         </button>
-        {!pode && (
-          <p className="mt-2 text-center text-[13px] text-[#9A8AA1]">
-            Preencha nome e endereço completo
+        {falta && <p className="mt-2 text-center text-[13px] text-[#9A8AA1]">{falta}</p>}
+      </div>
+    </Sheet>
+  )
+}
+
+function Confirmado({ feito, loja, onFechar }: { feito: Feito; loja: Loja; onFechar: () => void }) {
+  const [copiado, setCopiado] = useState(false)
+  return (
+    <Sheet onFechar={onFechar} titulo="Pedido recebido">
+      <div className="space-y-5 overflow-y-auto p-6 text-center">
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#1FAF5A] text-white shadow-lg">
+          <Check className="h-9 w-9" strokeWidth={3} />
+        </div>
+        <div>
+          <h2 className="text-2xl font-black tracking-tight">Pedido #{feito.numero} recebido!</h2>
+          <p className="mt-1 text-[15px] text-[#7A6882]">
+            Total {brl(feito.total)} · {feito.pagamento}
           </p>
+        </div>
+        {feito.pix && (
+          <div className="space-y-2 rounded-2xl bg-[var(--cor-clara)] p-4 text-left">
+            <p className="text-sm font-extrabold">Pague com Pix copia e cola</p>
+            <p className="break-all rounded-xl bg-white p-3 font-mono text-[11px] leading-snug text-[#5B4A63]">{feito.pix}</p>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(feito.pix!).then(() => setCopiado(true))
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--cor)] py-3 font-extrabold text-white"
+            >
+              {copiado ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
+              {copiado ? 'Copiado! Cole no app do banco' : 'Copiar código Pix'}
+            </button>
+          </div>
         )}
+        <p className="flex items-center justify-center gap-2 text-[14.5px] text-[#5B4A63]">
+          <MessageCircle className="h-5 w-5 text-[#1FAF5A]" />
+          Você recebe cada etapa no seu WhatsApp.
+        </p>
+        <button onClick={onFechar} className="w-full rounded-2xl bg-[var(--cor-clara)] py-3 font-bold text-[var(--cor)]">
+          Voltar ao cardápio de {loja.nome}
+        </button>
       </div>
     </Sheet>
   )

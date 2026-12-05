@@ -32,10 +32,10 @@ const MAX_MENSAGENS = 40
 
 // Aviso ao cliente quando o caixa muda a fase do pedido na tela /delivery.
 const AVISOS: Record<string, (n: number) => string> = {
-  preparo: (n) => `Oba! Seu pedido *#${n}* foi aceito e já está em preparo 💜🍧`,
+  preparo: (n) => `Oba! Seu pedido *#${n}* foi aceito e já está em preparo 👨‍🍳`,
   aguardando: (n) => `Seu pedido *#${n}* está pronto e aguardando o entregador 🛵`,
   saiu: (n) => `Seu pedido *#${n}* saiu para entrega! Já já chega aí 🛵💨`,
-  entregue: (n) => `Pedido *#${n}* entregue. Bom apetite e obrigado pela preferência! 💜`,
+  entregue: (n) => `Pedido *#${n}* entregue. Bom apetite e obrigado pela preferência! 😋`,
   cancelado: (n) => `Seu pedido *#${n}* foi cancelado. Qualquer dúvida, é só chamar por aqui.`,
 }
 
@@ -51,6 +51,8 @@ interface ItemMenu {
   id: string; secao: string; nome: string; descricao: string | null; tamanhos: Tamanho[]
   /** Item de montar: lista de opções, quantas inclusas e o preço de cada extra. */
   acomp_opcoes: string[] | null; acomp_inclusos: number | null; acomp_extra: number | null
+  /** Opções com preço próprio (queijo, porções extras do hambúrguer). */
+  grupos: { nome: string; max: number; opcoes: { nome: string; preco: number }[] }[] | null
 }
 interface Loja {
   id: string
@@ -84,7 +86,7 @@ const centavos = (n: number) => Math.round(n * 100) / 100
 
 /** O que o cliente recebe: o link do cardápio virtual da loja (fotos, montar, pedir). */
 export function linkCardapio(loja: Loja): string {
-  return `*Cardápio ${loja.nome}* 💜\nÉ só abrir, escolher e tocar em pedir:\nhttps://acai-mix.vercel.app/cardapio/${loja.id}\n\nSe preferir, me diga aqui mesmo o que deseja 😉`
+  return `*Cardápio ${loja.nome}* 📲\nÉ só abrir, escolher e fechar o pedido por lá:\nhttps://acai-mix.vercel.app/cardapio/${loja.id}\n\nSe preferir, me diga aqui mesmo o que deseja 😉`
 }
 
 /** Para o modelo: cada item com o id que ele usa no montar_resumo. */
@@ -94,7 +96,9 @@ function cardapioParaModelo(menu: ItemMenu[]): string {
       i.tamanhos.map((t) => `"${t.nome}" ${brl(t.preco)}`).join(', ') +
       (i.acomp_opcoes?.length
         ? ` | DE MONTAR: ${i.acomp_inclusos ?? 0} acompanhamentos inclusos, extra ${brl(Number(i.acomp_extra ?? 0))} cada (cobrado automaticamente); opções: ${i.acomp_opcoes.join(', ')}`
-        : ''))
+        : '') +
+      (i.grupos ?? []).map((g) => ` | OPÇÕES "${g.nome}" (até ${g.max}): ` +
+        g.opcoes.map((o) => `${o.nome}${Number(o.preco) > 0 ? ` +${brl(Number(o.preco))}` : ' (grátis)'}`).join(', ')).join(''))
     .join('\n')
 }
 
@@ -102,7 +106,7 @@ function cardapioParaModelo(menu: ItemMenu[]): string {
 
 function prompt(loja: Loja, menu: ItemMenu[], agora: string): string {
   return `# Quem você é
-Você é ${loja.atendente}, atendente virtual do delivery da ${loja.nome}, uma açaiteria. Você atende pelo WhatsApp: tira dúvidas, mostra o cardápio, monta o pedido e confirma. Simpática, rápida e organizada, como a melhor atendente da loja. Se perguntarem, diga que é a atendente virtual da loja.
+Você é ${loja.atendente}, atendente virtual do delivery da ${loja.nome}. Você atende pelo WhatsApp: tira dúvidas, mostra o cardápio, monta o pedido e confirma. Simpática, rápida e organizada, como a melhor atendente da loja. Se perguntarem, diga que é a atendente virtual da loja.
 
 Agora: ${agora}.
 
@@ -116,7 +120,7 @@ ${loja.info || '(a loja ainda não preencheu)'}
 # Como você atende
 1. Cumprimente pelo nome da loja e pergunte o que a pessoa quer. Se ela pedir o cardápio, não souber o que pedir ou perguntar o que tem: escreva [CARDAPIO] sozinho numa mensagem (o sistema troca pelo link do cardápio virtual, com fotos e preços, onde ela monta e pede).
 2. Item com acompanhamentos já descritos (ex.: açaí da casa) vem exatamente assim: não pergunte acompanhamento. Só pergunte o tamanho se a pessoa não disse. Se ela quiser tirar ou trocar algo, anote em obs. Se quiser algo A MAIS (ex.: granola extra) e o cardápio tiver item de adicional, inclua esse item (uma unidade por extra, dizendo em obs qual) e avise o valor; sem item de adicional no cardápio, diga que a equipe confirma.
-3. Item DE MONTAR: pergunte os acompanhamentos (só as opções listadas). Se passar dos inclusos, avise quanto custa cada extra e siga; o sistema cobra os extras sozinho, então NÃO adicione item de adicional para eles. Mande os escolhidos em acompanhamentos.
+3. Item com OPÇÕES (ex.: queijo, porções extras do hambúrguer): pergunte só se a pessoa quer alguma; não é obrigatório. Mande as escolhidas em acompanhamentos, exatamente como listadas; o sistema cobra o preço de cada uma. Item DE MONTAR: pergunte os acompanhamentos (só as opções listadas). Se passar dos inclusos, avise quanto custa cada extra e siga; o sistema cobra os extras sozinho, então NÃO adicione item de adicional para eles. Mande os escolhidos em acompanhamentos.
 4. Depois dos itens, pergunte se deseja mais alguma coisa. Então peça nome e endereço completo (rua, número, bairro e ponto de referência) e a forma de pagamento: Pix, cartão na entrega ou dinheiro (se dinheiro, pergunte troco para quanto).
 5. Só quando o cliente tiver dito itens, nome, endereço e pagamento (nunca preencha com "não informado"), chame montar_resumo. Mande [RESUMO] sozinho numa mensagem (o sistema troca pelo resumo com o total calculado) e pergunte se pode confirmar.
 6. Só chame confirmar_pedido depois de um "sim" claro ao último resumo. Se a pessoa mudar algo, chame montar_resumo de novo. Confirmado, diga o número do pedido e o que acontece agora (tempo de entrega e Pix só se estiverem nas informações da loja).
@@ -132,7 +136,7 @@ ${loja.info || '(a loja ainda não preencheu)'}
 - Nunca diga que o pedido foi feito ou confirmado sem confirmar_pedido ter dado certo.
 
 # Estilo
-WhatsApp de verdade: mensagens curtas, linguagem simples e calorosa, no máximo uma ou duas perguntas por vez, emoji com parcimônia (💜🍧). Negrito com *asteriscos*, sem títulos nem markdown. Para mandar mais de uma mensagem, separe com uma linha contendo só ---. Não repita o que a pessoa já disse; não peça de novo o que ela já informou.`
+WhatsApp de verdade: mensagens curtas, linguagem simples e calorosa, no máximo uma ou duas perguntas por vez, emoji com parcimônia. Negrito com *asteriscos*, sem títulos nem markdown. Para mandar mais de uma mensagem, separe com uma linha contendo só ---. Não repita o que a pessoa já disse; não peça de novo o que ela já informou.`
 }
 
 const ferramentas = [
@@ -156,7 +160,7 @@ const ferramentas = [
                 item_id: { type: 'string', description: 'id entre colchetes no cardápio' },
                 tamanho: { type: 'string', description: 'nome exato do tamanho' },
                 qtd: { type: 'integer' },
-                acompanhamentos: { type: ['array', 'null'], items: { type: 'string' }, description: 'só em item DE MONTAR: os escolhidos, exatamente como nas opções' },
+                acompanhamentos: { type: ['array', 'null'], items: { type: 'string' }, description: 'item DE MONTAR ou com OPÇÕES: as escolhidas, exatamente como listadas' },
                 obs: { type: ['string', 'null'], description: 'alteração pedida pelo cliente (ex.: sem banana)' },
               },
             },
@@ -204,14 +208,23 @@ export function montarResumo(args: any, menu: ItemMenu[], taxa: number): Rascunh
     let preco = tam.preco
     const notas: string[] = []
     const escolhidos: string[] = Array.isArray(a.acompanhamentos) ? a.acompanhamentos.map(String) : []
+    // Mesma conta de fn_preco_item no banco: cada opção de grupo soma o seu preço.
+    const deGrupo = escolhidos.filter((e) => item.grupos?.some((g) => g.opcoes.some((o) => sem(o.nome) === sem(e))))
+    for (const g of item.grupos ?? []) {
+      const marcadas = g.opcoes.filter((o) => deGrupo.some((e) => sem(e) === sem(o.nome)))
+      if (marcadas.length > g.max) return `Erro: ${item.nome} aceita no máximo ${g.max} em ${g.nome}.`
+      preco = centavos(preco + marcadas.reduce((t, o) => t + Number(o.preco), 0))
+    }
+    if (deGrupo.length) notas.push(deGrupo.join(', '))
+    const doMontar = escolhidos.filter((e) => !deGrupo.includes(e))
     if (item.acomp_opcoes?.length) {
-      const fora = escolhidos.filter((e) => !item.acomp_opcoes!.some((o) => sem(o) === sem(e)))
+      const fora = doMontar.filter((e) => !item.acomp_opcoes!.some((o) => sem(o) === sem(e)))
       if (fora.length) return `Erro: ${fora.join(', ')} não está nas opções de ${item.nome}. Opções: ${item.acomp_opcoes.join(', ')}.`
-      const extras = Math.max(0, escolhidos.length - (item.acomp_inclusos ?? 0))
+      const extras = Math.max(0, doMontar.length - (item.acomp_inclusos ?? 0))
       preco = centavos(preco + extras * Number(item.acomp_extra ?? 0))
-      if (escolhidos.length) notas.push(escolhidos.join(', ') + (extras ? ` (+${extras} extra${extras > 1 ? 's' : ''})` : ''))
-    } else if (escolhidos.length) {
-      return `Erro: ${item.nome} é item pronto, não se monta. Alteração vai em obs.`
+      if (doMontar.length) notas.push(doMontar.join(', ') + (extras ? ` (+${extras} extra${extras > 1 ? 's' : ''})` : ''))
+    } else if (doMontar.length) {
+      return `Erro: ${doMontar.join(', ')} não é opção de ${item.nome}. Alteração vai em obs.`
     }
     if (a.obs) notas.push(String(a.obs))
     const obs = notas.join('; ').slice(0, 160)
@@ -277,7 +290,7 @@ function aparar(m: Msg[]): Msg[] {
 export async function atender(sb: SupabaseClient, locationId: string, telefone: string, texto: string, chatId: string | null = null) {
   const [{ data: l, error: el }, { data: menu, error: em }, { data: conv }] = await Promise.all([
     sb.from('locations').select('id, name, brand_name, delivery_enabled, delivery_agent_name, delivery_info, delivery_fee').eq('id', locationId).single(),
-    sb.from('delivery_menu').select('id, secao, nome, descricao, tamanhos, acomp_opcoes, acomp_inclusos, acomp_extra').eq('location_id', locationId).eq('ativo', true).order('ordem'),
+    sb.from('delivery_menu').select('id, secao, nome, descricao, tamanhos, acomp_opcoes, acomp_inclusos, acomp_extra, grupos').eq('location_id', locationId).eq('ativo', true).order('ordem'),
     sb.from('delivery_conversas').select('mensagens, updated_at').eq('location_id', locationId).eq('telefone', telefone).maybeSingle(),
   ])
   if (el || !l?.delivery_enabled) throw new Error('Loja sem delivery')
@@ -385,6 +398,44 @@ Deno.serve(async (req) => {
         await waha('sendText', { session: ev.session ?? 'default', chatId, text })
       }
       return json({ ok: true })
+    }
+
+    // Pedido fechado no cardápio: confirma no WhatsApp do cliente. Sem login
+    // (o site é público); só vale para pedido novo de até 10 min, uma vez.
+    const corpo = await req.clone().json().catch(() => ({}))
+    if (corpo?.confirmar_site) {
+      const { data: o } = await sb.from('delivery_orders')
+        .select('numero, status, whatsapp_chat, location_id, cliente_nome, cliente_telefone, itens, total, pagamento, endereco, created_at')
+        .eq('id', corpo.confirmar_site).single()
+      if (!o || o.status !== 'novo' || !o.whatsapp_chat || Date.now() - new Date(o.created_at).getTime() > 10 * 60_000) {
+        return json({ ok: true, enviado: false })
+      }
+      const { data: conv } = await sb.from('delivery_conversas').select('mensagens')
+        .eq('location_id', o.location_id).eq('telefone', o.cliente_telefone).maybeSingle()
+      const estado = (conv?.mensagens ?? { mensagens: [] }) as Estado
+      const marca = `pedido-site-${o.numero}`
+      if (JSON.stringify(estado.mensagens).includes(marca)) return json({ ok: true, enviado: false })
+      const { data: l } = await sb.from('locations').select('name, brand_name').eq('id', o.location_id).single()
+      const linhas = (o.itens as ItemPedido[]).map((i) => `${i.qtd}x ${i.nome}${i.tamanho ? ` ${i.tamanho}` : ''}${i.obs ? ` (${i.obs})` : ''}`)
+      const texto = [`Oi, ${String(o.cliente_nome).split(' ')[0]}! Recebemos seu pedido *#${o.numero}* na *${l?.brand_name ?? l?.name}* ✅`, '',
+        ...linhas, '', `*Total: ${brl(Number(o.total))}* · ${o.pagamento}`, `📍 ${o.endereco}`, '',
+        'Assim que a loja aceitar eu te aviso por aqui. Qualquer dúvida, é só responder esta mensagem.'].join('\n')
+      // Número digitado pode estar com ou sem o 9: o WhatsApp diz qual existe.
+      let chatId = o.whatsapp_chat as string
+      try {
+        const r = await fetch(`${WAHA_URL}/api/contacts/check-exists?session=default&phone=${chatId.replace(/@.*/, '')}`, { headers: { 'X-Api-Key': WAHA_KEY } })
+        const j = await r.json()
+        if (j?.numberExists === false) return json({ ok: true, enviado: false, motivo: 'sem WhatsApp' })
+        if (j?.chatId && j.chatId !== chatId) {
+          chatId = j.chatId
+          await sb.from('delivery_orders').update({ whatsapp_chat: chatId }).eq('id', corpo.confirmar_site)
+        }
+      } catch { /* sem a checagem, tenta o número como veio */ }
+      await waha('sendText', { session: 'default', chatId, text: texto })
+      // A atendente lembra do pedido se o cliente responder.
+      estado.mensagens.push({ role: 'assistant', content: `[${marca}] ${texto}` })
+      await sb.from('delivery_conversas').upsert({ location_id: o.location_id, telefone: o.cliente_telefone, mensagens: estado, updated_at: new Date().toISOString() })
+      return json({ ok: true, enviado: true })
     }
 
     // Chat de teste: usuário logado do app conversa como cliente da própria loja.

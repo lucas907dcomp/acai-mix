@@ -20,6 +20,11 @@ export const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       {
+        // Garçom no celular: tela cheia, sem menu lateral.
+        path: '/garcom',
+        lazy: () => import('@/pages/Garcom').then((m) => ({ Component: m.default })),
+      },
+      {
         // Standalone print page — no AppLayout (no sidebar/nav)
         path: '/shift-report',
         lazy: () => import('@/pages/ShiftReport').then((m) => ({ Component: m.default })),
@@ -35,6 +40,11 @@ export const router = createBrowserRouter([
             // Delivery: caixa (staff ou admin) recebe os pedidos do WhatsApp.
             path: '/delivery',
             lazy: () => import('@/pages/Delivery').then((m) => ({ Component: m.default })),
+          },
+          {
+            // Mesas: o que o garçom lançou, comanda e cancelamento.
+            path: '/mesas',
+            lazy: () => import('@/pages/Mesas').then((m) => ({ Component: m.default })),
           },
           {
             // Atendente (staff) cadastra produto avulso sem ver o resto das configurações.

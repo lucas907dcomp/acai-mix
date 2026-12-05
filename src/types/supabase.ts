@@ -17,19 +17,20 @@ export type Database = {
       delivery_conversas: {
         Row: {
           location_id: string
-          mensagens: Json
+          mensagens: NonNullable<Json>
           telefone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           location_id: string
-          mensagens?: Json
+          mensagens?: NonNullable<Json>
           telefone: string
           updated_at?: string
         }
         Update: {
           location_id?: string
-          mensagens?: Json
+          mensagens?: NonNullable<Json>
           telefone?: string
           updated_at?: string
         }
@@ -52,13 +53,15 @@ export type Database = {
           created_at: string
           descricao: string | null
           foto_url: string | null
+          grupos: Json | null
           id: string
           location_id: string
           nome: string
           ordem: number
           secao: string
-          tamanhos: Json
+          tamanhos: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           acomp_extra?: number | null
           acomp_inclusos?: number | null
@@ -67,12 +70,13 @@ export type Database = {
           created_at?: string
           descricao?: string | null
           foto_url?: string | null
+          grupos?: Json | null
           id?: string
           location_id: string
           nome: string
           ordem?: number
           secao: string
-          tamanhos: Json
+          tamanhos: NonNullable<Json>
         }
         Update: {
           acomp_extra?: number | null
@@ -82,12 +86,13 @@ export type Database = {
           created_at?: string
           descricao?: string | null
           foto_url?: string | null
+          grupos?: Json | null
           id?: string
           location_id?: string
           nome?: string
           ordem?: number
           secao?: string
-          tamanhos?: Json
+          tamanhos?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -106,7 +111,7 @@ export type Database = {
           created_at: string
           endereco: string
           id: string
-          itens: Json
+          itens: NonNullable<Json>
           location_id: string
           numero: number
           observacao: string | null
@@ -118,13 +123,14 @@ export type Database = {
           updated_at: string
           whatsapp_chat: string | null
         }
+        ComputedFields: never
         Insert: {
           cliente_nome: string
           cliente_telefone: string
           created_at?: string
           endereco: string
           id?: string
-          itens: Json
+          itens: NonNullable<Json>
           location_id: string
           numero?: never
           observacao?: string | null
@@ -142,7 +148,7 @@ export type Database = {
           created_at?: string
           endereco?: string
           id?: string
-          itens?: Json
+          itens?: NonNullable<Json>
           location_id?: string
           numero?: never
           observacao?: string | null
@@ -175,6 +181,7 @@ export type Database = {
           id: string
           location_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           consumed_at?: string
@@ -220,6 +227,7 @@ export type Database = {
           location_id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -260,16 +268,21 @@ export type Database = {
           delivery_whatsapp: string | null
           employee_consumption_hidden: boolean
           finance_enabled: boolean
+          garcom_enabled: boolean
           id: string
           logo_url: string | null
           name: string
           pay_by_item: boolean
+          pix_chave: string | null
+          pix_cidade: string | null
+          pix_nome: string | null
           scale_mode: string
-          shift_totals_hidden: boolean
           shift_change_hour: number
+          shift_totals_hidden: boolean
           single_operator: boolean
           table_count: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address?: string | null
@@ -285,13 +298,17 @@ export type Database = {
           delivery_whatsapp?: string | null
           employee_consumption_hidden?: boolean
           finance_enabled?: boolean
+          garcom_enabled?: boolean
           id?: string
           logo_url?: string | null
           name: string
           pay_by_item?: boolean
+          pix_chave?: string | null
+          pix_cidade?: string | null
+          pix_nome?: string | null
           scale_mode?: string
-          shift_totals_hidden?: boolean
           shift_change_hour?: number
+          shift_totals_hidden?: boolean
           single_operator?: boolean
           table_count?: number
         }
@@ -310,17 +327,82 @@ export type Database = {
           delivery_whatsapp?: string | null
           employee_consumption_hidden?: boolean
           finance_enabled?: boolean
+          garcom_enabled?: boolean
           id?: string
           logo_url?: string | null
           name?: string
           pay_by_item?: boolean
+          pix_chave?: string | null
+          pix_cidade?: string | null
+          pix_nome?: string | null
           scale_mode?: string
-          shift_totals_hidden?: boolean
           shift_change_hour?: number
+          shift_totals_hidden?: boolean
           single_operator?: boolean
           table_count?: number
         }
         Relationships: []
+      }
+      mesa_pedidos: {
+        Row: {
+          cancelado: boolean
+          created_at: string
+          fechado_em: string | null
+          garcom: string | null
+          id: string
+          impresso: boolean
+          itens: NonNullable<Json>
+          location_id: string
+          mesa: string
+          numero: number
+          sale_id: string | null
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          cancelado?: boolean
+          created_at?: string
+          fechado_em?: string | null
+          garcom?: string | null
+          id?: string
+          impresso?: boolean
+          itens: NonNullable<Json>
+          location_id: string
+          mesa: string
+          numero?: never
+          sale_id?: string | null
+          total: number
+        }
+        Update: {
+          cancelado?: boolean
+          created_at?: string
+          fechado_em?: string | null
+          garcom?: string | null
+          id?: string
+          impresso?: boolean
+          itens?: NonNullable<Json>
+          location_id?: string
+          mesa?: string
+          numero?: never
+          sale_id?: string | null
+          total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mesa_pedidos_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mesa_pedidos_sale_id_fkey"
+            columns: ["sale_id"]
+            isOneToOne: false
+            referencedRelation: "sales"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       product_price_history: {
         Row: {
@@ -331,6 +413,7 @@ export type Database = {
           old_price: number
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
@@ -379,6 +462,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string | null
@@ -431,6 +515,7 @@ export type Database = {
           supplier: string | null
           unit: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -494,6 +579,7 @@ export type Database = {
           weight_grams: number | null
           weight_source: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           amount_received?: number | null
@@ -601,6 +687,7 @@ export type Database = {
           total_pix: number
           total_sales: number
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           closed_by?: string | null
@@ -649,6 +736,7 @@ export type Database = {
           location_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           location_id: string
@@ -677,6 +765,7 @@ export type Database = {
           location_id: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -715,6 +804,7 @@ export type Database = {
           total_sales: number | null
           total_shifts: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "sales_location_id_fkey"
@@ -735,6 +825,7 @@ export type Database = {
           total_quantity: number | null
           total_sales: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "products_location_id_fkey"
@@ -762,6 +853,7 @@ export type Database = {
           total_pix: number | null
           total_sales: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "shifts_location_id_fkey"
@@ -776,6 +868,10 @@ export type Database = {
     Functions: {
       can_cancel_sale: { Args: { p_sale_id: string }; Returns: boolean }
       close_my_shift: { Args: { p_shift_id: string }; Returns: undefined }
+      fn_calcular_itens: {
+        Args: { p_itens: Json; p_loja: string }
+        Returns: Json
+      }
       fn_cardapio_loja: {
         Args: { loc: string }
         Returns: {
@@ -787,10 +883,55 @@ export type Database = {
           whatsapp: string
         }[]
       }
+      fn_fechar_mesa: {
+        Args: { p_mesa: string; p_pagamento: string }
+        Returns: string
+      }
       fn_is_admin_of_location: { Args: { loc_id: string }; Returns: boolean }
-      get_my_location_id: { Args: never; Returns: string }
-      is_admin: { Args: never; Returns: boolean }
-      is_owner: { Args: never; Returns: boolean }
+      fn_lancar_mesa: {
+        Args: { p_garcom?: string; p_itens: Json; p_mesa: string }
+        Returns: {
+          cancelado: boolean
+          created_at: string
+          fechado_em: string | null
+          garcom: string | null
+          id: string
+          impresso: boolean
+          itens: NonNullable<Json>
+          location_id: string
+          mesa: string
+          numero: number
+          sale_id: string | null
+          total: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "mesa_pedidos"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      fn_pedido_site: {
+        Args: {
+          p_endereco: string
+          p_itens: Json
+          p_loja: string
+          p_nome: string
+          p_obs?: string
+          p_pagamento: string
+          p_retirada?: boolean
+          p_telefone: string
+          p_troco?: number
+        }
+        Returns: Json
+      }
+      fn_preco_item: {
+        Args: { p_item: string; p_opcoes: string[]; p_tamanho: string }
+        Returns: number
+      }
+      get_my_location_id: { Args: Record<PropertyKey, never>; Returns: string }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner_of_location: { Args: { loc_id: string }; Returns: boolean }
       recalc_shift_totals_for: {
         Args: { p_shift_id: string }

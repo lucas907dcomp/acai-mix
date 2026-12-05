@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/stores/authStore'
 
-type Chave = 'finance_enabled' | 'delivery_enabled' | 'employee_consumption_hidden' | 'shift_totals_hidden' | 'pay_by_item'
+type Chave = 'finance_enabled' | 'delivery_enabled' | 'employee_consumption_hidden' | 'shift_totals_hidden' | 'pay_by_item' | 'garcom_enabled'
 
 /**
  * Loja tem a seção ligada? Consulta separada de useLocationData de propósito:
@@ -34,3 +34,5 @@ export const useConsumptionHidden = () => useLocationFlag('employee_consumption_
 export const usePayByItem = () => useLocationFlag('pay_by_item') === true
 /** Mostra só com `false`: carregando (`undefined`) não pode piscar o total na tela. */
 export const useShiftTotalsVisible = () => useLocationFlag('shift_totals_hidden') === false
+/** Salão com garçom no celular: pedido cai no caixa e imprime a comanda. */
+export const useGarcomEnabled = () => useLocationFlag('garcom_enabled')

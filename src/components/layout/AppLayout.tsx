@@ -6,7 +6,8 @@ import { useAuthStore } from '@/stores/authStore'
 import { useShiftStore } from '@/stores/shiftStore'
 import { useSyncStore } from '@/stores/syncStore'
 import { useLocationData } from '@/hooks/useLocationData'
-import { useConsumptionHidden, useDeliveryEnabled, useFinanceEnabled } from '@/hooks/useFinanceEnabled'
+import { useConsumptionHidden, useDeliveryEnabled, useFinanceEnabled, useGarcomEnabled } from '@/hooks/useFinanceEnabled'
+import { ImpressoraDaCozinha } from '@/components/mesas/ImpressoraDaCozinha'
 import { OfflineIndicator } from '@/components/sync/OfflineIndicator'
 import { LocationSelector } from '@/components/layout/LocationSelector'
 import { cn } from '@/lib/utils'
@@ -32,6 +33,7 @@ const FINANCE_LINK = { to: '/financeiro', label: 'Estoque / Financeiro', icon: B
 
 // Só em loja com locations.delivery_enabled; vale para todos os papéis.
 const DELIVERY_LINK = { to: '/delivery', label: 'Delivery', icon: Bike }
+const MESAS_LINK = { to: '/mesas', label: 'Mesas (garçom)', icon: UtensilsCrossed }
 
 const STAFF_LINKS = [
   { to: '/pos', label: 'Caixa (PDV)', icon: ShoppingCart },
@@ -51,6 +53,7 @@ export function AppLayout() {
   const financeEnabled = useFinanceEnabled()
   const deliveryEnabled = useDeliveryEnabled()
   const consumptionHidden = useConsumptionHidden()
+  const garcomEnabled = useGarcomEnabled()
 
   // A tela de login não sabe de que cliente é o aparelho (mesmo site para
   // todos). Guarda a marca da última loja logada para mostrar lá.
@@ -78,9 +81,8 @@ export function AppLayout() {
     financeEnabled && roleLinks !== STAFF_LINKS
       ? roleLinks.flatMap((l) => (l.to === '/dashboard' ? [l, FINANCE_LINK] : [l]))
       : roleLinks
-  const comDelivery = deliveryEnabled
-    ? comFinanceiro.flatMap((l) => (l.to === '/pos' ? [l, DELIVERY_LINK] : [l]))
-    : comFinanceiro
+  const extras = [...(garcomEnabled ? [MESAS_LINK] : []), ...(deliveryEnabled ? [DELIVERY_LINK] : [])]
+  const comDelivery = comFinanceiro.flatMap((l) => (l.to === '/pos' ? [l, ...extras] : [l]))
   // Só em loja com locations.employee_consumption_hidden.
   const links = consumptionHidden
     ? comDelivery.filter((l) => l.to !== '/employee-consumption')
@@ -203,6 +205,7 @@ export function AppLayout() {
 
         <main className="flex-1 overflow-auto">
           <Outlet />
+          {garcomEnabled && <ImpressoraDaCozinha />}
         </main>
       </div>
     </div>
