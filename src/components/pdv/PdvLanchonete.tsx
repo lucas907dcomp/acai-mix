@@ -80,7 +80,7 @@ function Cardapio({ itens, cor }: { itens: ItemCardapio[]; cor: string }) {
           </button>
         ))}
       </div>
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto p-4 [scrollbar-color:rgb(var(--pdv-borda2))_transparent] [scrollbar-width:thin]">
         <div className="grid grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
           {itens
             .filter((i) => i.secao === atual)
@@ -189,7 +189,7 @@ function Pedido({ loja, doCardapio }: { loja: string; doCardapio: Set<string> })
         )}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto px-4">
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 [scrollbar-width:thin]">
         {!pedido ? (
           <div className="h-full flex flex-col items-center justify-center text-center gap-2 py-8 text-pdv-suave">
             <ShoppingBag className="w-10 h-10 opacity-60" />
@@ -272,7 +272,8 @@ export function PdvLanchonete() {
   const { data: itens = [] } = useCardapio()
   const peso = useScaleStore((s) => s.currentWeightGrams ?? 0)
   const [aba, setAba] = useState<'lanches' | 'acai'>('lanches')
-  const doCardapio = useMemo(() => new Set(itens.map((i) => i.id)), [itens])
+  // Vai para a cozinha o que é do cardápio, menos bebida (sai do balcão).
+  const doCardapio = useMemo(() => new Set(itens.filter((i) => !/bebida/i.test(i.secao)).map((i) => i.id)), [itens])
   const nome = loja?.brand_name ?? loja?.name ?? ''
 
   const abaCls = (on: boolean) =>
