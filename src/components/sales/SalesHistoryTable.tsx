@@ -65,10 +65,10 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
 
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-[#2d1550] overflow-hidden">
+      <div className="rounded-xl border border-pdv-borda overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[#2d1550] bg-[#1a0b2e]">
+            <tr className="border-b border-pdv-borda bg-pdv-painel">
               <TableHead>Data/Hora</TableHead>
               <TableHead>Produto</TableHead>
               <TableHead>Peso</TableHead>
@@ -80,7 +80,7 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
           </thead>
           <tbody>
             {Array.from({ length: 3 }).map((_, i) => (
-              <tr key={i} className="border-b border-[#2d1550]">
+              <tr key={i} className="border-b border-pdv-borda">
                 {Array.from({ length: 7 }).map((_, j) => (
                   <td key={j} className="px-4 py-3">
                     <Skeleton className="h-4 w-full" />
@@ -96,18 +96,18 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
 
   if (sales.length === 0) {
     return (
-      <div className="rounded-xl border border-[#2d1550] bg-[#1a0b2e] p-12 text-center">
-        <p className="text-[#9d7bc8] text-sm">Nenhuma venda encontrada com os filtros selecionados.</p>
+      <div className="rounded-xl border border-pdv-borda bg-pdv-painel p-12 text-center">
+        <p className="text-pdv-suave text-sm">Nenhuma venda encontrada com os filtros selecionados.</p>
       </div>
     )
   }
 
   return (
     <>
-      <div className="rounded-xl border border-[#2d1550] overflow-hidden">
+      <div className="rounded-xl border border-pdv-borda overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[#2d1550] bg-[#1a0b2e]">
+            <tr className="border-b border-pdv-borda bg-pdv-painel">
               <TableHead>Data/Hora</TableHead>
               <TableHead>Produto</TableHead>
               <TableHead>Peso</TableHead>
@@ -124,18 +124,18 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
               return (
                 <tr
                   key={sale.id}
-                  className={`border-b border-[#2d1550] last:border-0 ${isCancelled ? 'opacity-50' : ''}`}
+                  className={`border-b border-pdv-borda last:border-0 ${isCancelled ? 'opacity-50' : ''}`}
                 >
-                  <td className="px-4 py-3 text-[#9d7bc8] whitespace-nowrap">
+                  <td className="px-4 py-3 text-pdv-suave whitespace-nowrap">
                     {format(new Date(sale.created_at), 'dd/MM/yy HH:mm', { locale: ptBR })}
                   </td>
                   <td className="px-4 py-3 text-white">
                     {sale.products?.name ?? '—'}
                     {sale.quantity && sale.quantity > 1 && (
-                      <span className="ml-1 text-xs text-[#9d7bc8]">×{sale.quantity}</span>
+                      <span className="ml-1 text-xs text-pdv-suave">×{sale.quantity}</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-[#9d7bc8]">
+                  <td className="px-4 py-3 text-pdv-suave">
                     {isUnitSale ? '—' : `${sale.weight_grams}g`}
                   </td>
                   <td className="px-4 py-3 text-white">
@@ -143,12 +143,12 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
                       {fmt.format(sale.amount)}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-[#9d7bc8]">
+                  <td className="px-4 py-3 text-pdv-suave">
                     {PAYMENT_LABELS[sale.payment_method] ?? sale.payment_method}
                   </td>
                   <td className="px-4 py-3">
                     {isCancelled ? (
-                      <Badge variant="outline" className="text-[#9d7bc8] border-[#2d1550] text-xs">
+                      <Badge variant="outline" className="text-pdv-suave border-pdv-borda text-xs">
                         Cancelada
                       </Badge>
                     ) : null}
@@ -159,7 +159,7 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
                         {sale.payment_method === 'cash' && (
                           <button
                             onClick={() => abrirEdicao(sale)}
-                            className="text-xs text-[#9d7bc8] hover:text-white transition-colors"
+                            className="text-xs text-pdv-suave hover:text-white transition-colors"
                           >
                             Editar
                           </button>
@@ -181,48 +181,48 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
       </div>
 
       <Dialog open={!!editSale} onOpenChange={(open) => { if (!open) setEditSale(null) }}>
-        <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm">
+        <DialogContent className="bg-pdv-painel border-pdv-borda text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-white">Editar valor</DialogTitle>
           </DialogHeader>
           {editSale && (
             <div className="space-y-3 py-1">
-              <div className="rounded-lg bg-[#0f0720] border border-[#2d1550] p-3 space-y-1 text-sm">
+              <div className="rounded-lg bg-pdv-fundo border border-pdv-borda p-3 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Valor atual</span>
+                  <span className="text-pdv-suave">Valor atual</span>
                   <span className="text-white font-medium">{fmt.format(editSale.amount)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Produto</span>
+                  <span className="text-pdv-suave">Produto</span>
                   <span className="text-white">{editSale.products?.name ?? '—'}</span>
                 </div>
               </div>
               <label className="block space-y-1">
-                <span className="text-sm text-[#9d7bc8]">Novo valor (R$)</span>
+                <span className="text-sm text-pdv-suave">Novo valor (R$)</span>
                 <input
                   type="text"
                   inputMode="decimal"
                   value={novoValor}
                   onChange={(e) => setNovoValor(e.target.value)}
                   autoFocus
-                  className="w-full h-11 rounded-lg bg-[#0f0720] border border-[#2d1550] px-3 text-white text-lg tabular-nums focus:outline-none focus:border-[#9d7bc8]"
+                  className="w-full h-11 rounded-lg bg-pdv-fundo border border-pdv-borda px-3 text-white text-lg tabular-nums focus:outline-none focus:border-pdv-suave"
                 />
               </label>
-              <p className="text-xs text-[#9d7bc8]">
+              <p className="text-xs text-pdv-suave">
                 O total do turno se ajusta sozinho.
               </p>
             </div>
           )}
           <DialogFooter className="gap-2">
             <DialogClose asChild>
-              <button className="px-4 py-2 text-sm text-[#9d7bc8] hover:text-white rounded-lg hover:bg-[#2d1550] transition-colors">
+              <button className="px-4 py-2 text-sm text-pdv-suave hover:text-white rounded-lg hover:bg-pdv-borda transition-colors">
                 Voltar
               </button>
             </DialogClose>
             <button
               onClick={handleConfirmEdit}
               disabled={editando || !novoValor.trim()}
-              className="px-4 py-2 text-sm bg-[#2d1550] text-white hover:bg-[#3d1d6b] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm bg-pdv-borda text-white hover:bg-[#3d1d6b] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {editando ? 'Salvando...' : 'Salvar valor'}
             </button>
@@ -231,31 +231,31 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
       </Dialog>
 
       <Dialog open={!!confirmSale} onOpenChange={(open) => { if (!open) setConfirmSale(null) }}>
-        <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm">
+        <DialogContent className="bg-pdv-painel border-pdv-borda text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-white">Cancelar venda</DialogTitle>
           </DialogHeader>
           {confirmSale && (
             <div className="space-y-3 py-1">
-              <p className="text-sm text-[#9d7bc8]">
+              <p className="text-sm text-pdv-suave">
                 Tem certeza que deseja cancelar esta venda?
               </p>
-              <div className="rounded-lg bg-[#0f0720] border border-[#2d1550] p-3 space-y-1 text-sm">
+              <div className="rounded-lg bg-pdv-fundo border border-pdv-borda p-3 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Valor</span>
+                  <span className="text-pdv-suave">Valor</span>
                   <span className="text-white font-medium">{fmt.format(confirmSale.amount)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Pagamento</span>
+                  <span className="text-pdv-suave">Pagamento</span>
                   <span className="text-white">{PAYMENT_LABELS[confirmSale.payment_method]}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Produto</span>
+                  <span className="text-pdv-suave">Produto</span>
                   <span className="text-white">{confirmSale.products?.name ?? '—'}</span>
                 </div>
                 {confirmSale.weight_grams > 0 && (
                   <div className="flex justify-between">
-                    <span className="text-[#9d7bc8]">Peso</span>
+                    <span className="text-pdv-suave">Peso</span>
                     <span className="text-white">{confirmSale.weight_grams}g</span>
                   </div>
                 )}
@@ -265,7 +265,7 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
           )}
           <DialogFooter className="gap-2">
             <DialogClose asChild>
-              <button className="px-4 py-2 text-sm text-[#9d7bc8] hover:text-white rounded-lg hover:bg-[#2d1550] transition-colors">
+              <button className="px-4 py-2 text-sm text-pdv-suave hover:text-white rounded-lg hover:bg-pdv-borda transition-colors">
                 Voltar
               </button>
             </DialogClose>
@@ -285,7 +285,7 @@ export function SalesHistoryTable({ sales, isLoading }: SalesHistoryTableProps) 
 
 function TableHead({ children }: { children: React.ReactNode }) {
   return (
-    <th className="px-4 py-3 text-left text-xs font-medium text-[#9d7bc8] uppercase tracking-wider">
+    <th className="px-4 py-3 text-left text-xs font-medium text-pdv-suave uppercase tracking-wider">
       {children}
     </th>
   )

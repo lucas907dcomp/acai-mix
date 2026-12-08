@@ -17,11 +17,11 @@ export function PaidItems({ items }: { items?: PaidItem[] }) {
           data-pago
         >
           <Check className="w-4 h-4 shrink-0 text-[#10b981]" strokeWidth={3} />
-          <span className="flex-1 truncate text-[#9d7bc8]">{descreverItem(i)}</span>
+          <span className="flex-1 truncate text-pdv-suave">{descreverItem(i)}</span>
           <span className="text-xs font-semibold text-[#10b981] whitespace-nowrap">
             Pago · {i.methods.map((m) => FORMA[m]).join(' + ')}
           </span>
-          <span className="text-[#9d7bc8] whitespace-nowrap">{formatCurrency(i.amount)}</span>
+          <span className="text-pdv-suave whitespace-nowrap">{formatCurrency(i.amount)}</span>
         </div>
       ))}
     </>

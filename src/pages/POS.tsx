@@ -17,6 +17,8 @@ import { ConfirmSaleButton } from '@/components/pdv/ConfirmSaleButton'
 import { CombinedOrderBar } from '@/components/pdv/CombinedOrderBar'
 import { ManualModeDialog } from '@/components/pdv/ManualModeDialog'
 import { RightPanel } from '@/components/pdv/RightPanel'
+import { PdvLanchonete } from '@/components/pdv/PdvLanchonete'
+import { useGarcomEnabled } from '@/hooks/useFinanceEnabled'
 
 export default function POS() {
   useScale()
@@ -30,6 +32,7 @@ export default function POS() {
   const paymentMethod = useSaleStore((s) => s.paymentMethod)
   const isManualMode = useScaleStore((s) => s.providerType === 'manual')
   const activeOrderId = useCombinedOrderStore((s) => s.activeOrderId)
+  const lanchonete = useGarcomEnabled()
 
   useEffect(() => {
     if (profile?.location_id && !activeShift) {
@@ -46,7 +49,7 @@ export default function POS() {
 
   if (isShiftLoading && !activeShift) {
     return (
-      <div className="flex items-center justify-center h-full text-[#9d7bc8]">
+      <div className="flex items-center justify-center h-full text-pdv-suave">
         Verificando turno...
       </div>
     )
@@ -54,6 +57,17 @@ export default function POS() {
 
   if (!activeShift) {
     return <ShiftOpenScreen />
+  }
+
+  // Lanchonete com açaí: lanches e balança na mesma tela, um pedido só.
+  if (lanchonete) {
+    return (
+      <div className="h-full flex flex-col p-4 gap-4 min-h-0">
+        <ShiftStatusBar />
+        <PdvLanchonete />
+        <ManualModeDialog />
+      </div>
+    )
   }
 
   return (

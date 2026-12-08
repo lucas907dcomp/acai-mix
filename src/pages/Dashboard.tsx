@@ -90,7 +90,7 @@ export default function Dashboard() {
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold text-white">Dashboard</h1>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-[#9d7bc8]">
+          <span className="text-xs text-pdv-suave">
             Atualizado às {format(lastRefreshed, 'HH:mm', { locale: ptBR })}
           </span>
           <button
@@ -100,14 +100,14 @@ export default function Dashboard() {
               }
             }}
             disabled={!exportQuery.data || exportQuery.data.length === 0 || exportQuery.isLoading}
-            className="flex items-center gap-1.5 text-xs text-[#9d7bc8] hover:text-white transition-colors px-2 py-1 rounded hover:bg-[#2d1550] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 text-xs text-pdv-suave hover:text-white transition-colors px-2 py-1 rounded hover:bg-pdv-borda disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Download className="w-3.5 h-3.5" />
             Exportar CSV
           </button>
           <button
             onClick={handleRefresh}
-            className="flex items-center gap-1.5 text-xs text-[#9d7bc8] hover:text-white transition-colors px-2 py-1 rounded hover:bg-[#2d1550]"
+            className="flex items-center gap-1.5 text-xs text-pdv-suave hover:text-white transition-colors px-2 py-1 rounded hover:bg-pdv-borda"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Atualizar
@@ -116,15 +116,15 @@ export default function Dashboard() {
       </div>
 
       {/* Period selector */}
-      <div className="flex gap-1 bg-[#1a0b2e] border border-[#2d1550] rounded-lg p-1 w-fit">
+      <div className="flex gap-1 bg-pdv-painel border border-pdv-borda rounded-lg p-1 w-fit">
         {PERIODS.map((p) => (
           <button
             key={p.value}
             onClick={() => setPeriod(p.value)}
             className={`px-4 py-1.5 text-sm rounded-md transition-colors ${
               period === p.value
-                ? 'bg-[#4c1e8c] text-white font-medium'
-                : 'text-[#9d7bc8] hover:text-white hover:bg-[#2d1550]'
+                ? 'bg-pdv-acento text-white font-medium'
+                : 'text-pdv-suave hover:text-white hover:bg-pdv-borda'
             }`}
           >
             {p.label}

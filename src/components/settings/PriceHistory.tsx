@@ -39,9 +39,9 @@ export function PriceHistory({ productId }: PriceHistoryProps) {
   })
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-[#9d7bc8]">Histórico de Preços</CardTitle>
+        <CardTitle className="text-sm font-medium text-pdv-suave">Histórico de Preços</CardTitle>
       </CardHeader>
       <CardContent className="p-0">
         {isLoading ? (
@@ -51,26 +51,26 @@ export function PriceHistory({ productId }: PriceHistoryProps) {
             ))}
           </div>
         ) : !data?.length ? (
-          <p className="text-center text-[#9d7bc8] text-sm py-6">
+          <p className="text-center text-pdv-suave text-sm py-6">
             Nenhuma alteração de preço registrada.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#2d1550]">
-                  <th className="py-2 px-4 text-left text-xs text-[#9d7bc8] font-medium">Data</th>
-                  <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Anterior</th>
-                  <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Novo</th>
+                <tr className="border-b border-pdv-borda">
+                  <th className="py-2 px-4 text-left text-xs text-pdv-suave font-medium">Data</th>
+                  <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Anterior</th>
+                  <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Novo</th>
                 </tr>
               </thead>
               <tbody>
                 {data.map((row) => (
-                  <tr key={row.id} className="border-b border-[#2d1550]/50">
-                    <td className="py-2.5 px-4 text-[#9d7bc8]">
+                  <tr key={row.id} className="border-b border-pdv-borda/50">
+                    <td className="py-2.5 px-4 text-pdv-suave">
                       {format(new Date(row.changed_at), "dd/MM/yy 'às' HH:mm", { locale: ptBR })}
                     </td>
-                    <td className="py-2.5 px-4 text-right text-[#9d7bc8]">
+                    <td className="py-2.5 px-4 text-right text-pdv-suave">
                       R${fmt.format(Number(row.old_price))}
                     </td>
                     <td className="py-2.5 px-4 text-right text-white font-medium">

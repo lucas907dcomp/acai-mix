@@ -47,7 +47,7 @@ export function CombinedOrderCard({ order, isActive, onConfirmRequest }: Props) 
         order.isTable ? 'min-w-[104px]' : 'min-w-[120px]',
         isActive
           ? 'border-amber-500 bg-amber-500/10'
-          : 'border-[#2d1550] bg-[#1a0b2e] hover:border-[#4c1e8c]'
+          : 'border-pdv-borda bg-pdv-painel hover:border-pdv-acento'
       )}
     >
       {/* Cancel button: mesa vazia não tem o que cancelar */}
@@ -58,7 +58,7 @@ export function CombinedOrderCard({ order, isActive, onConfirmRequest }: Props) 
           'absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full flex items-center justify-center transition-colors z-10',
           confirmingCancel
             ? 'bg-red-500 text-white'
-            : 'bg-[#2d1550] text-[#9d7bc8] hover:bg-red-500/80 hover:text-white'
+            : 'bg-pdv-borda text-pdv-suave hover:bg-red-500/80 hover:text-white'
         )}
         title={confirmingCancel ? 'Clique novamente para cancelar' : order.isTable ? 'Limpar mesa' : 'Cancelar pedido'}
         aria-label={order.isTable ? 'Limpar mesa' : 'Cancelar pedido'}
@@ -82,7 +82,7 @@ export function CombinedOrderCard({ order, isActive, onConfirmRequest }: Props) 
       <div className="flex items-center justify-between mt-1">
         <button
           onClick={(e) => { e.stopPropagation(); setShowEdit(true) }}
-          className="flex items-center gap-0.5 text-[10px] text-[#9d7bc8] hover:text-white transition-colors"
+          className="flex items-center gap-0.5 text-[10px] text-pdv-suave hover:text-white transition-colors"
           title="Ver e editar itens"
         >
           <ShoppingBag className="w-2.5 h-2.5" />

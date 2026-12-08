@@ -45,44 +45,44 @@ export default function Mesas() {
           <h1 className="flex items-center gap-2 text-2xl font-bold">
             <UtensilsCrossed className="h-6 w-6" /> Mesas
           </h1>
-          <p className="text-sm text-[#9d7bc8]">
+          <p className="text-sm text-pdv-suave">
             Pedido do garçom chega aqui com bip e sai na impressora. A conta fecha no celular do garçom.
           </p>
         </div>
         <a
           href="/garcom"
           target="_blank"
-          className="flex items-center gap-2 rounded-lg bg-[#4c1e8c] px-3 py-2 text-sm font-semibold hover:bg-[#5d2aaa]"
+          className="flex items-center gap-2 rounded-lg bg-pdv-acento px-3 py-2 text-sm font-semibold hover:bg-pdv-acento2"
         >
           <Smartphone className="h-4 w-4" /> Abrir tela do garçom
         </a>
       </header>
 
       {isLoading ? (
-        <p className="text-[#9d7bc8]">Carregando…</p>
+        <p className="text-pdv-suave">Carregando…</p>
       ) : contas.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#2d1550] p-10 text-center text-[#9d7bc8]">
+        <div className="rounded-2xl border border-dashed border-pdv-borda p-10 text-center text-pdv-suave">
           Nenhuma mesa aberta agora.
         </div>
       ) : (
         <>
-          <p className="text-sm text-[#9d7bc8]">
+          <p className="text-sm text-pdv-suave">
             {contas.length} {contas.length === 1 ? 'mesa aberta' : 'mesas abertas'} · {brl(total)} em aberto
           </p>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {contas.map((c) => (
-              <section key={c.mesa} className="rounded-2xl border border-[#2d1550] bg-[#1a0b2e] p-4">
+              <section key={c.mesa} className="rounded-2xl border border-pdv-borda bg-pdv-painel p-4">
                 <div className="mb-3 flex items-baseline justify-between">
                   <h2 className="text-xl font-bold">{rotuloMesa(c.mesa)}</h2>
                   <span className="text-xl font-bold text-[#c9a8f5]">{brl(c.total)}</span>
                 </div>
-                <p className="-mt-2 mb-3 flex items-center gap-1 text-xs text-[#9d7bc8]">
+                <p className="-mt-2 mb-3 flex items-center gap-1 text-xs text-pdv-suave">
                   <Clock className="h-3 w-3" /> aberta há {minutosDesde(c.desde, agora)} min
                 </p>
                 <div className="space-y-3">
                   {c.pedidos.map((p) => (
-                    <div key={p.id} className={`rounded-xl bg-[#0f0720] p-3 ${p.cancelado ? 'opacity-40' : ''}`}>
-                      <div className="mb-1.5 flex items-center justify-between text-xs text-[#9d7bc8]">
+                    <div key={p.id} className={`rounded-xl bg-pdv-fundo p-3 ${p.cancelado ? 'opacity-40' : ''}`}>
+                      <div className="mb-1.5 flex items-center justify-between text-xs text-pdv-suave">
                         <span>
                           #{p.numero} · {new Date(p.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                           {p.garcom && ` · ${p.garcom}`}
@@ -111,7 +111,7 @@ export default function Mesas() {
                         <div className="mt-2 flex gap-2">
                           <button
                             onClick={() => imprimirComanda(p, nome, p.impresso)}
-                            className="flex items-center gap-1.5 rounded-lg bg-[#2d1550] px-2.5 py-1.5 text-xs font-semibold hover:bg-[#3d1f6a]"
+                            className="flex items-center gap-1.5 rounded-lg bg-pdv-borda px-2.5 py-1.5 text-xs font-semibold hover:bg-[#3d1f6a]"
                           >
                             <Printer className="h-3.5 w-3.5" /> {p.impresso ? 'Reimprimir' : 'Imprimir'}
                           </button>

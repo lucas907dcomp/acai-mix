@@ -51,8 +51,8 @@ function OfflinePendingRow({
   onCancel: (sale: PendingSale) => void
 }) {
   return (
-    <tr className="border-t border-[#0f0720] bg-yellow-900/10">
-      <td className="px-3 py-2 text-[#9d7bc8] tabular-nums">
+    <tr className="border-t border-pdv-fundo bg-yellow-900/10">
+      <td className="px-3 py-2 text-pdv-suave tabular-nums">
         {new Date(sale.created_at).toLocaleTimeString('pt-BR', {
           hour: '2-digit',
           minute: '2-digit',
@@ -70,7 +70,7 @@ function OfflinePendingRow({
       <td className="px-3 py-2 text-right text-yellow-400 font-medium tabular-nums">
         {formatCurrency(sale.amount)}
       </td>
-      <td className="px-3 py-2 text-[#9d7bc8] text-xs">
+      <td className="px-3 py-2 text-pdv-suave text-xs">
         {METHOD_LABEL[sale.payment_method] ?? sale.payment_method}
       </td>
       <td className="px-3 py-2 text-right">
@@ -123,17 +123,17 @@ export function ShiftSalesContent() {
     <>
       <div className="flex-1 overflow-y-auto min-h-0">
         {isLoading && shiftPending.length === 0 ? (
-          <div className="flex items-center justify-center h-24 text-[#9d7bc8] text-sm">
+          <div className="flex items-center justify-center h-24 text-pdv-suave text-sm">
             Carregando...
           </div>
         ) : combinedCount === 0 ? (
-          <div className="flex items-center justify-center h-24 text-[#4a3570] text-sm">
+          <div className="flex items-center justify-center h-24 text-pdv-borda2 text-sm">
             Nenhuma venda neste turno
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-[#1a0b2e]">
-              <tr className="text-[#9d7bc8] text-xs">
+            <thead className="sticky top-0 bg-pdv-painel">
+              <tr className="text-pdv-suave text-xs">
                 <th className="px-3 py-2 text-left font-medium">Hora</th>
                 <th className="px-3 py-2 text-right font-medium">Peso</th>
                 <th className="px-3 py-2 text-right font-medium">Valor</th>
@@ -147,7 +147,7 @@ export function ShiftSalesContent() {
                   <tr>
                     <td
                       colSpan={5}
-                      className="px-3 py-1 bg-yellow-900/20 border-t border-[#0f0720]"
+                      className="px-3 py-1 bg-yellow-900/20 border-t border-pdv-fundo"
                     >
                       <span className="flex items-center gap-1 text-xs text-yellow-400/80">
                         <WifiOff className="w-3 h-3" />
@@ -163,9 +163,9 @@ export function ShiftSalesContent() {
               {syncedSales.map((sale) => (
                 <tr
                   key={sale.id}
-                  className="border-t border-[#0f0720] hover:bg-[#0f0720]/50 transition-colors"
+                  className="border-t border-pdv-fundo hover:bg-pdv-fundo/50 transition-colors"
                 >
-                  <td className="px-3 py-2 text-[#9d7bc8] tabular-nums">
+                  <td className="px-3 py-2 text-pdv-suave tabular-nums">
                     {new Date(sale.created_at).toLocaleTimeString('pt-BR', {
                       hour: '2-digit',
                       minute: '2-digit',
@@ -183,7 +183,7 @@ export function ShiftSalesContent() {
                   <td className="px-3 py-2 text-right text-[#10b981] font-medium tabular-nums">
                     {formatCurrency(sale.amount)}
                   </td>
-                  <td className="px-3 py-2 text-[#9d7bc8] text-xs">
+                  <td className="px-3 py-2 text-pdv-suave text-xs">
                     {METHOD_LABEL[sale.payment_method] ?? sale.payment_method}
                   </td>
                   <td className="px-1 py-2 text-right">
@@ -194,7 +194,7 @@ export function ShiftSalesContent() {
                             toast.error('A impressora não respondeu. Veja se ela está ligada e tente de novo.')
                           )
                         }
-                        className="p-1 text-[#9d7bc8] hover:text-amber-400 transition-colors"
+                        className="p-1 text-pdv-suave hover:text-amber-400 transition-colors"
                         title="Imprimir conta desta venda"
                         aria-label="Imprimir conta desta venda"
                       >
@@ -210,8 +210,8 @@ export function ShiftSalesContent() {
       </div>
 
       {totalsVisible && combinedCount > 0 && (
-        <div className="px-4 py-3 border-t border-[#2d1550] flex items-center justify-between shrink-0">
-          <span className="text-xs text-[#9d7bc8]">{combinedCount} venda{combinedCount !== 1 ? 's' : ''}</span>
+        <div className="px-4 py-3 border-t border-pdv-borda flex items-center justify-between shrink-0">
+          <span className="text-xs text-pdv-suave">{combinedCount} venda{combinedCount !== 1 ? 's' : ''}</span>
           <span className="text-sm font-semibold text-[#10b981]">{fmt.format(combinedTotal)}</span>
         </div>
       )}
@@ -220,22 +220,22 @@ export function ShiftSalesContent() {
         open={!!confirmOffline}
         onOpenChange={(open) => { if (!open) setConfirmOffline(null) }}
       >
-        <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm">
+        <DialogContent className="bg-pdv-painel border-pdv-borda text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-white">Remover venda offline</DialogTitle>
           </DialogHeader>
           {confirmOffline && (
             <div className="space-y-3 py-1">
-              <p className="text-sm text-[#9d7bc8]">
+              <p className="text-sm text-pdv-suave">
                 Remover esta venda ainda não sincronizada?
               </p>
-              <div className="rounded-lg bg-[#0f0720] border border-[#2d1550] p-3 space-y-1 text-sm">
+              <div className="rounded-lg bg-pdv-fundo border border-pdv-borda p-3 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Valor</span>
+                  <span className="text-pdv-suave">Valor</span>
                   <span className="text-white font-medium">{fmt.format(confirmOffline.amount)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9d7bc8]">Pagamento</span>
+                  <span className="text-pdv-suave">Pagamento</span>
                   <span className="text-white">{METHOD_LABEL[confirmOffline.payment_method]}</span>
                 </div>
               </div>
@@ -243,7 +243,7 @@ export function ShiftSalesContent() {
           )}
           <DialogFooter className="gap-2">
             <DialogClose asChild>
-              <button className="px-4 py-2 text-sm text-[#9d7bc8] hover:text-white rounded-lg hover:bg-[#2d1550] transition-colors">
+              <button className="px-4 py-2 text-sm text-pdv-suave hover:text-white rounded-lg hover:bg-pdv-borda transition-colors">
                 Voltar
               </button>
             </DialogClose>
@@ -263,8 +263,8 @@ export function ShiftSalesContent() {
 
 export function ShiftSalesTable() {
   return (
-    <div className="flex flex-col h-full rounded-xl bg-[#1a0b2e] border border-[#2d1550] overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#2d1550]">
+    <div className="flex flex-col h-full rounded-xl bg-pdv-painel border border-pdv-borda overflow-hidden">
+      <div className="px-4 py-3 border-b border-pdv-borda">
         <h3 className="text-sm font-semibold text-white">Vendas do turno</h3>
       </div>
       <ShiftSalesContent />

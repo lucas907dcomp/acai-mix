@@ -39,7 +39,7 @@ export function PaymentMethodSelector() {
   return (
     <div className="space-y-3">
       {/* ── First method ── */}
-      <p className="text-sm font-medium text-[#9d7bc8]">Forma de pagamento</p>
+      <p className="text-sm font-medium text-pdv-suave">Forma de pagamento</p>
       <div
         className="grid grid-cols-2 lg:grid-cols-4 gap-2"
         role="group"
@@ -58,7 +58,7 @@ export function PaymentMethodSelector() {
                 disabled && 'opacity-40 cursor-not-allowed',
                 selected
                   ? 'bg-[#10b981]/10 border-[#10b981] text-[#10b981]'
-                  : 'bg-[#1a0b2e] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                  : 'bg-pdv-painel border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
               )}
             >
               <Icon className="w-6 h-6 flex-shrink-0" />
@@ -78,7 +78,7 @@ export function PaymentMethodSelector() {
       {paymentMethod && !disabled && !secondMethod && (
         <button
           onClick={() => setSecondMethod(METHODS.find((m) => m.method !== paymentMethod)!.method)}
-          className="flex items-center gap-1.5 text-xs text-[#9d7bc8] hover:text-white transition-colors"
+          className="flex items-center gap-1.5 text-xs text-pdv-suave hover:text-white transition-colors"
         >
           <SplitSquareHorizontal className="w-3.5 h-3.5" />
           Dividir pagamento
@@ -87,12 +87,12 @@ export function PaymentMethodSelector() {
 
       {/* ── Split section ── */}
       {paymentMethod && secondMethod !== null && (
-        <div className="rounded-xl border border-[#2d1550] p-3 space-y-3 bg-[#0f0720]/50">
+        <div className="rounded-xl border border-pdv-borda p-3 space-y-3 bg-pdv-fundo/50">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-[#9d7bc8]">Dividir com</p>
+            <p className="text-xs font-medium text-pdv-suave">Dividir com</p>
             <button
               onClick={clearSplit}
-              className="text-[#9d7bc8] hover:text-white transition-colors"
+              className="text-pdv-suave hover:text-white transition-colors"
               aria-label="Cancelar divisão"
             >
               <X className="w-4 h-4" />
@@ -110,7 +110,7 @@ export function PaymentMethodSelector() {
                   'flex items-center gap-2 px-3 py-2.5 rounded-xl border font-medium text-sm transition-all',
                   secondMethod === method
                     ? 'bg-[#10b981]/10 border-[#10b981] text-[#10b981]'
-                    : 'bg-[#1a0b2e] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                    : 'bg-pdv-painel border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                 )}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -121,7 +121,7 @@ export function PaymentMethodSelector() {
 
           {/* Second amount input */}
           <div className="space-y-1.5">
-            <label className="text-xs text-[#9d7bc8]">
+            <label className="text-xs text-pdv-suave">
               Quanto vai no {methodLabel(secondMethod)}?
             </label>
             <input
@@ -137,10 +137,10 @@ export function PaymentMethodSelector() {
                 if (!isNaN(val) && val > 0) setSecondAmount(val)
               }}
               placeholder="R$ 0,00"
-              className="w-full px-3 py-2 rounded-lg bg-[#0f0720] border border-[#2d1550] text-white placeholder-[#4a3570] focus:outline-none focus:ring-1 focus:ring-[#4c1e8c] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-pdv-fundo border border-pdv-borda text-white placeholder-pdv-borda2 focus:outline-none focus:ring-1 focus:ring-pdv-acento text-sm"
             />
             {firstAmount !== null && firstAmount > 0 && (
-              <p className="text-xs text-[#9d7bc8]">
+              <p className="text-xs text-pdv-suave">
                 Restante no {methodLabel(paymentMethod)}:{' '}
                 <span className="text-white font-medium">{formatCurrency(firstAmount)}</span>
               </p>
@@ -150,7 +150,7 @@ export function PaymentMethodSelector() {
           {/* Cash flow for second method if cash */}
           {secondMethod === 'cash' && secondAmount !== null && secondAmount > 0 && (
             <div className="space-y-2 pt-1">
-              <p className="text-xs text-[#9d7bc8]">Valor recebido em dinheiro</p>
+              <p className="text-xs text-pdv-suave">Valor recebido em dinheiro</p>
               <div className="flex flex-wrap gap-1.5">
                 {getQuickValues(secondAmount).map((v) => (
                   <button
@@ -160,7 +160,7 @@ export function PaymentMethodSelector() {
                       'px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors',
                       secondAmountReceived === v
                         ? 'bg-[#10b981]/10 border-[#10b981] text-[#10b981]'
-                        : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                        : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                     )}
                   >
                     {formatCurrency(v)}
@@ -180,8 +180,8 @@ export function PaymentMethodSelector() {
                 }}
                 placeholder={`Mín. ${formatCurrency(secondAmount)}`}
                 className={cn(
-                  'w-full px-3 py-2 rounded-lg bg-[#0f0720] border text-white placeholder-[#4a3570] focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]',
-                  secondCashInsufficient ? 'border-red-500' : 'border-[#2d1550]'
+                  'w-full px-3 py-2 rounded-lg bg-pdv-fundo border text-white placeholder-pdv-borda2 focus:outline-none focus:ring-1 focus:ring-pdv-acento',
+                  secondCashInsufficient ? 'border-red-500' : 'border-pdv-borda'
                 )}
               />
               {secondCashInsufficient && (
@@ -191,7 +191,7 @@ export function PaymentMethodSelector() {
               )}
               {secondChange !== null && secondChange >= 0 && (
                 <div className="flex items-baseline justify-between">
-                  <span className="text-xs text-[#9d7bc8]">Troco</span>
+                  <span className="text-xs text-pdv-suave">Troco</span>
                   <span className="text-2xl font-bold text-[#10b981]">
                     {formatCurrency(secondChange)}
                   </span>

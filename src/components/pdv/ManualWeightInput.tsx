@@ -39,22 +39,22 @@ export function ManualWeightInput({ provider }: ManualWeightInputProps) {
       : null
 
     return (
-      <div className="rounded-xl bg-[#1a0b2e] border border-[#2d1550] p-4 space-y-3">
+      <div className="rounded-xl bg-pdv-painel border border-pdv-borda p-4 space-y-3">
         {capturedWeight !== null && pricePerKg && (
-          <p className="text-sm text-[#9d7bc8]">
+          <p className="text-sm text-pdv-suave">
             {capturedWeight}g × {pricePerKg}/kg
           </p>
         )}
 
         {capturedWeight !== null && hasCasquinha && (
-          <div className="space-y-1 text-sm border-t border-[#2d1550] pt-3">
-            <div className="flex justify-between text-[#9d7bc8]">
+          <div className="space-y-1 text-sm border-t border-pdv-borda pt-3">
+            <div className="flex justify-between text-pdv-suave">
               <span>Açaí {capturedWeight}g</span>
               <span className="tabular-nums">
                 {formatCurrency(capturedAmount - casquinhaPrice)}
               </span>
             </div>
-            <div className="flex justify-between text-[#9d7bc8]">
+            <div className="flex justify-between text-pdv-suave">
               <span>+ Casquinha</span>
               <span className="tabular-nums">{formatCurrency(casquinhaPrice)}</span>
             </div>
@@ -73,7 +73,7 @@ export function ManualWeightInput({ provider }: ManualWeightInputProps) {
             setDigits('')
             setError(null)
           }}
-          className="w-full py-1.5 rounded-lg border border-[#2d1550] text-[#9d7bc8] hover:text-white text-sm transition-colors"
+          className="w-full py-1.5 rounded-lg border border-pdv-borda text-pdv-suave hover:text-white text-sm transition-colors"
         >
           Alterar valor
         </button>
@@ -140,11 +140,11 @@ export function ManualWeightInput({ provider }: ManualWeightInputProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <label htmlFor="manual-value" className="text-sm text-[#9d7bc8]">
+      <label htmlFor="manual-value" className="text-sm text-pdv-suave">
         Valor da venda (R$)
       </label>
       <div className="relative">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-2xl font-bold text-[#4a3570] pointer-events-none select-none">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-2xl font-bold text-pdv-borda2 pointer-events-none select-none">
           R$
         </span>
         <Input
@@ -155,7 +155,7 @@ export function ManualWeightInput({ provider }: ManualWeightInputProps) {
           onChange={handleChange}
           onPaste={handlePaste}
           onKeyDown={handleKeyDown}
-          className="pl-12 text-4xl h-16 text-center font-bold bg-[#0f0720] border-[#2d1550] text-white placeholder:text-[#4a3570] focus-visible:ring-[#4c1e8c]"
+          className="pl-12 text-4xl h-16 text-center font-bold bg-pdv-fundo border-pdv-borda text-white placeholder:text-pdv-borda2 focus-visible:ring-pdv-acento"
           aria-label="Valor manual da venda em reais"
           aria-describedby={error ? 'value-error' : undefined}
           autoFocus
@@ -169,7 +169,7 @@ export function ManualWeightInput({ provider }: ManualWeightInputProps) {
       <Button
         onClick={handleConfirm}
         disabled={centavos === 0 || !pricePerGram}
-        className="h-14 text-lg bg-[#4c1e8c] hover:bg-[#5d2aaa] disabled:opacity-40 text-white"
+        className="h-14 text-lg bg-pdv-acento hover:bg-pdv-acento2 disabled:opacity-40 text-white"
       >
         Confirmar Valor
       </Button>

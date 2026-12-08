@@ -138,29 +138,29 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) handleClose() }}>
-      <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm w-full">
+      <DialogContent className="bg-pdv-painel border-pdv-borda text-white max-w-sm w-full">
         <DialogHeader>
           <DialogTitle className="text-white text-lg">{product.name}</DialogTitle>
-          <p className="text-[#9d7bc8] text-sm">{formatCurrency(unitPrice)} por unidade</p>
+          <p className="text-pdv-suave text-sm">{formatCurrency(unitPrice)} por unidade</p>
         </DialogHeader>
 
         {/* Quantity selector */}
-        <div className="flex items-center justify-between gap-4 bg-[#0f0720] rounded-xl p-4">
+        <div className="flex items-center justify-between gap-4 bg-pdv-fundo rounded-xl p-4">
           <button
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             disabled={qty <= 1}
-            className="w-10 h-10 rounded-full bg-[#2d1550] text-white flex items-center justify-center hover:bg-[#4c1e8c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="w-10 h-10 rounded-full bg-pdv-borda text-white flex items-center justify-center hover:bg-pdv-acento disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <Minus className="w-4 h-4" />
           </button>
           <div className="text-center">
             <span className="text-4xl font-bold text-white">{qty}</span>
-            <p className="text-xs text-[#9d7bc8] mt-0.5">unidade{qty !== 1 ? 's' : ''}</p>
+            <p className="text-xs text-pdv-suave mt-0.5">unidade{qty !== 1 ? 's' : ''}</p>
           </div>
           <button
             onClick={() => setQty((q) => Math.min(99, q + 1))}
             disabled={qty >= 99}
-            className="w-10 h-10 rounded-full bg-[#2d1550] text-white flex items-center justify-center hover:bg-[#4c1e8c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="w-10 h-10 rounded-full bg-pdv-borda text-white flex items-center justify-center hover:bg-pdv-acento disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -168,7 +168,7 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
 
         {/* Total */}
         <div className="flex items-baseline justify-between px-1">
-          <span className="text-sm text-[#9d7bc8]">Total</span>
+          <span className="text-sm text-pdv-suave">Total</span>
           <span className="text-3xl font-bold text-white">{formatCurrency(total)}</span>
         </div>
 
@@ -184,7 +184,7 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
             <div className="flex gap-2">
               <button
                 onClick={handleClose}
-                className="flex-1 py-3 rounded-xl border border-[#2d1550] text-[#9d7bc8] text-sm hover:bg-[#2d1550] hover:text-white transition-colors"
+                className="flex-1 py-3 rounded-xl border border-pdv-borda text-pdv-suave text-sm hover:bg-pdv-borda hover:text-white transition-colors"
               >
                 Cancelar
               </button>
@@ -200,7 +200,7 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
           <>
             {/* Payment method */}
             <div className="space-y-2">
-              <p className="text-sm font-medium text-[#9d7bc8]">Forma de pagamento</p>
+              <p className="text-sm font-medium text-pdv-suave">Forma de pagamento</p>
               <div className="grid grid-cols-2 gap-2">
                 {PAYMENT_METHODS.map(({ method, label, Icon }) => (
                   <button
@@ -214,7 +214,7 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
                       'flex items-center gap-2 px-3 py-3 rounded-xl border font-medium text-sm transition-all',
                       paymentMethod === method
                         ? 'bg-[#10b981]/10 border-[#10b981] text-[#10b981]'
-                        : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                        : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                     )}
                   >
                     <Icon className="w-4 h-4 flex-shrink-0" />
@@ -236,7 +236,7 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
                         'px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors',
                         amountReceived === v
                           ? 'bg-[#10b981]/10 border-[#10b981] text-[#10b981]'
-                          : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                          : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                       )}
                     >
                       {formatCurrency(v)}
@@ -256,8 +256,8 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
                   }}
                   placeholder={`Mín. ${formatCurrency(total)}`}
                   className={cn(
-                    'w-full px-3 py-2 rounded-lg bg-[#0f0720] border text-white placeholder-[#4a3570] focus:outline-none focus:ring-2 focus:ring-[#4c1e8c] text-lg',
-                    isInsufficient ? 'border-red-500' : 'border-[#2d1550]'
+                    'w-full px-3 py-2 rounded-lg bg-pdv-fundo border text-white placeholder-pdv-borda2 focus:outline-none focus:ring-2 focus:ring-pdv-acento text-lg',
+                    isInsufficient ? 'border-red-500' : 'border-pdv-borda'
                   )}
                 />
                 {isInsufficient && (
@@ -265,7 +265,7 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
                 )}
                 {change !== null && change >= 0 && (
                   <div className="flex items-baseline justify-between">
-                    <span className="text-sm text-[#9d7bc8]">Troco</span>
+                    <span className="text-sm text-pdv-suave">Troco</span>
                     <span className="text-3xl font-bold text-[#10b981]">{formatCurrency(change)}</span>
                   </div>
                 )}
@@ -276,14 +276,14 @@ export function UnitSaleModal({ product, open, onClose }: Props) {
             <div className="flex gap-2 pt-1">
               <button
                 onClick={handleClose}
-                className="flex-1 py-3 rounded-xl border border-[#2d1550] text-[#9d7bc8] text-sm hover:bg-[#2d1550] hover:text-white transition-colors"
+                className="flex-1 py-3 rounded-xl border border-pdv-borda text-pdv-suave text-sm hover:bg-pdv-borda hover:text-white transition-colors"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleConfirm}
                 disabled={!canConfirm}
-                className="flex-1 py-3 rounded-xl bg-[#4c1e8c] text-white text-sm font-semibold hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex-1 py-3 rounded-xl bg-pdv-acento text-white text-sm font-semibold hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {isConfirming ? 'Confirmando...' : 'Confirmar venda'}
               </button>

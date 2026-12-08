@@ -94,16 +94,16 @@ function AddConsumptionDialog({
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && handleClose()}>
-      <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm">
+      <DialogContent className="bg-pdv-painel border-pdv-borda text-white max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-white">Registrar consumo</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-2">
           <div className="space-y-1.5">
-            <label className="text-sm text-[#9d7bc8]">Funcionária</label>
+            <label className="text-sm text-pdv-suave">Funcionária</label>
             <select
               {...register('employee_id')}
-              className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]"
+              className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento"
             >
               <option value="">Selecione...</option>
               {activeEmployees.map((e) => (
@@ -118,24 +118,24 @@ function AddConsumptionDialog({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm text-[#9d7bc8]">Valor (R$)</label>
+            <label className="text-sm text-pdv-suave">Valor (R$)</label>
             <input
               type="number"
               step="0.01"
               min="0.01"
               placeholder="0,00"
               {...register('amount', { valueAsNumber: true })}
-              className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]"
+              className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento"
             />
             {errors.amount && <p className="text-red-400 text-xs">{errors.amount.message}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm text-[#9d7bc8]">Data</label>
+            <label className="text-sm text-pdv-suave">Data</label>
             <input
               type="date"
               {...register('consumed_at')}
-              className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c] [color-scheme:dark]"
+              className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento [color-scheme:dark]"
             />
             {errors.consumed_at && (
               <p className="text-red-400 text-xs">{errors.consumed_at.message}</p>
@@ -143,14 +143,14 @@ function AddConsumptionDialog({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm text-[#9d7bc8]">
+            <label className="text-sm text-pdv-suave">
               Descrição <span className="text-xs">(opcional)</span>
             </label>
             <input
               type="text"
               placeholder="Ex: açaí + picolé"
               {...register('description')}
-              className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]"
+              className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento"
             />
           </div>
 
@@ -158,14 +158,14 @@ function AddConsumptionDialog({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] disabled:opacity-40 transition-colors"
+              className="flex-1 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] disabled:opacity-40 transition-colors"
             >
               {isSubmitting ? 'Salvando...' : 'Salvar'}
             </button>
             <button
               type="button"
               onClick={handleClose}
-              className="px-4 py-2 text-sm rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white transition-colors"
+              className="px-4 py-2 text-sm rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white transition-colors"
             >
               Cancelar
             </button>
@@ -191,7 +191,7 @@ function EmployeeConsumptionCard({
   const total = entries.reduce((sum, e) => sum + e.amount, 0)
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-medium text-white">{employee.name}</CardTitle>
@@ -200,7 +200,7 @@ function EmployeeConsumptionCard({
             {entries.length > 0 && (
               <button
                 onClick={() => setExpanded((v) => !v)}
-                className="text-xs text-[#9d7bc8] hover:text-white transition-colors"
+                className="text-xs text-pdv-suave hover:text-white transition-colors"
               >
                 {expanded ? (
                   <X className="w-4 h-4" />
@@ -212,28 +212,28 @@ function EmployeeConsumptionCard({
           </div>
         </div>
         {entries.length === 0 && (
-          <p className="text-xs text-[#9d7bc8] mt-1">Nenhum consumo neste mês</p>
+          <p className="text-xs text-pdv-suave mt-1">Nenhum consumo neste mês</p>
         )}
       </CardHeader>
 
       {expanded && entries.length > 0 && (
         <CardContent className="pt-0">
-          <div className="space-y-2 border-t border-[#2d1550] pt-3">
+          <div className="space-y-2 border-t border-pdv-borda pt-3">
             {entries.map((e) => (
               <div key={e.id} className="flex items-center justify-between gap-2 text-sm">
                 <div className="min-w-0 flex items-center gap-2 flex-wrap">
                   <span className="text-white font-medium">{formatCurrency(e.amount)}</span>
                   {e.description && (
-                    <span className="text-[#9d7bc8] truncate">{e.description}</span>
+                    <span className="text-pdv-suave truncate">{e.description}</span>
                   )}
-                  <span className="text-[#9d7bc8] text-xs">
+                  <span className="text-pdv-suave text-xs">
                     {format(parseISO(e.consumed_at), 'dd/MM', { locale: ptBR })}
                   </span>
                 </div>
                 {onDelete && (
                   <button
                     onClick={() => onDelete(e.id)}
-                    className="text-[#9d7bc8] hover:text-red-400 transition-colors flex-shrink-0"
+                    className="text-pdv-suave hover:text-red-400 transition-colors flex-shrink-0"
                     aria-label="Remover lançamento"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -294,14 +294,14 @@ function ConsumptionsTab({ employees, canEdit }: { employees: Employee[]; canEdi
         <div className="flex items-center gap-2">
           <button
             onClick={prevMonth}
-            className="p-1.5 rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white transition-colors"
+            className="p-1.5 rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <div className="text-center min-w-[140px]">
             <p className="text-white font-medium capitalize">{monthLabel(year, month)}</p>
             {!isLoading && (
-              <p className="text-xs text-[#9d7bc8]">
+              <p className="text-xs text-pdv-suave">
                 Total:{' '}
                 <span className="text-[#c084fc] font-medium">{formatCurrency(totalMonth)}</span>
               </p>
@@ -310,7 +310,7 @@ function ConsumptionsTab({ employees, canEdit }: { employees: Employee[]; canEdi
           <button
             onClick={nextMonth}
             disabled={isCurrentMonth}
-            className="p-1.5 rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="p-1.5 rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -318,7 +318,7 @@ function ConsumptionsTab({ employees, canEdit }: { employees: Employee[]; canEdi
         <button
           onClick={() => setDialogOpen(true)}
           disabled={activeEmployees.length === 0}
-          className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           <Plus className="w-4 h-4" />
           Registrar
@@ -331,9 +331,9 @@ function ConsumptionsTab({ employees, canEdit }: { employees: Employee[]; canEdi
           <Skeleton className="h-20 w-full" />
         </div>
       ) : activeEmployees.length === 0 ? (
-        <Card className="bg-[#1a0b2e] border-[#2d1550]">
+        <Card className="bg-pdv-painel border-pdv-borda">
           <CardContent className="py-8 text-center">
-            <p className="text-[#9d7bc8] text-sm">
+            <p className="text-pdv-suave text-sm">
               Nenhuma funcionária ativa. Cadastre na aba Funcionárias.
             </p>
           </CardContent>
@@ -403,7 +403,7 @@ function EmployeesTab() {
       <div className="flex justify-end">
         <button
           onClick={() => setAdding((v) => !v)}
-          className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] transition-colors"
+          className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] transition-colors"
         >
           <UserPlus className="w-4 h-4" />
           Nova funcionária
@@ -411,7 +411,7 @@ function EmployeesTab() {
       </div>
 
       {adding && (
-        <Card className="bg-[#1a0b2e] border-[#2d1550]">
+        <Card className="bg-pdv-painel border-pdv-borda">
           <CardContent className="pt-4">
             <form onSubmit={handleSubmit(onSubmit)} className="flex gap-2">
               <div className="flex-1 space-y-1">
@@ -420,14 +420,14 @@ function EmployeesTab() {
                   placeholder="Nome da funcionária"
                   autoFocus
                   {...register('name')}
-                  className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]"
+                  className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento"
                 />
                 {errors.name && <p className="text-red-400 text-xs">{errors.name.message}</p>}
               </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] disabled:opacity-40 transition-colors"
+                className="px-4 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] disabled:opacity-40 transition-colors"
               >
                 {isSubmitting ? '...' : 'Salvar'}
               </button>
@@ -437,7 +437,7 @@ function EmployeesTab() {
                   reset()
                   setAdding(false)
                 }}
-                className="px-3 py-2 text-sm rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white transition-colors"
+                className="px-3 py-2 text-sm rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -452,13 +452,13 @@ function EmployeesTab() {
           <Skeleton className="h-14 w-full" />
         </div>
       ) : employees && employees.length > 0 ? (
-        <Card className="bg-[#1a0b2e] border-[#2d1550]">
+        <Card className="bg-pdv-painel border-pdv-borda">
           <CardContent className="p-0">
-            <ul className="divide-y divide-[#2d1550]">
+            <ul className="divide-y divide-pdv-borda">
               {employees.map((emp) => (
                 <li key={emp.id} className="flex items-center justify-between px-4 py-3">
                   <span
-                    className={`text-sm font-medium ${emp.active ? 'text-white' : 'text-[#9d7bc8] line-through'}`}
+                    className={`text-sm font-medium ${emp.active ? 'text-white' : 'text-pdv-suave line-through'}`}
                   >
                     {emp.name}
                   </span>
@@ -467,7 +467,7 @@ function EmployeesTab() {
                     className={`text-xs px-3 py-1 rounded-full transition-colors ${
                       emp.active
                         ? 'text-red-400 hover:bg-red-950/30'
-                        : 'text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white'
+                        : 'text-pdv-suave hover:bg-pdv-borda hover:text-white'
                     }`}
                   >
                     {emp.active ? 'Desativar' : 'Reativar'}
@@ -478,9 +478,9 @@ function EmployeesTab() {
           </CardContent>
         </Card>
       ) : (
-        <Card className="bg-[#1a0b2e] border-[#2d1550]">
+        <Card className="bg-pdv-painel border-pdv-borda">
           <CardContent className="py-8 text-center">
-            <p className="text-[#9d7bc8] text-sm">Nenhuma funcionária cadastrada ainda.</p>
+            <p className="text-pdv-suave text-sm">Nenhuma funcionária cadastrada ainda.</p>
           </CardContent>
         </Card>
       )}
@@ -499,17 +499,17 @@ export default function EmployeeConsumptionPage() {
       <h1 className="text-xl font-semibold text-white">Consumo de Funcionárias</h1>
 
       <Tabs defaultValue="consumptions">
-        <TabsList className="bg-[#1a0b2e] border border-[#2d1550] w-full">
+        <TabsList className="bg-pdv-painel border border-pdv-borda w-full">
           <TabsTrigger
             value="consumptions"
-            className="flex-1 data-[state=active]:bg-[#4c1e8c] data-[state=active]:text-white text-[#9d7bc8]"
+            className="flex-1 data-[state=active]:bg-pdv-acento data-[state=active]:text-white text-pdv-suave"
           >
             Consumos
           </TabsTrigger>
           {canEdit && (
             <TabsTrigger
               value="employees"
-              className="flex-1 data-[state=active]:bg-[#4c1e8c] data-[state=active]:text-white text-[#9d7bc8]"
+              className="flex-1 data-[state=active]:bg-pdv-acento data-[state=active]:text-white text-pdv-suave"
             >
               Funcionárias
             </TabsTrigger>

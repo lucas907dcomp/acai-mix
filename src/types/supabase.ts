@@ -271,6 +271,7 @@ export type Database = {
           garcom_enabled: boolean
           id: string
           logo_url: string | null
+          pdv_tema: string | null
           name: string
           pay_by_item: boolean
           pix_chave: string | null
@@ -301,6 +302,7 @@ export type Database = {
           garcom_enabled?: boolean
           id?: string
           logo_url?: string | null
+          pdv_tema?: string | null
           name: string
           pay_by_item?: boolean
           pix_chave?: string | null
@@ -330,6 +332,7 @@ export type Database = {
           garcom_enabled?: boolean
           id?: string
           logo_url?: string | null
+          pdv_tema?: string | null
           name?: string
           pay_by_item?: boolean
           pix_chave?: string | null

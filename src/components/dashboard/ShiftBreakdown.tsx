@@ -21,15 +21,15 @@ function ShiftRow({ shift }: { shift: ShiftSummaryRow }) {
   return (
     <>
       <tr
-        className="border-b border-[#2d1550] hover:bg-[#2d1550]/30 cursor-pointer transition-colors"
+        className="border-b border-pdv-borda hover:bg-pdv-borda/30 cursor-pointer transition-colors"
         onClick={() => setExpanded((v) => !v)}
       >
         <td className="py-3 px-4 text-sm">
           <div className="flex items-center gap-2">
             {expanded ? (
-              <ChevronDown className="w-3.5 h-3.5 text-[#9d7bc8] flex-shrink-0" />
+              <ChevronDown className="w-3.5 h-3.5 text-pdv-suave flex-shrink-0" />
             ) : (
-              <ChevronRight className="w-3.5 h-3.5 text-[#9d7bc8] flex-shrink-0" />
+              <ChevronRight className="w-3.5 h-3.5 text-pdv-suave flex-shrink-0" />
             )}
             <span className="text-white font-medium">Turno {shift.shift_number}</span>
             {isOpen && (
@@ -39,7 +39,7 @@ function ShiftRow({ shift }: { shift: ShiftSummaryRow }) {
             )}
           </div>
         </td>
-        <td className="py-3 px-4 text-sm text-[#9d7bc8]">
+        <td className="py-3 px-4 text-sm text-pdv-suave">
           {formatTime(shift.opened_at)}
           {' — '}
           {shift.closed_at ? formatTime(shift.closed_at) : 'agora'}
@@ -48,21 +48,21 @@ function ShiftRow({ shift }: { shift: ShiftSummaryRow }) {
         <td className="py-3 px-4 text-sm text-white text-right font-medium">
           {fmt.format(Number(shift.total_amount))}
         </td>
-        <td className="py-3 px-4 text-sm text-[#9d7bc8] text-right">
+        <td className="py-3 px-4 text-sm text-pdv-suave text-right">
           {fmt.format(Number(shift.avg_ticket))}
         </td>
       </tr>
       {expanded && (
-        <tr className="border-b border-[#2d1550] bg-[#150926]">
+        <tr className="border-b border-pdv-borda bg-[#150926]">
           <td colSpan={5} className="px-8 py-3">
             <div className="flex gap-6 text-sm">
-              <span className="text-[#9d7bc8]">
+              <span className="text-pdv-suave">
                 PIX: <span className="text-white">{fmt.format(Number(shift.total_pix))}</span>
               </span>
-              <span className="text-[#9d7bc8]">
+              <span className="text-pdv-suave">
                 Cartão: <span className="text-white">{fmt.format(Number(shift.total_card))}</span>
               </span>
-              <span className="text-[#9d7bc8]">
+              <span className="text-pdv-suave">
                 Dinheiro: <span className="text-white">{fmt.format(Number(shift.total_cash))}</span>
               </span>
             </div>
@@ -93,9 +93,9 @@ export function ShiftBreakdown({ locationId }: ShiftBreakdownProps) {
   )
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-[#9d7bc8]">
+        <CardTitle className="text-sm font-medium text-pdv-suave">
           Histórico de Turnos
         </CardTitle>
       </CardHeader>
@@ -107,17 +107,17 @@ export function ShiftBreakdown({ locationId }: ShiftBreakdownProps) {
             ))}
           </div>
         ) : sorted.length === 0 ? (
-          <p className="text-center text-[#9d7bc8] text-sm py-8">Nenhum turno registrado.</p>
+          <p className="text-center text-pdv-suave text-sm py-8">Nenhum turno registrado.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#2d1550]">
-                  <th className="py-2 px-4 text-left text-xs text-[#9d7bc8] font-medium">Turno</th>
-                  <th className="py-2 px-4 text-left text-xs text-[#9d7bc8] font-medium">Horário</th>
-                  <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Vendas</th>
-                  <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Faturamento</th>
-                  <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Ticket Médio</th>
+                <tr className="border-b border-pdv-borda">
+                  <th className="py-2 px-4 text-left text-xs text-pdv-suave font-medium">Turno</th>
+                  <th className="py-2 px-4 text-left text-xs text-pdv-suave font-medium">Horário</th>
+                  <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Vendas</th>
+                  <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Faturamento</th>
+                  <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Ticket Médio</th>
                 </tr>
               </thead>
               <tbody>
@@ -126,8 +126,8 @@ export function ShiftBreakdown({ locationId }: ShiftBreakdownProps) {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-[#4c1e8c]">
-                  <td colSpan={2} className="py-3 px-4 text-xs text-[#9d7bc8] font-medium">
+                <tr className="border-t border-pdv-acento">
+                  <td colSpan={2} className="py-3 px-4 text-xs text-pdv-suave font-medium">
                     Total ({sorted.length} turno{sorted.length !== 1 ? 's' : ''})
                   </td>
                   <td className="py-3 px-4 text-sm text-white text-right font-semibold">

@@ -66,7 +66,7 @@ export function SimularCliente({ onFechar }: { onFechar: () => void }) {
   }
 
   return (
-    <aside className="flex flex-col h-[calc(100vh-3rem)] min-h-[420px] xl:sticky xl:top-6 self-start w-full rounded-xl border border-[#2d1550] overflow-hidden bg-[#efe7dd]">
+    <aside className="flex flex-col h-[calc(100vh-3rem)] min-h-[420px] xl:sticky xl:top-6 self-start w-full rounded-xl border border-pdv-borda overflow-hidden bg-[#efe7dd]">
       <header className="flex items-center justify-between gap-2 px-4 py-3 bg-[#075e54] text-white">
         <div>
           <p className="font-semibold">{textos.simular.titulo}</p>

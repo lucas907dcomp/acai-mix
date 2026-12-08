@@ -21,9 +21,9 @@ export function PaymentBreakdown({ pix, card, cash, total, isLoading }: PaymentB
   const values = { pix, card, cash }
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-[#9d7bc8]">Por Tipo de Pagamento</CardTitle>
+        <CardTitle className="text-sm font-medium text-pdv-suave">Por Tipo de Pagamento</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {isLoading ? (
@@ -60,10 +60,10 @@ export function PaymentBreakdown({ pix, card, cash, total, isLoading }: PaymentB
                   <div key={key} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className={`w-2 h-2 rounded-full ${color} opacity-80 flex-shrink-0`} />
-                      <span className="text-sm text-[#9d7bc8]">{label}</span>
+                      <span className="text-sm text-pdv-suave">{label}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-[#9d7bc8]">{pct.toFixed(1)}%</span>
+                      <span className="text-xs text-pdv-suave">{pct.toFixed(1)}%</span>
                       <span className="text-sm font-medium text-white w-28 text-right">
                         {fmt.format(value)}
                       </span>

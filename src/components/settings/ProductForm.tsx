@@ -134,12 +134,12 @@ export function ProductForm({
   }
 
   const inputClass =
-    'w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c] focus:border-[#4c1e8c]'
+    'w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento focus:border-pdv-acento'
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="space-y-1.5">
-        <label className="text-sm text-[#9d7bc8]" htmlFor="product-name">
+        <label className="text-sm text-pdv-suave" htmlFor="product-name">
           Nome
         </label>
         <input
@@ -155,7 +155,7 @@ export function ProductForm({
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-sm text-[#9d7bc8]" htmlFor="product-unit-price">
+        <label className="text-sm text-pdv-suave" htmlFor="product-unit-price">
           Preço unitário (R$)
         </label>
         <input
@@ -174,7 +174,7 @@ export function ProductForm({
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-sm text-[#9d7bc8]" htmlFor="product-category">
+        <label className="text-sm text-pdv-suave" htmlFor="product-category">
           Categoria <span className="text-xs">(opcional)</span>
         </label>
         <input
@@ -196,7 +196,7 @@ export function ProductForm({
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-sm text-[#9d7bc8]" htmlFor="product-sort-order">
+        <label className="text-sm text-pdv-suave" htmlFor="product-sort-order">
           Ordem de exibição
         </label>
         <input
@@ -210,7 +210,7 @@ export function ProductForm({
         {errors.sort_order && (
           <p className="text-red-400 text-xs">{errors.sort_order.message}</p>
         )}
-        <p className="text-[#9d7bc8] text-xs">
+        <p className="text-pdv-suave text-xs">
           Menor valor aparece primeiro no PDV.
         </p>
       </div>
@@ -220,14 +220,14 @@ export function ProductForm({
           type="button"
           onClick={onCancel}
           disabled={isSubmitting}
-          className="px-4 py-2 text-sm rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-4 py-2 text-sm rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={!isValid || isSubmitting}
-          className="px-4 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-4 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           {isSubmitting ? 'Salvando...' : isEditMode ? 'Salvar alterações' : 'Criar produto'}
         </button>

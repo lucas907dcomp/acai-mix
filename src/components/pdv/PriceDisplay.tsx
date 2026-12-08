@@ -62,17 +62,17 @@ export function PriceDisplay() {
 
   if (isLoading) {
     return (
-      <div className="rounded-xl bg-[#1a0b2e] border border-[#2d1550] p-4 animate-pulse h-28" />
+      <div className="rounded-xl bg-pdv-painel border border-pdv-borda p-4 animate-pulse h-28" />
     )
   }
 
   return (
     <div
-      className={`rounded-xl bg-[#1a0b2e] border border-[#2d1550] space-y-3 ${singleShot ? 'px-4 py-2.5' : 'p-4'}`}
+      className={`rounded-xl bg-pdv-painel border border-pdv-borda space-y-3 ${singleShot ? 'px-4 py-2.5' : 'p-4'}`}
     >
       {/* Peso × preço/kg */}
       {displayWeight !== null && pricePerGram && (
-        <p className="text-sm text-[#9d7bc8]">
+        <p className="text-sm text-pdv-suave">
           {displayWeight}g ×{' '}
           {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(
             pricePerGram * 1000
@@ -92,8 +92,8 @@ export function PriceDisplay() {
             onClick={toggleCasquinha}
             className={`flex items-center gap-2 rounded-lg px-3 py-2 border transition-colors shrink-0 ${
               hasCasquinha
-                ? 'bg-[#2d1550] border-[#4c1e8c] text-white'
-                : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                ? 'bg-pdv-borda border-pdv-acento text-white'
+                : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
             }`}
           >
             <IceCreamCone size={16} />
@@ -102,7 +102,7 @@ export function PriceDisplay() {
             </span>
             <span
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                hasCasquinha ? 'bg-[#10b981]' : 'bg-[#4a3570]'
+                hasCasquinha ? 'bg-[#10b981]' : 'bg-pdv-borda2'
               }`}
             >
               <span
@@ -138,8 +138,8 @@ export function PriceDisplay() {
             disabled={!singleShot && (!currentWeight || currentWeight <= 0 || !pricePerGram)}
             className={
               singleShot
-                ? 'shrink-0 px-5 py-2.5 rounded-lg border border-[#9d7bc8] bg-[#2d1550] text-white font-semibold hover:bg-[#3d1f6e] transition-colors'
-                : 'shrink-0 px-4 py-2.5 rounded-lg border border-[#2d1550] text-[#9d7bc8] hover:text-white hover:border-[#4c1e8c] disabled:opacity-40 text-sm transition-colors'
+                ? 'shrink-0 px-5 py-2.5 rounded-lg border border-pdv-suave bg-pdv-borda text-white font-semibold hover:bg-[#3d1f6e] transition-colors'
+                : 'shrink-0 px-4 py-2.5 rounded-lg border border-pdv-borda text-pdv-suave hover:text-white hover:border-pdv-acento disabled:opacity-40 text-sm transition-colors'
             }
           >
             Recapturar
@@ -150,7 +150,7 @@ export function PriceDisplay() {
           <button
             onClick={handleCapture}
             disabled={!currentWeight || currentWeight <= 0 || !pricePerGram || capturedWeight !== null}
-            className="w-full py-2.5 rounded-lg bg-[#4c1e8c] hover:bg-[#5d2aa8] disabled:opacity-40 text-white font-semibold transition-colors"
+            className="w-full py-2.5 rounded-lg bg-pdv-acento hover:bg-[#5d2aa8] disabled:opacity-40 text-white font-semibold transition-colors"
             aria-label="Capturar peso atual da balança"
           >
             Capturar Peso
@@ -158,7 +158,7 @@ export function PriceDisplay() {
           {singleShot && (
             <button
               onClick={handleRecapture}
-              className="shrink-0 px-5 py-2.5 rounded-lg border border-[#9d7bc8] bg-[#2d1550] text-white font-semibold hover:bg-[#3d1f6e] transition-colors"
+              className="shrink-0 px-5 py-2.5 rounded-lg border border-pdv-suave bg-pdv-borda text-white font-semibold hover:bg-[#3d1f6e] transition-colors"
             >
               Recapturar
             </button>

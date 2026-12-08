@@ -61,7 +61,7 @@ export function CombinedOrderBar() {
         {/* Create button — always visible, subtle */}
         <button
           onClick={() => setShowCreate(true)}
-          className="flex-shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-[#2d1550] text-[#9d7bc8] hover:text-white hover:border-[#4c1e8c] transition-colors text-xs whitespace-nowrap"
+          className="flex-shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-pdv-borda text-pdv-suave hover:text-white hover:border-pdv-acento transition-colors text-xs whitespace-nowrap"
         >
           <Plus className="w-3 h-3" />
           Pedido Conjunto
@@ -80,7 +80,7 @@ export function CombinedOrderBar() {
         {!!tableCount && (
           <button
             onClick={openExtraTable}
-            className="flex-shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-[#2d1550] text-[#9d7bc8] hover:text-white hover:border-[#4c1e8c] transition-colors text-xs whitespace-nowrap"
+            className="flex-shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg border border-dashed border-pdv-borda text-pdv-suave hover:text-white hover:border-pdv-acento transition-colors text-xs whitespace-nowrap"
           >
             <Plus className="w-3 h-3" />
             Abrir mesa fora

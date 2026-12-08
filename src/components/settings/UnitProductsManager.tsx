@@ -47,13 +47,13 @@ export function UnitProductsManager() {
 
   return (
     <>
-      <Card className="bg-[#1a0b2e] border-[#2d1550]">
+      <Card className="bg-pdv-painel border-pdv-borda">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium text-[#9d7bc8]">Produtos Avulsos</CardTitle>
+          <CardTitle className="text-sm font-medium text-pdv-suave">Produtos Avulsos</CardTitle>
           <button
             type="button"
             onClick={() => setDialogState({ mode: 'create' })}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-md bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-md bg-pdv-acento text-white hover:bg-[#5B2D8E] transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
             Novo produto
@@ -71,7 +71,7 @@ export function UnitProductsManager() {
               Erro ao carregar produtos: {error instanceof Error ? error.message : 'desconhecido'}
             </p>
           ) : list.length === 0 ? (
-            <p className="text-center text-[#9d7bc8] text-sm py-6">
+            <p className="text-center text-pdv-suave text-sm py-6">
               Nenhum produto avulso cadastrado ainda.
             </p>
           ) : (
@@ -89,12 +89,12 @@ export function UnitProductsManager() {
       </Card>
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => !open && closeDialog()}>
-        <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white">
+        <DialogContent className="bg-pdv-painel border-pdv-borda text-white">
           <DialogHeader>
             <DialogTitle className="text-white">
               {dialogState.mode === 'edit' ? 'Editar produto' : 'Novo produto avulso'}
             </DialogTitle>
-            <DialogDescription className="text-[#9d7bc8]">
+            <DialogDescription className="text-pdv-suave">
               {dialogState.mode === 'edit'
                 ? 'Atualize os dados do produto. Para remover do PDV, use o botão Desativar na lista.'
                 : 'Cadastre um produto unitário (picolé, água, refrigerante, etc.).'}

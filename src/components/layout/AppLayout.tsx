@@ -12,6 +12,7 @@ import { OfflineIndicator } from '@/components/sync/OfflineIndicator'
 import { LocationSelector } from '@/components/layout/LocationSelector'
 import { cn } from '@/lib/utils'
 import { BRAND_KEY } from '@/lib/brand'
+import { aplicarTema } from '@/lib/temas'
 
 const ADMIN_LINKS = [
   { to: '/pos', label: 'Caixa (PDV)', icon: ShoppingCart },
@@ -54,6 +55,9 @@ export function AppLayout() {
   const deliveryEnabled = useDeliveryEnabled()
   const consumptionHidden = useConsumptionHidden()
   const garcomEnabled = useGarcomEnabled()
+
+  // No <html>: os diálogos abrem fora do layout e também precisam das cores.
+  useEffect(() => aplicarTema(location?.pdv_tema), [location?.pdv_tema])
 
   // A tela de login não sabe de que cliente é o aparelho (mesmo site para
   // todos). Guarda a marca da última loja logada para mostrar lá.
@@ -105,8 +109,8 @@ export function AppLayout() {
         cn(
           'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',
           isActive
-            ? 'bg-[#4c1e8c] text-white'
-            : 'text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white'
+            ? 'bg-pdv-acento text-white'
+            : 'text-pdv-suave hover:bg-pdv-borda hover:text-white'
         )
       }
     >
@@ -117,12 +121,16 @@ export function AppLayout() {
 
   const sidebarContent = (
     <div className="flex flex-col h-full">
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-[#2d1550]">
-        <div className="w-8 h-8 rounded-full bg-[#4c1e8c] flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-bold text-sm">
-            {(location?.name ?? 'A')[0].toUpperCase()}
-          </span>
-        </div>
+      <div className="flex items-center gap-3 px-6 py-5 border-b border-pdv-borda">
+        {location?.logo_url ? (
+          <img src={location.logo_url} alt="" className="w-11 h-11 rounded-full bg-white object-contain p-0.5 flex-shrink-0" />
+        ) : (
+          <div className="w-8 h-8 rounded-full bg-pdv-acento flex items-center justify-center flex-shrink-0">
+            <span className="text-white font-bold text-sm">
+              {(location?.name ?? 'A')[0].toUpperCase()}
+            </span>
+          </div>
+        )}
         <span className="text-white font-semibold text-lg truncate">
           {location?.name ?? 'PDV'}
         </span>
@@ -134,19 +142,19 @@ export function AppLayout() {
         {navItems}
       </nav>
 
-      <div className="px-4 py-4 border-t border-[#2d1550]">
+      <div className="px-4 py-4 border-t border-pdv-borda">
         <div className="px-3 py-2 mb-2">
           <p className="text-sm text-white font-medium truncate">
             {profile?.display_name || 'Usuário'}
           </p>
-          <p className="text-xs text-[#9d7bc8] capitalize">{profile?.role}</p>
+          <p className="text-xs text-pdv-suave capitalize">{profile?.role}</p>
         </div>
         <div className="px-3 py-1 mb-1">
           <OfflineIndicator />
         </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 w-full px-3 py-2 text-sm text-[#9d7bc8] hover:text-red-400 hover:bg-red-950/20 rounded-lg transition-colors"
+          className="flex items-center gap-2 w-full px-3 py-2 text-sm text-pdv-suave hover:text-red-400 hover:bg-red-950/20 rounded-lg transition-colors"
         >
           <LogOut className="w-4 h-4" />
           Sair
@@ -156,9 +164,9 @@ export function AppLayout() {
   )
 
   return (
-    <div className="flex h-screen bg-[#0f0720]">
+    <div className="flex h-screen bg-pdv-fundo">
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex w-64 flex-col flex-shrink-0 bg-[#1a0b2e] border-r border-[#2d1550]">
+      <aside className="hidden md:flex w-64 flex-col flex-shrink-0 bg-pdv-painel border-r border-pdv-borda">
         {sidebarContent}
       </aside>
 
@@ -174,14 +182,14 @@ export function AppLayout() {
       {/* Mobile sidebar drawer */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-64 bg-[#1a0b2e] border-r border-[#2d1550] transition-transform duration-300 md:hidden',
+          'fixed inset-y-0 left-0 z-50 w-64 bg-pdv-painel border-r border-pdv-borda transition-transform duration-300 md:hidden',
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         )}
         aria-label="Menu lateral"
       >
         <button
           onClick={() => setMobileOpen(false)}
-          className="absolute top-4 right-4 text-[#9d7bc8] hover:text-white"
+          className="absolute top-4 right-4 text-pdv-suave hover:text-white"
           aria-label="Fechar menu"
         >
           <X className="w-5 h-5" />
@@ -192,10 +200,10 @@ export function AppLayout() {
       {/* Main area */}
       <div className="flex flex-col flex-1 min-w-0">
         {/* Mobile header */}
-        <header className="md:hidden flex items-center gap-4 px-4 py-3 bg-[#1a0b2e] border-b border-[#2d1550]">
+        <header className="md:hidden flex items-center gap-4 px-4 py-3 bg-pdv-painel border-b border-pdv-borda">
           <button
             onClick={() => setMobileOpen(true)}
-            className="text-[#9d7bc8] hover:text-white"
+            className="text-pdv-suave hover:text-white"
             aria-label="Abrir menu"
           >
             <Menu className="w-6 h-6" />

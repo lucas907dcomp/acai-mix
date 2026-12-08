@@ -51,7 +51,7 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
 
   return (
     <div
-      className={`flex items-center justify-between gap-3 rounded-lg border border-[#2d1550] bg-[#0f0720] px-4 py-3 transition-opacity ${
+      className={`flex items-center justify-between gap-3 rounded-lg border border-pdv-borda bg-pdv-fundo px-4 py-3 transition-opacity ${
         isActive ? '' : 'opacity-60'
       }`}
     >
@@ -63,13 +63,13 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
             className={
               isActive
                 ? 'bg-green-700/40 text-green-300 border-green-700/60 hover:bg-green-700/40'
-                : 'bg-[#2d1550] text-[#9d7bc8] border-[#2d1550] hover:bg-[#2d1550]'
+                : 'bg-pdv-borda text-pdv-suave border-pdv-borda hover:bg-pdv-borda'
             }
           >
             {isActive ? 'Ativo' : 'Inativo'}
           </Badge>
         </div>
-        <div className="text-[#9d7bc8] text-xs mt-1">
+        <div className="text-pdv-suave text-xs mt-1">
           {priceLabel}
           <span className="mx-1.5">·</span>
           Ordem: {product.sort_order}
@@ -86,7 +86,7 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
         <button
           type="button"
           onClick={() => onEdit(product)}
-          className="p-2 rounded-md text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white transition-colors"
+          className="p-2 rounded-md text-pdv-suave hover:bg-pdv-borda hover:text-white transition-colors"
           aria-label={`Editar ${product.name}`}
           title="Editar"
         >
@@ -98,7 +98,7 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
           disabled={pendingToggle}
           className={`px-3 py-1.5 text-xs rounded-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
             isActive
-              ? 'text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white'
+              ? 'text-pdv-suave hover:bg-pdv-borda hover:text-white'
               : 'text-green-300 hover:bg-green-700/30'
           }`}
         >

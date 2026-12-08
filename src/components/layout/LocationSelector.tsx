@@ -65,7 +65,7 @@ export function LocationSelector() {
         onChange={handleChange}
         disabled={disabled}
         title={syncBlocking ? 'Aguarde a sincronização de vendas offline terminar' : undefined}
-        className="w-full bg-[#2d1550] text-white text-sm rounded-lg px-3 py-2 border border-[#4c1e8c] disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9d7bc8]"
+        className="w-full bg-pdv-borda text-white text-sm rounded-lg px-3 py-2 border border-pdv-acento disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pdv-suave"
       >
         {profile.locations.map((loc) => (
           <option key={loc.id} value={loc.id}>

@@ -126,7 +126,7 @@ export default function Delivery() {
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Bike className="w-6 h-6" /> {textos.titulo}
           </h1>
-          <p className="text-sm text-[#9d7bc8]">{textos.subtitulo}</p>
+          <p className="text-sm text-pdv-suave">{textos.subtitulo}</p>
         </div>
         {!simulando && (
           <button onClick={() => setSimulando(true)} className="flex items-center gap-2 rounded-lg bg-[#00a884] hover:bg-[#029172] px-3 py-2 text-sm font-semibold">
@@ -136,16 +136,16 @@ export default function Delivery() {
       </header>
 
       {isLoading ? (
-        <p className="text-[#9d7bc8]">Carregando…</p>
+        <p className="text-pdv-suave">Carregando…</p>
       ) : (
         <div className={simulando ? 'grid gap-4 md:grid-cols-2 2xl:grid-cols-4' : 'grid gap-4 md:grid-cols-2 xl:grid-cols-4'}>
           {colunas.map((c) => {
             const lista = pedidos.filter((p) => p.status === c.status)
             return (
-              <section key={c.status} className="rounded-xl bg-[#1a0b2e] border border-[#2d1550] p-3 space-y-3">
+              <section key={c.status} className="rounded-xl bg-pdv-painel border border-pdv-borda p-3 space-y-3">
                 <h2 className="font-semibold flex items-center justify-between">
                   {c.titulo}
-                  <span className="text-xs rounded-full bg-[#4c1e8c] px-2 py-0.5">{lista.length}</span>
+                  <span className="text-xs rounded-full bg-pdv-acento px-2 py-0.5">{lista.length}</span>
                 </h2>
                 {lista.length === 0 && <p className="text-sm text-[#6b4f91]">{c.vazio}</p>}
                 {lista.map((p) => (
@@ -166,8 +166,8 @@ export default function Delivery() {
 
       {finalizados.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-sm font-semibold text-[#9d7bc8]">{textos.finalizados}</h2>
-          <ul className="text-sm divide-y divide-[#2d1550] rounded-xl bg-[#1a0b2e] border border-[#2d1550]">
+          <h2 className="text-sm font-semibold text-pdv-suave">{textos.finalizados}</h2>
+          <ul className="text-sm divide-y divide-pdv-borda rounded-xl bg-pdv-painel border border-pdv-borda">
             {finalizados.map((p) => (
               <li key={p.id} className="flex justify-between gap-2 px-3 py-2">
                 <span>
@@ -212,22 +212,22 @@ function CartaoPedido({
   }
 
   return (
-    <article className="rounded-lg bg-[#0f0720] border border-[#2d1550] p-3 space-y-2 text-sm">
+    <article className="rounded-lg bg-pdv-fundo border border-pdv-borda p-3 space-y-2 text-sm">
       <div className="flex justify-between">
         <span className="font-bold">#{p.numero} · {p.cliente_nome}</span>
-        <span className="text-[#9d7bc8]">{hora(p.created_at)}</span>
+        <span className="text-pdv-suave">{hora(p.created_at)}</span>
       </div>
 
       <ul className="space-y-0.5">
         {p.itens.map((i, k) => (
           <li key={k} className="flex justify-between gap-2">
             <span>{i.qtd}x {descreverItemDelivery(i)}</span>
-            <span className="text-[#9d7bc8] whitespace-nowrap">{fmt.format(i.qtd * i.preco)}</span>
+            <span className="text-pdv-suave whitespace-nowrap">{fmt.format(i.qtd * i.preco)}</span>
           </li>
         ))}
       </ul>
 
-      <div className="flex justify-between font-semibold border-t border-dashed border-[#2d1550] pt-1">
+      <div className="flex justify-between font-semibold border-t border-dashed border-pdv-borda pt-1">
         <span>Total</span>
         <span>{fmt.format(p.total)}</span>
       </div>
@@ -251,15 +251,15 @@ function CartaoPedido({
         )}
         <a
           href={`tel:${p.cliente_telefone}`}
-          className="rounded-lg border border-[#2d1550] px-3 py-2 hover:bg-[#2d1550]"
+          className="rounded-lg border border-pdv-borda px-3 py-2 hover:bg-pdv-borda"
           aria-label="Ligar para o cliente"
         >
           <Phone className="w-4 h-4" />
         </a>
-        <button onClick={copiarEndereco} className="rounded-lg border border-[#2d1550] px-3 py-2 hover:bg-[#2d1550]" aria-label={textos.copiarEndereco} title={textos.copiarEndereco}>
+        <button onClick={copiarEndereco} className="rounded-lg border border-pdv-borda px-3 py-2 hover:bg-pdv-borda" aria-label={textos.copiarEndereco} title={textos.copiarEndereco}>
           <Copy className="w-4 h-4" />
         </button>
-        <button onClick={onImprimir} className="rounded-lg border border-[#2d1550] px-3 py-2 hover:bg-[#2d1550]" aria-label={textos.imprimir} title={textos.imprimir}>
+        <button onClick={onImprimir} className="rounded-lg border border-pdv-borda px-3 py-2 hover:bg-pdv-borda" aria-label={textos.imprimir} title={textos.imprimir}>
           <Printer className="w-4 h-4" />
         </button>
         {p.status !== 'saiu' &&
@@ -273,7 +273,7 @@ function CartaoPedido({
               {textos.confirmarCancelar}
             </button>
           ) : (
-            <button onClick={() => setConfirmando(true)} className="rounded-lg border border-[#2d1550] px-3 py-2 text-red-400 hover:bg-red-950/30" aria-label={textos.cancelar} title={textos.cancelar}>
+            <button onClick={() => setConfirmando(true)} className="rounded-lg border border-pdv-borda px-3 py-2 text-red-400 hover:bg-red-950/30" aria-label={textos.cancelar} title={textos.cancelar}>
               <X className="w-4 h-4" />
             </button>
           ))}

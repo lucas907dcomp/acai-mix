@@ -5,6 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
+        pdv: {
+          fundo: 'rgb(var(--pdv-fundo) / <alpha-value>)',
+          painel: 'rgb(var(--pdv-painel) / <alpha-value>)',
+          borda: 'rgb(var(--pdv-borda) / <alpha-value>)',
+          borda2: 'rgb(var(--pdv-borda2) / <alpha-value>)',
+          acento: 'rgb(var(--pdv-acento) / <alpha-value>)',
+          acento2: 'rgb(var(--pdv-acento2) / <alpha-value>)',
+          suave: 'rgb(var(--pdv-suave) / <alpha-value>)',
+          destaque: 'rgb(var(--pdv-destaque) / <alpha-value>)',
+        },
         'purple-deep': '#4C1D95',
         'mint-green': '#6EE7B7',
         'warm-yellow': '#FCD34D',

@@ -31,13 +31,13 @@ export function WeightDisplay() {
     >
       <span
         className={`text-6xl font-bold tabular-nums transition-colors duration-150 ${
-          weight && weight > 0 ? 'text-[#10b981]' : 'text-[#4a3570]'
+          weight && weight > 0 ? 'text-[#10b981]' : 'text-pdv-borda2'
         }`}
       >
         {weight !== null ? formatWeight(weight) : '— g'}
       </span>
       {provider?.singleShot && (
-        <span className="text-xs text-[#9d7bc8]">
+        <span className="text-xs text-pdv-suave">
           {weight ? 'último peso da balança · Esc zera' : 'aperte P na balança para enviar o peso'}
         </span>
       )}

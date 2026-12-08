@@ -12,13 +12,15 @@ import { useTableCount } from '@/hooks/useTableCount'
 import { useLocationData } from '@/hooks/useLocationData'
 import { usePayByItem } from '@/hooks/useFinanceEnabled'
 import { PaidItems } from './PaidItems'
-import type { CombinedOrder, EscolhaItens } from '@/stores/combinedOrderStore'
+import type { CombinedOrder, CombinedOrderItem, EscolhaItens } from '@/stores/combinedOrderStore'
 import type { PaymentMethod, PaymentSplitItem } from '@/types'
 
 interface Props {
   order: CombinedOrder
   open: boolean
   onClose: () => void
+  /** Depois de cada pagamento que deu certo, com os itens pagos (a comanda da cozinha sai daqui). */
+  aoPagar?: (itens: CombinedOrderItem[]) => void
 }
 
 const METHODS_INFO: { method: PaymentMethod; label: string; Icon: React.ElementType }[] = [
@@ -41,7 +43,7 @@ const linhasDe = (order: CombinedOrder) =>
       : [{ key: `${item.id}:0`, id: item.id, texto: descreverItem(item), valor: item.amount }]
   )
 
-export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
+export function CombinedOrderPaymentModal({ order, open, onClose, aoPagar }: Props) {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null)
   const [amountReceived, setAmountReceived] = useState<number | null>(null)
   // Split state
@@ -160,7 +162,9 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
         ? [{ method: paymentMethod, amount: firstPortion }, { method: secondMethod!, amount: secondAmount! }]
         : null
       const cashReceived = cashPortion !== null ? amountReceived : isSplit && secondMethod === 'cash' ? secondAmountReceived : null
+      const pagos = itens
       const ok = await confirmOrder(order.id, paymentMethod, cashReceived, paymentSplit, parcial ? escolha : undefined)
+      if (ok) aoPagar?.(pagos)
       if (!parcial) return handleClose()
       if (!ok) return
       // Ainda tem gente para pagar: fica aberto, nada marcado, para o próximo escolher.
@@ -176,7 +180,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
     <Dialog open={open} onOpenChange={(o) => { if (!o) handleClose() }}>
       <DialogContent
         className={cn(
-          'bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm w-full',
+          'bg-pdv-painel border-pdv-borda text-white max-w-sm w-full',
           payByItem && 'max-h-[96dvh] overflow-y-auto'
         )}
         onOpenAutoFocus={(e) => {
@@ -197,7 +201,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
         {/* Items summary */}
         {payByItem ? (
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between px-1 text-xs text-[#9d7bc8]">
+            <div className="flex items-center justify-between px-1 text-xs text-pdv-suave">
               <span>{jaPago > 0 ? `Já pago: ${formatCurrency(jaPago)}` : 'Marque o que vai ser pago agora'}</span>
               {linhas.length > 1 && (
                 <button
@@ -212,7 +216,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
             {/* Dinheiro e divisão ocupam a tela: só aí a lista encolhe. */}
             <div
               className={cn(
-                'bg-[#0f0720] rounded-xl p-1.5 space-y-1 overflow-y-auto',
+                'bg-pdv-fundo rounded-xl p-1.5 space-y-1 overflow-y-auto',
                 paymentMethod === 'cash' || secondMethod !== null
                   ? 'max-h-40 [@media(max-height:800px)]:max-h-[8.75rem]'
                   : 'max-h-60'
@@ -230,13 +234,13 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                     onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault() }}
                     className={cn(
                       'w-full flex items-center gap-2 px-2 py-2 rounded-lg text-sm text-left transition-colors',
-                      marcada ? 'bg-amber-500/10 text-white' : 'text-[#9d7bc8] hover:bg-[#2d1550]'
+                      marcada ? 'bg-amber-500/10 text-white' : 'text-pdv-suave hover:bg-pdv-borda'
                     )}
                   >
                     <span
                       className={cn(
                         'w-4 h-4 rounded border flex items-center justify-center shrink-0',
-                        marcada ? 'bg-amber-500 border-amber-500 text-[#1a0b2e]' : 'border-[#9d7bc8]'
+                        marcada ? 'bg-amber-500 border-amber-500 text-pdv-painel' : 'border-pdv-suave'
                       )}
                     >
                       {marcada && <Check className="w-3 h-3" strokeWidth={3} />}
@@ -250,10 +254,10 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
             </div>
           </div>
         ) : (
-        <div className="bg-[#0f0720] rounded-xl p-3 space-y-1.5 max-h-36 overflow-y-auto">
+        <div className="bg-pdv-fundo rounded-xl p-3 space-y-1.5 max-h-36 overflow-y-auto">
           {order.items.map((item) => (
             <div key={item.id} className="flex justify-between items-center text-sm">
-              <span className="text-[#9d7bc8] truncate max-w-[60%]">
+              <span className="text-pdv-suave truncate max-w-[60%]">
                 {descreverItem(item)}
               </span>
               <span className="text-white font-medium">{formatCurrency(item.amount)}</span>
@@ -264,7 +268,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
 
         {/* Total */}
         <div className="flex items-baseline justify-between px-1">
-          <span className="text-sm text-[#9d7bc8]">
+          <span className="text-sm text-pdv-suave">
             {marcadas.length === 0 ? `Marque os itens · falta ${formatCurrency(order.total)}` : parcial ? `Agora · fica ${formatCurrency(Math.round((order.total - total) * 100) / 100)} na conta` : jaPago > 0 ? 'Falta pagar' : 'Total'}
           </span>
           <span className="text-3xl font-bold text-amber-400">{formatCurrency(total)}</span>
@@ -272,7 +276,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
 
         {/* Payment method */}
         <div className="space-y-2">
-          <p className="text-sm font-medium text-[#9d7bc8]">Forma de pagamento</p>
+          <p className="text-sm font-medium text-pdv-suave">Forma de pagamento</p>
           <div className="grid grid-cols-2 gap-2">
             {METHODS_INFO.map(({ method, label, Icon }, i) => (
               <button
@@ -284,7 +288,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                   'flex items-center gap-2 px-3 py-3 rounded-xl border font-medium text-sm transition-all',
                   paymentMethod === method
                     ? 'bg-amber-500/10 border-amber-500 text-amber-400'
-                    : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                    : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                 )}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -298,7 +302,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
           {paymentMethod && !secondMethod && (
             <button
               onClick={() => setSecondMethod(METHODS_INFO.find((m) => m.method !== paymentMethod)!.method)}
-              className="flex items-center gap-1.5 text-xs text-[#9d7bc8] hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-xs text-pdv-suave hover:text-white transition-colors"
             >
               <SplitSquareHorizontal className="w-3.5 h-3.5" />
               Dividir pagamento
@@ -307,10 +311,10 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
 
           {/* Split section */}
           {paymentMethod && secondMethod !== null && (
-            <div className="rounded-xl border border-[#2d1550] p-3 space-y-3 bg-[#0f0720]/50">
+            <div className="rounded-xl border border-pdv-borda p-3 space-y-3 bg-pdv-fundo/50">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-[#9d7bc8]">Dividir com</p>
-                <button onClick={() => { setSecondMethod(null); setSecondAmount(null); setSecondAmountReceived(null) }} className="text-[#9d7bc8] hover:text-white">
+                <p className="text-xs text-pdv-suave">Dividir com</p>
+                <button onClick={() => { setSecondMethod(null); setSecondAmount(null); setSecondAmountReceived(null) }} className="text-pdv-suave hover:text-white">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -324,7 +328,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                       'flex items-center gap-2 px-3 py-2.5 rounded-xl border font-medium text-sm transition-all',
                       secondMethod === method
                         ? 'bg-amber-500/10 border-amber-500 text-amber-400'
-                        : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                        : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                     )}
                   >
                     <Icon className="w-4 h-4 flex-shrink-0" />
@@ -333,7 +337,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                 ))}
               </div>
               <div className="space-y-1">
-                <label className="text-xs text-[#9d7bc8]">
+                <label className="text-xs text-pdv-suave">
                   Quanto vai no {METHODS_INFO.find((m) => m.method === secondMethod)?.label}?
                 </label>
                 <input
@@ -345,10 +349,10 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                     if (!isNaN(val) && val > 0) setSecondAmount(val)
                   }}
                   placeholder="R$ 0,00"
-                  className="w-full px-3 py-2 rounded-lg bg-[#0f0720] border border-[#2d1550] text-white placeholder-[#4a3570] focus:outline-none focus:ring-1 focus:ring-amber-500 text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-pdv-fundo border border-pdv-borda text-white placeholder-pdv-borda2 focus:outline-none focus:ring-1 focus:ring-amber-500 text-sm"
                 />
                 {secondAmount !== null && secondAmount > 0 && (
-                  <p className="text-xs text-[#9d7bc8]">
+                  <p className="text-xs text-pdv-suave">
                     Restante no {METHODS_INFO.find((m) => m.method === paymentMethod)?.label}:{' '}
                     <span className="text-white font-medium">{formatCurrency(total - secondAmount)}</span>
                   </p>
@@ -360,7 +364,7 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                     {getQuickValues(secondAmount).map((v) => (
                       <button key={v} onClick={() => setSecondAmountReceived(v)}
                         className={cn('px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors',
-                          secondAmountReceived === v ? 'bg-amber-500/10 border-amber-500 text-amber-400' : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                          secondAmountReceived === v ? 'bg-amber-500/10 border-amber-500 text-amber-400' : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                         )}>
                         {formatCurrency(v)}
                       </button>
@@ -374,12 +378,12 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                       if (!isNaN(val) && val >= 0) setSecondAmountReceived(val)
                     }}
                     placeholder={`Mín. ${formatCurrency(secondAmount)}`}
-                    className={cn('w-full px-3 py-2 rounded-lg bg-[#0f0720] border text-white placeholder-[#4a3570] focus:outline-none focus:ring-1 focus:ring-amber-500',
-                      secondInsufficient ? 'border-red-500' : 'border-[#2d1550]')}
+                    className={cn('w-full px-3 py-2 rounded-lg bg-pdv-fundo border text-white placeholder-pdv-borda2 focus:outline-none focus:ring-1 focus:ring-amber-500',
+                      secondInsufficient ? 'border-red-500' : 'border-pdv-borda')}
                   />
                   {secondChange !== null && secondChange >= 0 && (
                     <div className="flex items-baseline justify-between">
-                      <span className="text-xs text-[#9d7bc8]">Troco</span>
+                      <span className="text-xs text-pdv-suave">Troco</span>
                       <span className="text-2xl font-bold text-[#10b981]">{formatCurrency(secondChange)}</span>
                     </div>
                   )}
@@ -392,14 +396,14 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
         {/* Cash flow — first method */}
         {paymentMethod === 'cash' && cashPortion !== null && (
           <div className="space-y-3">
-            <p className="text-xs text-[#9d7bc8]">
+            <p className="text-xs text-pdv-suave">
               Valor recebido em dinheiro{isSplit ? ` (parcela: ${formatCurrency(cashPortion)})` : ''}
             </p>
             <div className="flex flex-wrap gap-2">
               {getQuickValues(cashPortion).map((v) => (
                 <button key={v} onClick={() => setAmountReceived(v)}
                   className={cn('px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors',
-                    amountReceived === v ? 'bg-amber-500/10 border-amber-500 text-amber-400' : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                    amountReceived === v ? 'bg-amber-500/10 border-amber-500 text-amber-400' : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                   )}>
                   {formatCurrency(v)}
                 </button>
@@ -414,13 +418,13 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
                 if (!isNaN(val) && val >= 0) setAmountReceived(val)
               }}
               placeholder={`Mín. ${formatCurrency(cashPortion)}`}
-              className={cn('w-full px-3 py-2 rounded-lg bg-[#0f0720] border text-white placeholder-[#4a3570] focus:outline-none focus:ring-2 focus:ring-amber-500 text-lg',
-                isInsufficient ? 'border-red-500' : 'border-[#2d1550]')}
+              className={cn('w-full px-3 py-2 rounded-lg bg-pdv-fundo border text-white placeholder-pdv-borda2 focus:outline-none focus:ring-2 focus:ring-amber-500 text-lg',
+                isInsufficient ? 'border-red-500' : 'border-pdv-borda')}
             />
             {isInsufficient && <p className="text-red-400 text-xs">Valor insuficiente. Mínimo: {formatCurrency(cashPortion)}</p>}
             {change !== null && change >= 0 && (
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-[#9d7bc8]">Troco</span>
+                <span className="text-sm text-pdv-suave">Troco</span>
                 <span className="text-3xl font-bold text-[#10b981]">{formatCurrency(change)}</span>
               </div>
             )}
@@ -446,10 +450,10 @@ export function CombinedOrderPaymentModal({ order, open, onClose }: Props) {
         )}
 
         {/* Confirm / Cancel */}
-        <div className={cn('flex gap-2 pt-1', payByItem && 'sticky -bottom-6 -mb-6 pb-6 bg-[#1a0b2e]')}>
+        <div className={cn('flex gap-2 pt-1', payByItem && 'sticky -bottom-6 -mb-6 pb-6 bg-pdv-painel')}>
           <button
             onClick={handleClose}
-            className="flex-1 py-3 rounded-xl border border-[#2d1550] text-[#9d7bc8] text-sm hover:bg-[#2d1550] hover:text-white transition-colors"
+            className="flex-1 py-3 rounded-xl border border-pdv-borda text-pdv-suave text-sm hover:bg-pdv-borda hover:text-white transition-colors"
           >
             Cancelar
           </button>

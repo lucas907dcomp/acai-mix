@@ -37,15 +37,15 @@ export default function OwnerOverview() {
       </div>
 
       {/* Period selector */}
-      <div className="flex gap-1 bg-[#1a0b2e] border border-[#2d1550] rounded-lg p-1 w-fit">
+      <div className="flex gap-1 bg-pdv-painel border border-pdv-borda rounded-lg p-1 w-fit">
         {PERIODS.map((p) => (
           <button
             key={p.value}
             onClick={() => setPeriod(p.value)}
             className={`px-4 py-1.5 text-sm rounded-md transition-colors ${
               period === p.value
-                ? 'bg-[#4c1e8c] text-white font-medium'
-                : 'text-[#9d7bc8] hover:text-white hover:bg-[#2d1550]'
+                ? 'bg-pdv-acento text-white font-medium'
+                : 'text-pdv-suave hover:text-white hover:bg-pdv-borda'
             }`}
           >
             {p.label}
@@ -79,9 +79,9 @@ export default function OwnerOverview() {
       </div>
 
       {/* Breakdown por loja */}
-      <Card className="bg-[#1a0b2e] border-[#2d1550]">
+      <Card className="bg-pdv-painel border-pdv-borda">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium text-[#9d7bc8]">Breakdown por Loja</CardTitle>
+          <CardTitle className="text-sm font-medium text-pdv-suave">Breakdown por Loja</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {isLoading ? (
@@ -91,27 +91,27 @@ export default function OwnerOverview() {
               ))}
             </div>
           ) : byLocation.length === 0 ? (
-            <p className="text-center text-[#9d7bc8] text-sm py-8">
+            <p className="text-center text-pdv-suave text-sm py-8">
               Nenhuma loja vinculada.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-[#2d1550]">
-                    <th className="py-2 px-4 text-left text-xs text-[#9d7bc8] font-medium">Loja</th>
-                    <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Vendas</th>
-                    <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Faturamento</th>
-                    <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">PIX</th>
-                    <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Cartão</th>
-                    <th className="py-2 px-4 text-right text-xs text-[#9d7bc8] font-medium">Dinheiro</th>
+                  <tr className="border-b border-pdv-borda">
+                    <th className="py-2 px-4 text-left text-xs text-pdv-suave font-medium">Loja</th>
+                    <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Vendas</th>
+                    <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Faturamento</th>
+                    <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">PIX</th>
+                    <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Cartão</th>
+                    <th className="py-2 px-4 text-right text-xs text-pdv-suave font-medium">Dinheiro</th>
                   </tr>
                 </thead>
                 <tbody>
                   {byLocation.map((loc) => (
                     <tr
                       key={loc.location_id}
-                      className="border-b border-[#2d1550] hover:bg-[#2d1550]/30"
+                      className="border-b border-pdv-borda hover:bg-pdv-borda/30"
                     >
                       <td className="py-3 px-4 text-sm text-white font-medium">
                         {loc.location_name}
@@ -120,21 +120,21 @@ export default function OwnerOverview() {
                       <td className="py-3 px-4 text-sm text-white text-right font-medium">
                         {fmt.format(loc.amount)}
                       </td>
-                      <td className="py-3 px-4 text-sm text-[#9d7bc8] text-right">
+                      <td className="py-3 px-4 text-sm text-pdv-suave text-right">
                         {fmt.format(loc.pix)}
                       </td>
-                      <td className="py-3 px-4 text-sm text-[#9d7bc8] text-right">
+                      <td className="py-3 px-4 text-sm text-pdv-suave text-right">
                         {fmt.format(loc.card)}
                       </td>
-                      <td className="py-3 px-4 text-sm text-[#9d7bc8] text-right">
+                      <td className="py-3 px-4 text-sm text-pdv-suave text-right">
                         {fmt.format(loc.cash)}
                       </td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t border-[#4c1e8c]">
-                    <td className="py-3 px-4 text-xs text-[#9d7bc8] font-medium">
+                  <tr className="border-t border-pdv-acento">
+                    <td className="py-3 px-4 text-xs text-pdv-suave font-medium">
                       Total ({byLocation.length} loja{byLocation.length !== 1 ? 's' : ''})
                     </td>
                     <td className="py-3 px-4 text-sm text-white text-right font-semibold">

@@ -65,9 +65,9 @@ function PriceCard() {
   }
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-[#9d7bc8]">Preço do Açaí</CardTitle>
+        <CardTitle className="text-sm font-medium text-pdv-suave">Preço do Açaí</CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? (
@@ -78,7 +78,7 @@ function PriceCard() {
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-sm text-[#9d7bc8]" htmlFor="price_per_kg">
+              <label className="text-sm text-pdv-suave" htmlFor="price_per_kg">
                 Preço por quilo (R$/kg)
               </label>
               <input
@@ -88,12 +88,12 @@ function PriceCard() {
                 min="1"
                 max="1000"
                 {...register('price_per_kg', { valueAsNumber: true })}
-                className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c] focus:border-[#4c1e8c]"
+                className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento focus:border-pdv-acento"
               />
               {errors.price_per_kg && (
                 <p className="text-red-400 text-xs">{errors.price_per_kg.message}</p>
               )}
-              <p className="text-[#9d7bc8] text-xs">
+              <p className="text-pdv-suave text-xs">
                 Ex: 65,00 = R$65,00/kg
               </p>
             </div>
@@ -101,7 +101,7 @@ function PriceCard() {
               <button
                 type="submit"
                 disabled={!isDirty || !isValid || isSubmitting}
-                className="px-4 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 {isSubmitting ? 'Salvando...' : 'Salvar'}
               </button>
@@ -109,7 +109,7 @@ function PriceCard() {
                 type="button"
                 onClick={() => reset({ price_per_kg: product ? parseFloat((product.price_per_gram * 1000).toFixed(2)) : undefined })}
                 disabled={!isDirty}
-                className="px-4 py-2 text-sm rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 text-sm rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Cancelar
               </button>
@@ -156,9 +156,9 @@ function LocationCard() {
   }
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-[#9d7bc8]">Informações da Loja</CardTitle>
+        <CardTitle className="text-sm font-medium text-pdv-suave">Informações da Loja</CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? (
@@ -171,7 +171,7 @@ function LocationCard() {
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-sm text-[#9d7bc8]" htmlFor="loc-name">
+              <label className="text-sm text-pdv-suave" htmlFor="loc-name">
                 Nome da loja
               </label>
               <input
@@ -179,12 +179,12 @@ function LocationCard() {
                 type="text"
                 disabled={!isAdmin}
                 {...register('name')}
-                className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c] focus:border-[#4c1e8c] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento focus:border-pdv-acento disabled:opacity-50 disabled:cursor-not-allowed"
               />
               {errors.name && <p className="text-red-400 text-xs">{errors.name.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <label className="text-sm text-[#9d7bc8]" htmlFor="loc-address">
+              <label className="text-sm text-pdv-suave" htmlFor="loc-address">
                 Endereço <span className="text-xs">(opcional)</span>
               </label>
               <input
@@ -192,7 +192,7 @@ function LocationCard() {
                 type="text"
                 disabled={!isAdmin}
                 {...register('address')}
-                className="w-full bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c] focus:border-[#4c1e8c] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento focus:border-pdv-acento disabled:opacity-50 disabled:cursor-not-allowed"
               />
               {errors.address && <p className="text-red-400 text-xs">{errors.address.message}</p>}
             </div>
@@ -201,7 +201,7 @@ function LocationCard() {
                 <button
                   type="submit"
                   disabled={!isDirty || !isValid || isSubmitting}
-                  className="px-4 py-2 text-sm rounded-lg bg-[#4c1e8c] text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 text-sm rounded-lg bg-pdv-acento text-white hover:bg-[#5B2D8E] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   {isSubmitting ? 'Salvando...' : 'Salvar'}
                 </button>
@@ -211,7 +211,7 @@ function LocationCard() {
                     reset({ name: location?.name, address: location?.address ?? '' })
                   }
                   disabled={!isDirty}
-                  className="px-4 py-2 text-sm rounded-lg text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 text-sm rounded-lg text-pdv-suave hover:bg-pdv-borda hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   Cancelar
                 </button>

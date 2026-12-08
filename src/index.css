@@ -4,6 +4,15 @@
 
 @layer base {
   :root {
+    /* Tema do PDV (cores em src/lib/temas.ts; aqui o padrão, o roxo do açaí). */
+    --pdv-fundo: 15 7 32;
+    --pdv-painel: 26 11 46;
+    --pdv-borda: 45 21 80;
+    --pdv-borda2: 74 53 112;
+    --pdv-acento: 76 30 140;
+    --pdv-acento2: 93 42 170;
+    --pdv-suave: 157 123 200;
+    --pdv-destaque: 16 185 129;
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;

@@ -30,9 +30,9 @@ import { CATEGORIAS, UNIDADES, textos } from '@/content/financeiro'
 const fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 const qtd = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 const campo =
-  'w-full rounded-lg bg-[#0f0720] border border-[#2d1550] px-3 py-2 text-sm text-white placeholder:text-[#6b4f91] focus:outline-none focus:border-[#9d7bc8]'
+  'w-full rounded-lg bg-pdv-fundo border border-pdv-borda px-3 py-2 text-sm text-white placeholder:text-[#6b4f91] focus:outline-none focus:border-pdv-suave'
 const campoData = campo.replace('w-full', 'w-40')
-const rotulo = 'block text-xs text-[#9d7bc8] mb-1'
+const rotulo = 'block text-xs text-pdv-suave mb-1'
 
 const quando = (data: string, padrao: string) => format(parseISO(data), padrao, { locale: ptBR })
 
@@ -130,8 +130,8 @@ function FormCompra({
               aria-pressed={categoria === c}
               className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
                 categoria === c
-                  ? 'bg-[#4c1e8c] text-white'
-                  : 'bg-[#0f0720] border border-[#2d1550] text-[#9d7bc8] hover:text-white'
+                  ? 'bg-pdv-acento text-white'
+                  : 'bg-pdv-fundo border border-pdv-borda text-pdv-suave hover:text-white'
               }`}
             >
               {c}
@@ -175,7 +175,7 @@ function FormCompra({
       <button
         type="submit"
         disabled={salvar.isPending}
-        className="w-full rounded-lg bg-[#4c1e8c] hover:bg-[#5d2aa6] disabled:opacity-50 text-white text-sm font-medium py-2.5 transition-colors"
+        className="w-full rounded-lg bg-pdv-acento hover:bg-[#5d2aa6] disabled:opacity-50 text-white text-sm font-medium py-2.5 transition-colors"
       >
         {salvar.isPending ? 'Salvando…' : 'Salvar compra'}
       </button>
@@ -244,7 +244,7 @@ export default function Financeiro() {
         <h1 className="text-xl font-semibold text-white">{textos.titulo}</h1>
         <button
           onClick={() => setLancando(true)}
-          className="flex items-center gap-2 rounded-lg bg-[#4c1e8c] hover:bg-[#5d2aa6] text-white text-sm font-medium px-4 py-2 transition-colors"
+          className="flex items-center gap-2 rounded-lg bg-pdv-acento hover:bg-[#5d2aa6] text-white text-sm font-medium px-4 py-2 transition-colors"
         >
           <Plus className="w-4 h-4" />
           {textos.botaoLancar}
@@ -252,7 +252,7 @@ export default function Financeiro() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex gap-1 bg-[#1a0b2e] border border-[#2d1550] rounded-lg p-1 w-fit">
+        <div className="flex gap-1 bg-pdv-painel border border-pdv-borda rounded-lg p-1 w-fit">
           {textos.visoes.map((v) => (
             <button
               key={v.valor}
@@ -260,8 +260,8 @@ export default function Financeiro() {
               aria-pressed={visao === v.valor}
               className={`px-4 py-1.5 text-sm rounded-md transition-colors ${
                 visao === v.valor
-                  ? 'bg-[#4c1e8c] text-white font-medium'
-                  : 'text-[#9d7bc8] hover:text-white hover:bg-[#2d1550]'
+                  ? 'bg-pdv-acento text-white font-medium'
+                  : 'text-pdv-suave hover:text-white hover:bg-pdv-borda'
               }`}
             >
               {v.rotulo}
@@ -278,7 +278,7 @@ export default function Financeiro() {
               onChange={(e) => e.target.value && setLivre({ ...livre, de: e.target.value })}
               className={campoData}
             />
-            <span className="text-sm text-[#9d7bc8]">até</span>
+            <span className="text-sm text-pdv-suave">até</span>
             <input
               type="date"
               aria-label="Data final"
@@ -288,12 +288,12 @@ export default function Financeiro() {
             />
           </div>
         ) : (
-          <div className="flex items-center gap-1 bg-[#1a0b2e] border border-[#2d1550] rounded-lg p-1">
-            <button onClick={() => andar(-1)} aria-label="Anterior" className="p-1.5 rounded-md text-[#9d7bc8] hover:text-white hover:bg-[#2d1550]">
+          <div className="flex items-center gap-1 bg-pdv-painel border border-pdv-borda rounded-lg p-1">
+            <button onClick={() => andar(-1)} aria-label="Anterior" className="p-1.5 rounded-md text-pdv-suave hover:text-white hover:bg-pdv-borda">
               <ChevronLeft className="w-4 h-4" />
             </button>
             <span className="text-sm text-white w-36 text-center first-letter:uppercase">{nomeIntervalo(visao, periodo)}</span>
-            <button onClick={() => andar(1)} aria-label="Próximo" className="p-1.5 rounded-md text-[#9d7bc8] hover:text-white hover:bg-[#2d1550]">
+            <button onClick={() => andar(1)} aria-label="Próximo" className="p-1.5 rounded-md text-pdv-suave hover:text-white hover:bg-pdv-borda">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -307,9 +307,9 @@ export default function Financeiro() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="bg-[#1a0b2e] border-[#2d1550] lg:col-span-2">
+        <Card className="bg-pdv-painel border-pdv-borda lg:col-span-2">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-[#9d7bc8]">{textos.grafico[visao]}</CardTitle>
+            <CardTitle className="text-sm font-medium text-pdv-suave">{textos.grafico[visao]}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={260}>
@@ -331,19 +331,19 @@ export default function Financeiro() {
           </CardContent>
         </Card>
 
-        <Card className="bg-[#1a0b2e] border-[#2d1550]">
+        <Card className="bg-pdv-painel border-pdv-borda">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-[#9d7bc8]">{textos.porCategoria}</CardTitle>
+            <CardTitle className="text-sm font-medium text-pdv-suave">{textos.porCategoria}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {categorias.length === 0 && <p className="text-sm text-[#9d7bc8]">{textos.vazio}</p>}
+            {categorias.length === 0 && <p className="text-sm text-pdv-suave">{textos.vazio}</p>}
             {categorias.map((c) => (
               <div key={c.categoria}>
                 <div className="flex justify-between text-sm mb-1">
                   <span className="text-white">{c.categoria}</span>
-                  <span className="text-[#9d7bc8]">{fmt.format(c.total)}</span>
+                  <span className="text-pdv-suave">{fmt.format(c.total)}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-[#2d1550]">
+                <div className="h-1.5 rounded-full bg-pdv-borda">
                   <div className="h-full rounded-full bg-[#F7D417]" style={{ width: `${atual.compras ? (c.total / atual.compras) * 100 : 0}%` }} />
                 </div>
               </div>
@@ -353,16 +353,16 @@ export default function Financeiro() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="bg-[#1a0b2e] border-[#2d1550]">
+        <Card className="bg-pdv-painel border-pdv-borda">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-[#9d7bc8]">{textos.totalPorProduto}</CardTitle>
+            <CardTitle className="text-sm font-medium text-pdv-suave">{textos.totalPorProduto}</CardTitle>
           </CardHeader>
-          <CardContent className="divide-y divide-[#2d1550]">
-            {entradas.length === 0 && <p className="text-sm text-[#9d7bc8]">{textos.vazio}</p>}
+          <CardContent className="divide-y divide-pdv-borda">
+            {entradas.length === 0 && <p className="text-sm text-pdv-suave">{textos.vazio}</p>}
             {entradas.map((e) => (
               <div key={`${e.item}|${e.unit}`} className="flex justify-between py-2 text-sm">
                 <span className="text-white truncate pr-3">{e.item}</span>
-                <span className="text-[#9d7bc8] whitespace-nowrap">
+                <span className="text-pdv-suave whitespace-nowrap">
                   {e.unit ? `${qtd.format(e.quantidade)} ${e.unit}` : fmt.format(e.total)}
                 </span>
               </div>
@@ -370,18 +370,18 @@ export default function Financeiro() {
           </CardContent>
         </Card>
 
-        <Card className="bg-[#1a0b2e] border-[#2d1550] lg:col-span-2">
+        <Card className="bg-pdv-painel border-pdv-borda lg:col-span-2">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-[#9d7bc8]">{textos.lancamentos}</CardTitle>
+            <CardTitle className="text-sm font-medium text-pdv-suave">{textos.lancamentos}</CardTitle>
           </CardHeader>
-          <CardContent className="divide-y divide-[#2d1550]">
-            {doPeriodo.length === 0 && <p className="text-sm text-[#9d7bc8]">{textos.vazio}</p>}
+          <CardContent className="divide-y divide-pdv-borda">
+            {doPeriodo.length === 0 && <p className="text-sm text-pdv-suave">{textos.vazio}</p>}
             {doPeriodo.map((p) => (
               <div key={p.id} className="flex items-center gap-3 py-2.5 text-sm">
-                <span className="text-[#9d7bc8] w-12 flex-shrink-0">{format(parseISO(p.purchase_date), 'dd/MM')}</span>
+                <span className="text-pdv-suave w-12 flex-shrink-0">{format(parseISO(p.purchase_date), 'dd/MM')}</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-white truncate">{p.item}</p>
-                  <p className="text-xs text-[#9d7bc8] truncate">
+                  <p className="text-xs text-pdv-suave truncate">
                     {[p.category, p.quantity ? `${qtd.format(p.quantity)} ${p.unit}` : null, p.supplier].filter(Boolean).join(' · ')}
                   </p>
                 </div>
@@ -399,7 +399,7 @@ export default function Financeiro() {
                     Confirmar
                   </button>
                 ) : (
-                  <button onClick={() => setApagando(p.id)} aria-label={`Excluir ${p.item}`} className="text-[#9d7bc8] hover:text-red-400 p-1">
+                  <button onClick={() => setApagando(p.id)} aria-label={`Excluir ${p.item}`} className="text-pdv-suave hover:text-red-400 p-1">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 )}
@@ -410,10 +410,10 @@ export default function Financeiro() {
       </div>
 
       <Dialog open={lancando} onOpenChange={setLancando}>
-        <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white">
+        <DialogContent className="bg-pdv-painel border-pdv-borda text-white">
           <DialogHeader>
             <DialogTitle>{textos.botaoLancar}</DialogTitle>
-            <DialogDescription className="text-[#9d7bc8]">Mercadoria que entrou na loja.</DialogDescription>
+            <DialogDescription className="text-pdv-suave">Mercadoria que entrou na loja.</DialogDescription>
           </DialogHeader>
           <FormCompra
             locationId={locationId}

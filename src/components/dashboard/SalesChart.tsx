@@ -30,11 +30,11 @@ function CustomTooltip({
 }) {
   if (!active || !payload?.length) return null
   return (
-    <div className="bg-[#1a0b2e] border border-[#2d1550] rounded-lg p-3 text-sm">
-      <p className="text-[#9d7bc8] mb-1">{label}</p>
+    <div className="bg-pdv-painel border border-pdv-borda rounded-lg p-3 text-sm">
+      <p className="text-pdv-suave mb-1">{label}</p>
       <p className="text-white font-semibold">{fmt.format(payload[0].value)}</p>
       {payload[0].payload.count != null && (
-        <p className="text-[#9d7bc8] text-xs">{payload[0].payload.count} venda(s)</p>
+        <p className="text-pdv-suave text-xs">{payload[0].payload.count} venda(s)</p>
       )}
     </div>
   )
@@ -71,9 +71,9 @@ export function SalesChart({ locationId, period }: SalesChartProps) {
         }))
 
   return (
-    <Card className="bg-[#1a0b2e] border-[#2d1550]">
+    <Card className="bg-pdv-painel border-pdv-borda">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-[#9d7bc8] flex items-center gap-2">
+        <CardTitle className="text-sm font-medium text-pdv-suave flex items-center gap-2">
           <BarChart2 className="w-4 h-4" />
           Evolução de Vendas
         </CardTitle>
@@ -84,8 +84,8 @@ export function SalesChart({ locationId, period }: SalesChartProps) {
               onClick={() => setMode(m)}
               className={`text-xs px-2 py-1 rounded transition-colors ${
                 mode === m
-                  ? 'bg-[#4c1e8c] text-white'
-                  : 'text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white'
+                  ? 'bg-pdv-acento text-white'
+                  : 'text-pdv-suave hover:bg-pdv-borda hover:text-white'
               }`}
             >
               {m === 'by-day' ? 'Por Dia' : 'Por Turno'}
@@ -97,7 +97,7 @@ export function SalesChart({ locationId, period }: SalesChartProps) {
         {isLoading ? (
           <Skeleton className="h-[300px] w-full" />
         ) : data.length === 0 ? (
-          <div className="h-[300px] flex flex-col items-center justify-center text-[#9d7bc8]">
+          <div className="h-[300px] flex flex-col items-center justify-center text-pdv-suave">
             <BarChart2 className="w-10 h-10 mb-2 opacity-30" />
             <p className="text-sm">Nenhuma venda registrada neste período</p>
           </div>

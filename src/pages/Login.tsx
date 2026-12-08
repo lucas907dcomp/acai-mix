@@ -21,16 +21,16 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0f0720] px-4">
-      <Card className="w-full max-w-sm border-[#2d1550] bg-[#1a0b2e]">
+    <div className="min-h-screen flex items-center justify-center bg-pdv-fundo px-4">
+      <Card className="w-full max-w-sm border-pdv-borda bg-pdv-painel">
         <CardHeader className="text-center space-y-2">
           <div className="flex justify-center mb-2">
-            <div className="w-12 h-12 rounded-full bg-[#4c1e8c] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-pdv-acento flex items-center justify-center">
               <span className="text-white font-bold text-lg">{brand[0].toUpperCase()}</span>
             </div>
           </div>
           <CardTitle className="text-white text-2xl">{brand}</CardTitle>
-          <CardDescription className="text-[#9d7bc8]">
+          <CardDescription className="text-pdv-suave">
             Entre com suas credenciais para acessar o sistema
           </CardDescription>
         </CardHeader>
@@ -49,7 +49,7 @@ export default function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="bg-[#0f0720] border-[#2d1550] text-white placeholder:text-[#4a3570] focus-visible:ring-[#4c1e8c]"
+                className="bg-pdv-fundo border-pdv-borda text-white placeholder:text-pdv-borda2 focus-visible:ring-pdv-acento"
               />
             </div>
 
@@ -65,7 +65,7 @@ export default function Login() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="bg-[#0f0720] border-[#2d1550] text-white placeholder:text-[#4a3570] focus-visible:ring-[#4c1e8c]"
+                className="bg-pdv-fundo border-pdv-borda text-white placeholder:text-pdv-borda2 focus-visible:ring-pdv-acento"
               />
             </div>
 
@@ -78,7 +78,7 @@ export default function Login() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#4c1e8c] hover:bg-[#5d2aaa] text-white"
+              className="w-full bg-pdv-acento hover:bg-pdv-acento2 text-white"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export default function Login() {
             <button
               type="button"
               onClick={handleForgotPassword}
-              className="w-full text-sm text-[#9d7bc8] hover:text-[#e2d9f3] transition-colors text-center"
+              className="w-full text-sm text-pdv-suave hover:text-[#e2d9f3] transition-colors text-center"
             >
               Esqueci minha senha
             </button>

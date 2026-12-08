@@ -69,42 +69,42 @@ export function SalesHistoryFilters({
   }
 
   return (
-    <div className="rounded-xl bg-[#1a0b2e] border border-[#2d1550] p-4 space-y-4">
+    <div className="rounded-xl bg-pdv-painel border border-pdv-borda p-4 space-y-4">
       {/* Date range */}
       <div className="flex flex-wrap gap-4 items-end">
         <div className="space-y-1">
-          <label className="text-xs text-[#9d7bc8]">De</label>
+          <label className="text-xs text-pdv-suave">De</label>
           <input
             type="date"
             value={toInputValue(from)}
             onChange={(e) => e.target.value && onFromChange(fromInputValue(e.target.value))}
-            className="bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]"
+            className="bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento"
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs text-[#9d7bc8]">Até</label>
+          <label className="text-xs text-pdv-suave">Até</label>
           <input
             type="date"
             value={toInputValue(to)}
             onChange={(e) => e.target.value && onToChange(fromInputValue(e.target.value))}
-            className="bg-[#0f0720] border border-[#2d1550] rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#4c1e8c]"
+            className="bg-pdv-fundo border border-pdv-borda rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-pdv-acento"
           />
         </div>
 
         {/* Payment methods */}
         <div className="space-y-1">
-          <label className="text-xs text-[#9d7bc8]">Pagamento</label>
+          <label className="text-xs text-pdv-suave">Pagamento</label>
           <div className="flex gap-2 flex-wrap">
             {PAYMENT_OPTIONS.map(({ value, label }) => (
               <label
                 key={value}
-                className="flex items-center gap-1.5 cursor-pointer text-sm text-[#9d7bc8] hover:text-white"
+                className="flex items-center gap-1.5 cursor-pointer text-sm text-pdv-suave hover:text-white"
               >
                 <input
                   type="checkbox"
                   checked={paymentMethods.length === 0 || paymentMethods.includes(value)}
                   onChange={() => togglePayment(value)}
-                  className="accent-[#4c1e8c]"
+                  className="accent-pdv-acento"
                 />
                 {label}
               </label>
@@ -114,18 +114,18 @@ export function SalesHistoryFilters({
 
         {/* Status */}
         <div className="space-y-1">
-          <label className="text-xs text-[#9d7bc8]">Status</label>
+          <label className="text-xs text-pdv-suave">Status</label>
           <div className="flex gap-2">
             {STATUS_OPTIONS.map(({ value, label }) => (
               <label
                 key={value}
-                className="flex items-center gap-1.5 cursor-pointer text-sm text-[#9d7bc8] hover:text-white"
+                className="flex items-center gap-1.5 cursor-pointer text-sm text-pdv-suave hover:text-white"
               >
                 <input
                   type="checkbox"
                   checked={statuses.length === 0 || statuses.includes(value)}
                   onChange={() => toggleStatus(value)}
-                  className="accent-[#4c1e8c]"
+                  className="accent-pdv-acento"
                 />
                 {label}
               </label>
@@ -135,22 +135,22 @@ export function SalesHistoryFilters({
 
         {productOptions.length > 0 && (
           <div className="space-y-1">
-            <label className="text-xs text-[#9d7bc8]">Produto</label>
+            <label className="text-xs text-pdv-suave">Produto</label>
             <div className="flex gap-2 flex-wrap">
               {productOptions.map(({ id, name, active }) => (
                 <label
                   key={id}
-                  className="flex items-center gap-1.5 cursor-pointer text-sm text-[#9d7bc8] hover:text-white"
+                  className="flex items-center gap-1.5 cursor-pointer text-sm text-pdv-suave hover:text-white"
                 >
                   <input
                     type="checkbox"
                     checked={productIds.length === 0 || productIds.includes(id)}
                     onChange={() => toggleProduct(id)}
-                    className="accent-[#4c1e8c]"
+                    className="accent-pdv-acento"
                   />
                   {name}
                   {!active && (
-                    <span className="text-[10px] text-[#4a3570] border border-[#2d1550] rounded px-1">
+                    <span className="text-[10px] text-pdv-borda2 border border-pdv-borda rounded px-1">
                       Inativo
                     </span>
                   )}
@@ -162,7 +162,7 @@ export function SalesHistoryFilters({
 
         <button
           onClick={onClearFilters}
-          className="text-xs text-[#9d7bc8] hover:text-white underline transition-colors self-end pb-2"
+          className="text-xs text-pdv-suave hover:text-white underline transition-colors self-end pb-2"
         >
           Limpar filtros
         </button>
@@ -170,21 +170,21 @@ export function SalesHistoryFilters({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between pt-2 border-t border-[#2d1550]">
+        <div className="flex items-center justify-between pt-2 border-t border-pdv-borda">
           <button
             onClick={() => onPageChange(page - 1)}
             disabled={page === 0}
-            className="px-3 py-1.5 text-sm rounded-lg bg-[#2d1550] text-[#9d7bc8] hover:text-white disabled:opacity-40 transition-colors"
+            className="px-3 py-1.5 text-sm rounded-lg bg-pdv-borda text-pdv-suave hover:text-white disabled:opacity-40 transition-colors"
           >
             ← Anterior
           </button>
-          <span className="text-xs text-[#9d7bc8]">
+          <span className="text-xs text-pdv-suave">
             Página {page + 1} de {totalPages}
           </span>
           <button
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages - 1}
-            className="px-3 py-1.5 text-sm rounded-lg bg-[#2d1550] text-[#9d7bc8] hover:text-white disabled:opacity-40 transition-colors"
+            className="px-3 py-1.5 text-sm rounded-lg bg-pdv-borda text-pdv-suave hover:text-white disabled:opacity-40 transition-colors"
           >
             Próxima →
           </button>

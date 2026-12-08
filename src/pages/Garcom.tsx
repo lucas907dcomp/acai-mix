@@ -10,7 +10,6 @@ import { useAuthStore } from '@/stores/authStore'
 import { useGarcomEnabled } from '@/hooks/useFinanceEnabled'
 import { useMesaPedidos } from '@/hooks/useMesaPedidos'
 import {
-  COLUNAS_CARDAPIO,
   CSS_CARDAPIO,
   brl,
   tokensDaCor,
@@ -23,6 +22,7 @@ import {
 import { contasPorMesa, minutosDesde, nomesDasMesas, rotuloMesa, type ContaMesa } from '@/lib/mesas'
 import { descreverItemDelivery } from '@/lib/delivery'
 import { Foto, ItemSheet, Sheet, Stepper } from '@/components/cardapio/Partes'
+import { useCardapio } from '@/hooks/useCardapio'
 
 const PAGAMENTOS = [
   { id: 'pix', nome: 'Pix' },
@@ -53,25 +53,6 @@ function useLoja() {
     },
     enabled: !!locationId,
     staleTime: 10 * 60_000,
-  })
-}
-
-function useCardapio() {
-  const locationId = useAuthStore((s) => s.profile?.location_id)
-  return useQuery<ItemCardapio[]>({
-    queryKey: ['garcom-cardapio', locationId],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('delivery_menu')
-        .select(COLUNAS_CARDAPIO)
-        .eq('location_id', locationId!)
-        .eq('ativo', true)
-        .order('ordem')
-      if (error) throw error
-      return data as unknown as ItemCardapio[]
-    },
-    enabled: !!locationId,
-    staleTime: 5 * 60_000,
   })
 }
 

@@ -22,8 +22,8 @@ export function CashFlow() {
   const isInsufficient = amountReceived !== null && amountReceived < cashPortion
 
   return (
-    <div className="rounded-xl bg-[#1a0b2e] border border-[#2d1550] p-4 space-y-4">
-      <p className="text-sm font-medium text-[#9d7bc8]">
+    <div className="rounded-xl bg-pdv-painel border border-pdv-borda p-4 space-y-4">
+      <p className="text-sm font-medium text-pdv-suave">
         Valor recebido em dinheiro
         {secondMethod !== null && (
           <span className="ml-1 text-xs">
@@ -40,7 +40,7 @@ export function CashFlow() {
             className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
               amountReceived === v
                 ? 'bg-[#10b981]/10 border-[#10b981] text-[#10b981]'
-                : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
             }`}
           >
             {formatCurrency(v)}
@@ -65,8 +65,8 @@ export function CashFlow() {
             if (!isNaN(val) && val >= 0) setAmountReceived(val)
           }}
           placeholder={`Mín. ${formatCurrency(cashPortion)}`}
-          className={`w-full px-3 py-2 rounded-lg bg-[#0f0720] border text-white placeholder-[#4a3570] focus:outline-none focus:ring-2 focus:ring-[#4c1e8c] text-lg ${
-            isInsufficient ? 'border-red-500' : 'border-[#2d1550]'
+          className={`w-full px-3 py-2 rounded-lg bg-pdv-fundo border text-white placeholder-pdv-borda2 focus:outline-none focus:ring-2 focus:ring-pdv-acento text-lg ${
+            isInsufficient ? 'border-red-500' : 'border-pdv-borda'
           }`}
         />
         {isInsufficient && (
@@ -78,7 +78,7 @@ export function CashFlow() {
 
       {change !== null && change >= 0 && (
         <div className="flex items-baseline justify-between">
-          <span className="text-sm text-[#9d7bc8]">Troco</span>
+          <span className="text-sm text-pdv-suave">Troco</span>
           <span className="text-4xl font-bold text-[#10b981]">{formatCurrency(change)}</span>
         </div>
       )}

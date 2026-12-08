@@ -51,7 +51,7 @@ export function ScaleConnectionStatus() {
         <button
           onClick={handleConnect}
           disabled={isConnecting}
-          className="text-xs px-3 py-1.5 rounded-lg bg-[#2d1550] text-[#9d7bc8] hover:bg-[#3d1f6e] hover:text-white disabled:opacity-50 transition-colors font-medium"
+          className="text-xs px-3 py-1.5 rounded-lg bg-pdv-borda text-pdv-suave hover:bg-[#3d1f6e] hover:text-white disabled:opacity-50 transition-colors font-medium"
         >
           {isConnecting ? 'Conectando...' : 'Conectar Balança'}
         </button>
@@ -60,7 +60,7 @@ export function ScaleConnectionStatus() {
       {!isConnected && providerType !== 'manual' && (
         <button
           onClick={openManualDialog}
-          className="text-xs text-[#9d7bc8] hover:text-white underline transition-colors"
+          className="text-xs text-pdv-suave hover:text-white underline transition-colors"
         >
           Digitar manualmente
         </button>
@@ -73,7 +73,7 @@ export function ScaleConnectionStatus() {
       {isConnected && providerType === 'serial' && (
         <button
           onClick={() => setManualOverride(!manualOverride)}
-          className="text-xs text-[#9d7bc8] hover:text-white underline transition-colors"
+          className="text-xs text-pdv-suave hover:text-white underline transition-colors"
         >
           {manualOverride ? 'Voltar para a balança' : 'Digitar valor desta venda'}
         </button>

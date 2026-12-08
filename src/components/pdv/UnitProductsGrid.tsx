@@ -37,12 +37,12 @@ export function UnitProductsGrid() {
   if (isLoading) {
     return (
       <div className="space-y-2">
-        <p className="text-xs font-medium text-[#9d7bc8] uppercase tracking-wider">
+        <p className="text-xs font-medium text-pdv-suave uppercase tracking-wider">
           Produtos avulsos
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-16 rounded-xl bg-[#2d1550]" />
+            <Skeleton key={i} className="h-16 rounded-xl bg-pdv-borda" />
           ))}
         </div>
       </div>
@@ -52,7 +52,7 @@ export function UnitProductsGrid() {
   if (error) {
     return (
       <div className="space-y-2">
-        <p className="text-xs font-medium text-[#9d7bc8] uppercase tracking-wider">
+        <p className="text-xs font-medium text-pdv-suave uppercase tracking-wider">
           Produtos avulsos
         </p>
         <p className="text-xs text-red-400">Erro ao carregar produtos. Tente novamente.</p>
@@ -63,12 +63,12 @@ export function UnitProductsGrid() {
   if (!products || products.length === 0) {
     return (
       <div className="space-y-2">
-        <p className="text-xs font-medium text-[#9d7bc8] uppercase tracking-wider">
+        <p className="text-xs font-medium text-pdv-suave uppercase tracking-wider">
           Produtos avulsos
         </p>
-        <p className="text-xs text-[#4a3570] italic">
+        <p className="text-xs text-pdv-borda2 italic">
           Nenhum produto cadastrado. Configure em{' '}
-          <span className="text-[#9d7bc8]">Configurações</span>.
+          <span className="text-pdv-suave">Configurações</span>.
         </p>
       </div>
     )
@@ -85,7 +85,7 @@ export function UnitProductsGrid() {
       <div className="space-y-2">
         {/* Com abas o título sai: em 1280x720 ele fazia o painel rolar. */}
         {categorias.length === 0 && (
-          <p className="text-xs font-medium text-[#9d7bc8] uppercase tracking-wider">
+          <p className="text-xs font-medium text-pdv-suave uppercase tracking-wider">
             Produtos avulsos
           </p>
         )}
@@ -99,8 +99,8 @@ export function UnitProductsGrid() {
                 className={cn(
                   'h-9 px-1.5 rounded-lg border text-xs font-semibold truncate transition-colors',
                   c === abaAtiva
-                    ? 'bg-[#4c1e8c] border-[#4c1e8c] text-white'
-                    : 'bg-[#0f0720] border-[#2d1550] text-[#9d7bc8] hover:border-[#4c1e8c] hover:text-white'
+                    ? 'bg-pdv-acento border-pdv-acento text-white'
+                    : 'bg-pdv-fundo border-pdv-borda text-pdv-suave hover:border-pdv-acento hover:text-white'
                 )}
               >
                 {c}
@@ -115,7 +115,7 @@ export function UnitProductsGrid() {
               key={product.id}
               onClick={() => handleProductClick(product)}
               className={cn(
-                'flex flex-col items-start gap-1 rounded-xl bg-[#1a0b2e] border border-[#2d1550] px-3 text-left hover:bg-[#2d1550] hover:border-[#4c1e8c] transition-colors min-h-[4rem]',
+                'flex flex-col items-start gap-1 rounded-xl bg-pdv-painel border border-pdv-borda px-3 text-left hover:bg-pdv-borda hover:border-pdv-acento transition-colors min-h-[4rem]',
                 categorias.length > 0 ? 'py-2 justify-center' : 'py-3'
               )}
             >

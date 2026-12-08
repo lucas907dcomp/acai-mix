@@ -23,13 +23,13 @@ export function CombinedOrderEditDialog({ open, order, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) onClose() }}>
-      <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white max-w-sm w-full">
+      <DialogContent className="bg-pdv-painel border-pdv-borda text-white max-w-sm w-full">
         <DialogHeader>
           <DialogTitle className="text-white">Pedido: {order.name}</DialogTitle>
         </DialogHeader>
 
         {order.items.length === 0 ? (
-          <div className="flex items-center justify-center py-8 text-[#4a3570] text-sm">
+          <div className="flex items-center justify-center py-8 text-pdv-borda2 text-sm">
             Nenhum item neste pedido.
           </div>
         ) : (
@@ -37,7 +37,7 @@ export function CombinedOrderEditDialog({ open, order, onClose }: Props) {
             {order.items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#0f0720] border border-[#2d1550]"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-pdv-fundo border border-pdv-borda"
               >
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-white font-medium truncate">
@@ -49,7 +49,7 @@ export function CombinedOrderEditDialog({ open, order, onClose }: Props) {
                 </div>
                 <button
                   onClick={() => removeItem(order.id, item.id)}
-                  className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#9d7bc8] hover:bg-red-900/30 hover:text-red-400 transition-colors"
+                  className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-pdv-suave hover:bg-red-900/30 hover:text-red-400 transition-colors"
                   aria-label="Remover item"
                 >
                   <X className="w-4 h-4" />
@@ -60,8 +60,8 @@ export function CombinedOrderEditDialog({ open, order, onClose }: Props) {
           </div>
         )}
 
-        <div className="flex items-center justify-between py-2 border-t border-[#2d1550]">
-          <span className="text-sm text-[#9d7bc8]">
+        <div className="flex items-center justify-between py-2 border-t border-pdv-borda">
+          <span className="text-sm text-pdv-suave">
             {order.items.length} {order.items.length === 1 ? 'item' : 'itens'}
             {order.paidItems?.length ? ' a pagar' : ''}
           </span>
@@ -72,7 +72,7 @@ export function CombinedOrderEditDialog({ open, order, onClose }: Props) {
 
         <button
           onClick={onClose}
-          className="w-full py-3 rounded-xl border border-[#2d1550] text-[#9d7bc8] text-sm hover:bg-[#2d1550] hover:text-white transition-colors"
+          className="w-full py-3 rounded-xl border border-pdv-borda text-pdv-suave text-sm hover:bg-pdv-borda hover:text-white transition-colors"
         >
           Fechar
         </button>

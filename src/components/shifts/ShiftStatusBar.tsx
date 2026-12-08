@@ -64,21 +64,21 @@ export function ShiftStatusBar() {
 
   return (
     <>
-      <div className="flex items-center justify-between px-4 py-2 bg-[#1a0b2e] border border-[#2d1550] rounded-lg text-sm">
-        <div className="flex items-center gap-2 text-[#9d7bc8]">
+      <div className="flex items-center justify-between px-4 py-2 bg-pdv-painel border border-pdv-borda rounded-lg text-sm">
+        <div className="flex items-center gap-2 text-pdv-suave">
           <Clock className="w-4 h-4" />
           <span>
             Turno {activeShift.shift_number}
             {activeShift.operator_name && ` · ${activeShift.operator_name}`} — aberto às {openedAt}
           </span>
-          <span className="text-[#4a3570]">·</span>
+          <span className="text-pdv-borda2">·</span>
           <span>{elapsed}</span>
         </div>
 
         <div className="flex items-center gap-3">
           {totalsVisible && (
             <>
-              <span className="text-[#9d7bc8] text-xs">
+              <span className="text-pdv-suave text-xs">
                 {activeShift.sale_count} {activeShift.sale_count === 1 ? 'venda' : 'vendas'}
               </span>
               <span className="font-semibold text-[#10b981]">
@@ -101,10 +101,10 @@ export function ShiftStatusBar() {
       </div>
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <DialogContent className="bg-[#0f0720] border-[#2d1550] text-white max-w-sm">
+        <DialogContent className="bg-pdv-fundo border-pdv-borda text-white max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-white">Encerrar turno?</DialogTitle>
-            <DialogDescription className="text-[#9d7bc8]">
+            <DialogDescription className="text-pdv-suave">
               Tem certeza? Isso encerrará o turno atual e registrará os totais finais.
             </DialogDescription>
           </DialogHeader>
@@ -112,7 +112,7 @@ export function ShiftStatusBar() {
             <DialogClose asChild>
               <Button
                 variant="outline"
-                className="border-[#2d1550] text-[#9d7bc8] hover:bg-[#1a0b2e] hover:text-white"
+                className="border-pdv-borda text-pdv-suave hover:bg-pdv-painel hover:text-white"
                 disabled={isClosing}
               >
                 Cancelar

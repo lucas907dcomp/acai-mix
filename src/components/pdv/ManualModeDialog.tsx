@@ -17,10 +17,10 @@ export function ManualModeDialog() {
 
   return (
     <Dialog open={showManualDialog} onOpenChange={(open) => !open && closeManualDialog()}>
-      <DialogContent className="bg-[#1a0b2e] border-[#2d1550] text-white">
+      <DialogContent className="bg-pdv-painel border-pdv-borda text-white">
         <DialogHeader>
           <DialogTitle className="text-white">Ativar Modo Manual</DialogTitle>
-          <DialogDescription className="text-[#9d7bc8]">
+          <DialogDescription className="text-pdv-suave">
             A balança não está conectada ou você optou por digitar o peso manualmente.
             Esta venda será registrada com <strong className="text-[#fcd34d]">peso manual</strong>{' '}
             para fins de auditoria.
@@ -30,13 +30,13 @@ export function ManualModeDialog() {
           <Button
             variant="outline"
             onClick={closeManualDialog}
-            className="border-[#2d1550] text-[#9d7bc8] hover:bg-[#2d1550] hover:text-white"
+            className="border-pdv-borda text-pdv-suave hover:bg-pdv-borda hover:text-white"
           >
             Cancelar
           </Button>
           <Button
             onClick={confirmManual}
-            className="bg-[#4c1e8c] hover:bg-[#5d2aaa] text-white"
+            className="bg-pdv-acento hover:bg-pdv-acento2 text-white"
           >
             Confirmar Modo Manual
           </Button>
