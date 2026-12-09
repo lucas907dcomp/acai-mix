@@ -89,7 +89,7 @@ function ValorDigitado({ aoConfirmar }: { aoConfirmar: (reais: number) => void }
             if (ie.inputType?.startsWith('delete')) setDigitos((d) => d.slice(0, -1))
             else if (/^\d$/.test(ie.data ?? '')) setDigitos((d) => (d.length >= 7 ? d : d + ie.data))
           }}
-          className="min-w-0 flex-1 bg-transparent font-fraunces text-[clamp(40px,4.5vw,64px)] font-extrabold leading-none tabular-nums outline-none focus-visible:underline decoration-[#D6B4FF]/50"
+          className="min-w-0 flex-1 bg-transparent font-fraunces text-[clamp(40px,4.5vw,64px)] font-extrabold leading-none tabular-nums caret-[#D6B4FF] outline-none"
         />
         <button className="shrink-0 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20">{t.ok}</button>
       </div>
@@ -220,8 +220,9 @@ export function CaixaAcai({ mesaAlvo, limparMesa }: { mesaAlvo: string | null; l
   useEffect(() => {
     function aoTeclar(e: KeyboardEvent) {
       const alvo = e.target as HTMLElement
+      if (/input|textarea|select/i.test(alvo.tagName) || document.querySelector('[role="dialog"]')) return
       // Em botão o Enter já clica nele: tratar aqui de novo cobraria duas vezes.
-      if (/input|textarea|select|button/i.test(alvo.tagName) || document.querySelector('[role="dialog"]')) return
+      if (e.key === 'Enter' && alvo.tagName === 'BUTTON') return
       const k = teclas
       if (e.key === 'Enter') {
         e.preventDefault()
@@ -504,7 +505,7 @@ export function CaixaAcai({ mesaAlvo, limparMesa }: { mesaAlvo: string | null; l
 
         {dinheiro !== null && (
           <div className="mt-3 rounded-2xl bg-white/[.05] p-3 text-sm">
-            <p className="text-white/55">{t.recebeu(brl(dinheiro))}</p>
+            <p className="text-white/55">{dividir ? t.recebeuParte(brl(dinheiro)) : t.recebeu}</p>
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5 tabular-nums">
               {getQuickValues(dinheiro).map((v) => (
                 <button
