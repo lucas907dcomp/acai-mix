@@ -15,6 +15,8 @@ describe('situação da mesa', () => {
     expect(pedidoNovo(pedido('1', 1), agora)).toBe(true)
     expect(pedidoNovo(pedido('1', 5), agora)).toBe(false)
     expect(pedidoNovo(pedido('1', 1, { cancelado: true }), agora)).toBe(false)
+    // Açaí lançado pelo caixa não é pedido de cozinha: não pisca como novo.
+    expect(pedidoNovo(pedido('1', 0, { garcom: 'Caixa' }), agora)).toBe(false)
   })
   it('cor muda com o tempo desde o último pedido', () => {
     expect(sit(pedido('2', 5))).toEqual({ tipo: 'ok', min: 5 })

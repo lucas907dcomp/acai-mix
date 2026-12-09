@@ -21,7 +21,7 @@ import {
 import type { SaleWithProduct } from '@/types'
 import type { PendingSale } from '@/providers/sync/DexieDatabase'
 
-async function fetchShiftSales(shiftId: string): Promise<SaleWithProduct[]> {
+export async function fetchShiftSales(shiftId: string): Promise<SaleWithProduct[]> {
   const { data, error } = await supabase
     .from('sales')
     .select('*, products(name, product_type)')

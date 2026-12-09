@@ -22,7 +22,8 @@ import { useGarcomEnabled } from '@/hooks/useFinanceEnabled'
 
 export default function POS() {
   useScale()
-  usePdvKeyboard()
+  const lanchonete = useGarcomEnabled()
+  usePdvKeyboard(!lanchonete)
   const profile = useAuthStore((s) => s.profile)
   const activeShift = useShiftStore((s) => s.activeShift)
   const isShiftLoading = useShiftStore((s) => s.isLoading)
@@ -32,7 +33,6 @@ export default function POS() {
   const paymentMethod = useSaleStore((s) => s.paymentMethod)
   const isManualMode = useScaleStore((s) => s.providerType === 'manual')
   const activeOrderId = useCombinedOrderStore((s) => s.activeOrderId)
-  const lanchonete = useGarcomEnabled()
 
   useEffect(() => {
     if (profile?.location_id && !activeShift) {

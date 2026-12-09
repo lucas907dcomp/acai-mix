@@ -67,9 +67,13 @@ export function comandaDoPedido(p: PedidoMesa, loja: string): Conta {
 export const minutosDesde = (iso: string, agora = Date.now()) =>
   Math.max(0, Math.round((agora - new Date(iso).getTime()) / 60_000))
 
-/** Pedido que acabou de chegar: ainda não imprimiu ou tem menos de `novoMin` minutos. */
+/** Lançado pelo caixa (açaí, avulso): entra na conta, mas não é pedido de cozinha. */
+export const DO_CAIXA = 'Caixa'
+export const daCozinha = (p: PedidoMesa) => p.garcom !== DO_CAIXA
+
+/** Pedido de cozinha que acabou de chegar: ainda não imprimiu ou tem menos de `novoMin` minutos. */
 export const pedidoNovo = (p: PedidoMesa, agora = Date.now(), novoMin = 2) =>
-  !p.cancelado && (!p.impresso || minutosDesde(p.created_at, agora) < novoMin)
+  !p.cancelado && daCozinha(p) && (!p.impresso || minutosDesde(p.created_at, agora) < novoMin)
 
 export type Situacao = 'novo' | 'ok' | 'atencao' | 'atrasado'
 

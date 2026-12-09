@@ -7,8 +7,7 @@ function formatWeight(grams: number): string {
   return grams + ' g'
 }
 
-/** `grande`: número enorme em Fraunces (caixa da Pepi). */
-export function WeightDisplay({ grande = false }: { grande?: boolean }) {
+export function WeightDisplay() {
   const weight = useScaleStore((s) => s.currentWeightGrams)
   const providerType = useScaleStore((s) => s.providerType)
   const provider = useScaleStore((s) => s.provider)
@@ -31,7 +30,7 @@ export function WeightDisplay({ grande = false }: { grande?: boolean }) {
       aria-label={weight !== null ? `Peso: ${formatWeight(weight)}` : 'Aguardando peso'}
     >
       <span
-        className={`${grande ? 'font-fraunces text-[clamp(64px,6.5vw,112px)] font-extrabold leading-[.85]' : 'text-6xl font-bold'} tabular-nums transition-colors duration-150 ${
+        className={`text-6xl font-bold tabular-nums transition-colors duration-150 ${
           weight && weight > 0 ? 'text-[#10b981]' : 'text-pdv-borda2'
         }`}
       >

@@ -29,7 +29,10 @@ function isModalOpen(): boolean {
   return document.querySelector('[role="dialog"]') !== null
 }
 
-export function usePdvKeyboard() {
+/** `ligado = false`: a tela cuida do próprio teclado (caixa da Pepi). */
+export function usePdvKeyboard(ligado = true) {
+  const ligadoRef = useRef(ligado)
+  useEffect(() => { ligadoRef.current = ligado }, [ligado])
   const { data: pricePerGram } = usePricePerGram()
   const priceRef = useRef(pricePerGram)
 
@@ -41,6 +44,7 @@ export function usePdvKeyboard() {
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      if (!ligadoRef.current) return
       if (isInputFocused()) return
       if (isModalOpen()) return
 

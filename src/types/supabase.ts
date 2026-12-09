@@ -914,6 +914,29 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      fn_lancar_mesa_caixa: {
+        Args: { p_itens: Json; p_mesa: string }
+        Returns: {
+          cancelado: boolean
+          created_at: string
+          fechado_em: string | null
+          garcom: string | null
+          id: string
+          impresso: boolean
+          itens: NonNullable<Json>
+          location_id: string
+          mesa: string
+          numero: number
+          sale_id: string | null
+          total: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "mesa_pedidos"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       fn_pedido_site: {
         Args: {
           p_endereco: string

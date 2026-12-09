@@ -4,20 +4,18 @@
 // ImpressoraDaCozinha) e o delivery. Lanche não se lança aqui: quem lança é o garçom.
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BellRingingIcon, CookingPotIcon, PrinterIcon } from '@phosphor-icons/react'
+import { BellRingingIcon, CookingPotIcon, MopedIcon, PrinterIcon } from '@phosphor-icons/react'
 import { useLocationData } from '@/hooks/useLocationData'
 import { useMesaPedidos } from '@/hooks/useMesaPedidos'
 import { useTableCount } from '@/hooks/useTableCount'
 import { useDeliveryEnabled } from '@/hooks/useFinanceEnabled'
 import { useDelivery } from '@/hooks/useDelivery'
-import { useCombinedOrderStore } from '@/stores/combinedOrderStore'
-import { useSaleStore } from '@/stores/saleStore'
-import { useScaleStore } from '@/stores/scaleStore'
 import { brl } from '@/lib/cardapio'
 import { imprimirComanda } from '@/lib/comanda'
 import { PROXIMO, type PedidoDelivery } from '@/lib/delivery'
 import {
   contasPorMesa,
+  daCozinha,
   minutosDesde,
   nomesDasMesas,
   pedidoNovo,
@@ -26,16 +24,10 @@ import {
   type PedidoMesa,
   type Situacao,
 } from '@/lib/mesas'
-import { estiloTema } from '@/lib/temas'
 import { botaoAvancar } from '@/content/delivery'
-import { caixa, faseDelivery, limitesMesa } from '@/content/caixa'
+import { caixa, limitesMesa } from '@/content/caixa'
 import { ShiftStatusBar } from '@/components/shifts/ShiftStatusBar'
-import { ScaleConnectionStatus } from './ScaleConnectionStatus'
-import { WeightDisplay } from './WeightDisplay'
-import { PriceDisplay } from './PriceDisplay'
-import { PaymentMethodSelector } from './PaymentMethodSelector'
-import { CashFlow } from './CashFlow'
-import { ConfirmSaleButton } from './ConfirmSaleButton'
+import { CaixaAcai } from './CaixaAcai'
 
 /** Relógio de 30 s: o "há X min" e a cor das mesas andam sozinhos. */
 function useAgora() {
@@ -49,43 +41,6 @@ function useAgora() {
 
 const rotulo = 'text-[11px] uppercase tracking-[.2em]'
 
-function Acai() {
-  const isManualMode = useScaleStore((s) => s.providerType === 'manual')
-  const paymentMethod = useSaleStore((s) => s.paymentMethod)
-  // Aqui não há pedido conjunto: o açaí é sempre venda direta.
-  useEffect(() => {
-    useCombinedOrderStore.getState().activateOrder(null)
-  }, [])
-
-  return (
-    <aside
-      style={estiloTema('acai')}
-      className="relative flex min-h-0 flex-col overflow-y-auto overflow-x-hidden border-r border-white/[.06] bg-gradient-to-b from-pdv-painel via-pdv-fundo to-[#07030f] p-6 text-white [scrollbar-width:thin]"
-    >
-      <div aria-hidden className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-pdv-acento2/40 blur-[100px]" />
-      <div aria-hidden className="pointer-events-none absolute right-0 top-16 h-48 w-48 rounded-full bg-[#FF5FA2]/10 blur-[80px]" />
-      <p className="relative font-fraunces text-4xl font-extrabold leading-none">
-        {caixa.acaiLinha1}
-        <br />
-        <span className="italic text-[#D6B4FF]">{caixa.acaiLinha2}</span>
-      </p>
-      <div className="relative mt-4">
-        <ScaleConnectionStatus />
-      </div>
-      <div className="relative mt-auto flex flex-col gap-3 pt-6">
-        <WeightDisplay grande />
-        {!isManualMode && <PriceDisplay />}
-        {/* Coluna estreita: as 4 formas em 2×2 (o seletor sozinho usa 4 lado a lado). */}
-        <div className="[&_[role=group]]:grid-cols-2">
-          <PaymentMethodSelector />
-        </div>
-        {paymentMethod === 'cash' && <CashFlow />}
-        <ConfirmSaleButton />
-      </div>
-    </aside>
-  )
-}
-
 const corMesa: Record<Situacao, { cartao: string; texto: string }> = {
   novo: { cartao: 'border-pdv-destaque/60 bg-pdv-destaque/[.10] pulsa', texto: 'text-pdv-destaque font-semibold' },
   ok: { cartao: 'border-white/10 bg-white/[.04]', texto: 'text-white/50' },
@@ -93,37 +48,56 @@ const corMesa: Record<Situacao, { cartao: string; texto: string }> = {
   atrasado: { cartao: 'border-[#FF8A7A]/50 bg-[#FF8A7A]/[.09]', texto: 'text-[#FF8A7A] font-semibold' },
 }
 
-function Mesas({ pedidos, agora }: { pedidos: PedidoMesa[]; agora: number }) {
+function Mesas({ pedidos, agora, alvo, escolher }: { pedidos: PedidoMesa[]; agora: number; alvo: string | null; escolher: (m: string | null) => void }) {
   const qtd = useTableCount() ?? 0
   const contas = useMemo(() => [...contasPorMesa(pedidos).values()], [pedidos])
   const ocupadas = new Set(contas.map((c) => c.mesa))
   const livres = nomesDasMesas(qtd).filter((m) => m !== 'Balcão' && !ocupadas.has(m))
+  // Tocar na mesa escolhe para onde vai o açaí; tocar de novo volta para o balcão.
+  const tocar = (m: string) => escolher(m === alvo ? null : m)
+  const escolhida = 'outline outline-2 outline-offset-2 outline-[#D6B4FF] bg-[#D6B4FF]/[.12]'
 
   return (
     <section>
       <div className="flex items-baseline gap-3">
         <h2 className="font-fraunces text-2xl font-extrabold">{caixa.salao}</h2>
         <span className="text-sm text-white/40">{caixa.mesasOcupadas(contas.length, qtd)}</span>
+        <span className="ml-auto text-xs text-[#D6B4FF]/80">{caixa.dicaTocar}</span>
       </div>
       <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2.5">
         {contas.map((c) => {
           const s = situacaoMesa(c, agora, limitesMesa)
           return (
-            <Link
+            <button
               key={c.mesa}
-              to="/mesas"
-              className={`rounded-2xl border p-3.5 transition-colors hover:border-white/30 ${corMesa[s.tipo].cartao}`}
+              onClick={() => tocar(c.mesa)}
+              aria-pressed={c.mesa === alvo}
+              className={`rounded-2xl border p-3.5 text-left transition-colors hover:border-white/30 ${corMesa[s.tipo].cartao} ${c.mesa === alvo ? escolhida : ''}`}
             >
               <p className="font-fraunces text-2xl font-extrabold leading-none">{rotuloMesa(c.mesa)}</p>
               <p className="mt-2 text-lg font-semibold tabular-nums">{brl(c.total)}</p>
               <p className={`text-xs ${corMesa[s.tipo].texto}`}>{s.tipo === 'novo' ? caixa.pedidoNovo : caixa.ha(s.min)}</p>
-            </Link>
+            </button>
           )
         })}
         {livres.length > 0 && (
-          <div className="flex flex-col justify-center rounded-2xl border border-dashed border-white/10 p-3.5 text-white/40">
+          <div className="rounded-2xl border border-dashed border-white/10 p-3 text-white/40">
             <p className="text-xs">{caixa.livres(livres.length)}</p>
-            <p className="mt-1 text-sm tabular-nums text-white/55">{livres.join(' · ')}</p>
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {livres.map((m) => (
+                <button
+                  key={m}
+                  onClick={() => tocar(m)}
+                  aria-pressed={m === alvo}
+                  aria-label={rotuloMesa(m)}
+                  className={`h-7 min-w-7 rounded-lg px-1.5 text-sm tabular-nums transition-colors ${
+                    m === alvo ? 'bg-[#D6B4FF] font-bold text-[#150726]' : 'bg-white/[.05] text-white/60 hover:bg-white/15 hover:text-white'
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         {!contas.length && !livres.length && <p className="text-sm text-white/40">{caixa.semMesa}</p>}
@@ -190,55 +164,48 @@ function Coluna({ titulo, vazio, destaque, children }: { titulo: string; vazio: 
   )
 }
 
-const ordemFase = Object.keys(faseDelivery)
-
+/** No caixa só o delivery que pede ação (novo, com Aceitar); o resto é uma linha que abre a tela Delivery. */
 function Delivery({ pedidos, ocupado, avancar, agora }: { pedidos: PedidoDelivery[]; ocupado: boolean; avancar: (p: PedidoDelivery) => void; agora: number }) {
-  const abertos = pedidos
-    .filter((p) => p.status in faseDelivery)
-    .sort((a, b) => ordemFase.indexOf(a.status) - ordemFase.indexOf(b.status) || a.numero - b.numero)
+  const novos = pedidos.filter((p) => p.status === 'novo').sort((a, b) => a.numero - b.numero)
+  const conta = (s: PedidoDelivery['status']) => pedidos.filter((p) => p.status === s).length
+  const resto = [
+    [conta('preparo'), caixa.emPreparo],
+    [conta('aguardando'), caixa.esperando],
+    [conta('saiu'), caixa.naRua],
+  ].filter(([n]) => n) as [number, string][]
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <p className={`flex items-center ${rotulo} text-white/45`}>
+      <p className={`flex items-center gap-2 ${rotulo} text-white/45`}>
+        <MopedIcon weight="light" className="h-3.5 w-3.5" />
         {caixa.delivery}
         <span className="ml-auto text-emerald-300/80">● {caixa.whatsapp}</span>
       </p>
-      {!abertos.length && (
-        <p className="rounded-[1.4rem] border border-dashed border-white/10 p-4 text-sm text-white/35">{caixa.semDelivery}</p>
-      )}
-      {abertos.map((p) => {
-        const novo = p.status === 'novo'
-        return (
-          <article
-            key={p.id}
-            className={`rounded-[1.4rem] border p-4 ${
-              novo ? 'border-pdv-destaque/40 bg-pdv-destaque/[.06]' : p.status === 'saiu' ? 'border-white/10 opacity-60' : 'border-white/10 bg-white/[.03]'
-            }`}
-          >
-            <div className="flex justify-between gap-2 text-sm">
-              <b className="truncate">
-                #{p.numero} {p.cliente_nome}
-              </b>
-              <span className="shrink-0 text-white/40">{caixa.ha(minutosDesde(p.created_at, agora))}</span>
-            </div>
-            <p className="mt-1 font-fraunces text-2xl font-extrabold tabular-nums">{brl(Number(p.total))}</p>
-            <p className="text-xs text-white/50">
-              {p.pagamento} · {faseDelivery[p.status]}
-            </p>
-            {PROXIMO[p.status] && (
-              <button
-                onClick={() => avancar(p)}
-                disabled={ocupado}
-                className={`mt-3 w-full rounded-full py-2.5 text-sm font-bold transition-colors disabled:opacity-50 ${
-                  novo ? 'bg-pdv-destaque text-black hover:brightness-110' : 'border border-white/15 text-white/75 hover:border-white/40 hover:text-white'
-                }`}
-              >
-                {botaoAvancar[p.status]}
-              </button>
-            )}
-          </article>
-        )
-      })}
+      {novos.map((p) => (
+        <article key={p.id} className="rounded-[1.4rem] border border-pdv-destaque/40 bg-pdv-destaque/[.06] p-4">
+          <div className="flex justify-between gap-2 text-sm">
+            <b className="truncate">
+              #{p.numero} {p.cliente_nome}
+            </b>
+            <span className="shrink-0 text-white/40">{caixa.ha(minutosDesde(p.created_at, agora))}</span>
+          </div>
+          <p className="mt-1 font-fraunces text-2xl font-extrabold tabular-nums">{brl(Number(p.total))}</p>
+          <p className="text-xs text-white/50">{p.pagamento}</p>
+          {PROXIMO[p.status] && (
+            <button
+              onClick={() => avancar(p)}
+              disabled={ocupado}
+              className="mt-3 w-full rounded-full bg-pdv-destaque py-2.5 text-sm font-bold text-black transition-colors hover:brightness-110 disabled:opacity-50"
+            >
+              {botaoAvancar[p.status]}
+            </button>
+          )}
+        </article>
+      ))}
+      <Link to="/delivery" className="rounded-[1.4rem] border border-white/10 p-4 text-sm text-white/60 transition-colors hover:border-white/25 hover:text-white">
+        {resto.length ? resto.map(([n, txt]) => `${n} ${txt}`).join(' · ') : novos.length ? caixa.semOutros : caixa.semDelivery}
+        <span className="block text-xs text-white/40">{caixa.abrirDelivery}</span>
+      </Link>
     </div>
   )
 }
@@ -252,14 +219,15 @@ export function PdvLanchonete() {
   const nome = loja?.brand_name ?? loja?.name ?? ''
   const [primeira, ...resto] = nome.split(' ')
 
-  const vivos = pedidos.filter((p) => !p.cancelado).sort((a, b) => b.created_at.localeCompare(a.created_at))
+  const [alvo, setAlvo] = useState<string | null>(null)
+  const vivos = pedidos.filter((p) => !p.cancelado && daCozinha(p)).sort((a, b) => b.created_at.localeCompare(a.created_at))
   const chegou = vivos.filter((p) => pedidoNovo(p, agora))
   const naCozinha = vivos.filter((p) => !pedidoNovo(p, agora))
   const novos = chegou.length + (comDelivery ? delivery.pedidos.filter((p) => p.status === 'novo').length : 0)
 
   return (
     <div className="grid h-full min-h-0 flex-1 grid-cols-1 font-sora text-white lg:grid-cols-[minmax(340px,1fr)_2fr]">
-      <Acai />
+      <CaixaAcai mesaAlvo={alvo} limparMesa={() => setAlvo(null)} />
 
       <main className="relative flex min-h-0 flex-col gap-5 overflow-y-auto overflow-x-hidden bg-pdv-fundo p-6 [scrollbar-width:thin]">
         <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-pdv-acento/35 blur-[120px]" />
@@ -281,7 +249,7 @@ export function PdvLanchonete() {
         </header>
 
         <div className="relative">
-          <Mesas pedidos={pedidos} agora={agora} />
+          <Mesas pedidos={pedidos} agora={agora} alvo={alvo} escolher={setAlvo} />
         </div>
 
         <div className={`relative grid gap-4 md:grid-cols-2 ${comDelivery ? 'xl:grid-cols-3' : ''}`}>
