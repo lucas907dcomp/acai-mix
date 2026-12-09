@@ -75,7 +75,10 @@ function Acai() {
       <div className="relative mt-auto flex flex-col gap-3 pt-6">
         <WeightDisplay grande />
         {!isManualMode && <PriceDisplay />}
-        <PaymentMethodSelector />
+        {/* Coluna estreita: as 4 formas em 2×2 (o seletor sozinho usa 4 lado a lado). */}
+        <div className="[&_[role=group]]:grid-cols-2">
+          <PaymentMethodSelector />
+        </div>
         {paymentMethod === 'cash' && <CashFlow />}
         <ConfirmSaleButton />
       </div>
@@ -262,7 +265,7 @@ export function PdvLanchonete() {
         <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-pdv-acento/35 blur-[120px]" />
         <div aria-hidden className="pointer-events-none absolute bottom-0 right-40 h-72 w-72 rounded-full bg-pdv-destaque/[.07] blur-[100px]" />
 
-        <header className="relative flex flex-wrap items-center gap-4">
+        <header className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
           {loja?.logo_url && <img src={loja.logo_url} alt="" className="h-14 w-14 rounded-full bg-white object-contain p-1" />}
           <p className="font-fraunces text-3xl font-extrabold leading-none">
             {primeira} <span className="italic text-pdv-destaque">{resto.join(' ')}</span>
@@ -272,7 +275,7 @@ export function PdvLanchonete() {
               <BellRingingIcon weight="light" className="h-4 w-4" /> {caixa.novos(novos)}
             </span>
           )}
-          <div className="ml-auto min-w-0">
+          <div className="ml-auto min-w-0 [&>div]:gap-4">
             <ShiftStatusBar />
           </div>
         </header>
