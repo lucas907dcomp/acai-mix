@@ -1,20 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Bike, Copy, MessageCircle, Phone, Printer, X } from 'lucide-react'
 import { toast } from 'sonner'
-import { supabase } from '@/lib/supabase'
-import { useAuthStore } from '@/stores/authStore'
 import { useDeliveryEnabled } from '@/hooks/useFinanceEnabled'
-import { useLocationData } from '@/hooks/useLocationData'
-import { imprimirConta } from '@/lib/imprimirConta'
-import {
-  PROXIMO,
-  contaDoDelivery,
-  descreverItemDelivery,
-  type PedidoDelivery,
-  type StatusDelivery,
-} from '@/lib/delivery'
+import { useDelivery } from '@/hooks/useDelivery'
+import { PROXIMO, descreverItemDelivery, type PedidoDelivery } from '@/lib/delivery'
 import { botaoAvancar, colunas, textos } from '@/content/delivery'
 import { SimularCliente } from '@/components/delivery/SimularCliente'
 
@@ -22,99 +12,12 @@ const fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' 
 const hora = (iso: string) =>
   new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
-/** Bip curto sem arquivo de áudio. O navegador só toca depois do 1º clique na página. */
-function bip() {
-  try {
-    const ctx = new AudioContext()
-    for (const [inicio, freq] of [[0, 880], [0.25, 1175]] as const) {
-      const osc = ctx.createOscillator()
-      osc.frequency.value = freq
-      osc.connect(ctx.destination)
-      osc.start(ctx.currentTime + inicio)
-      osc.stop(ctx.currentTime + inicio + 0.18)
-    }
-  } catch {
-    /* sem áudio: o toast ainda avisa */
-  }
-}
-
-function usePedidos(locationId: string | undefined) {
-  const qc = useQueryClient()
-  const chave = ['delivery-orders', locationId]
-
-  useEffect(() => {
-    if (!locationId) return
-    const canal = supabase
-      .channel(`delivery-${locationId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'delivery_orders', filter: `location_id=eq.${locationId}` },
-        (msg) => {
-          if (msg.eventType === 'INSERT') {
-            bip()
-            toast.success(textos.novoPedido((msg.new as PedidoDelivery).numero))
-          }
-          qc.invalidateQueries({ queryKey: ['delivery-orders', locationId] })
-        }
-      )
-      .subscribe()
-    return () => {
-      supabase.removeChannel(canal)
-    }
-  }, [locationId, qc])
-
-  return useQuery<PedidoDelivery[]>({
-    queryKey: chave,
-    queryFn: async () => {
-      const desde = new Date(Date.now() - 24 * 3600_000).toISOString()
-      const { data, error } = await supabase
-        .from('delivery_orders')
-        .select('id, numero, cliente_nome, cliente_telefone, endereco, itens, total, pagamento, troco_para, observacao, status, created_at')
-        .eq('location_id', locationId!)
-        .or(`created_at.gte.${desde},status.in.(novo,preparo,aguardando,saiu)`)
-        .order('numero', { ascending: true })
-      if (error) throw error
-      return data as unknown as PedidoDelivery[]
-    },
-    enabled: !!locationId,
-    // Rede de segurança se o realtime cair.
-    refetchInterval: 30_000,
-  })
-}
-
 export default function Delivery() {
-  const locationId = useAuthStore((s) => s.profile?.location_id)
   const ligado = useDeliveryEnabled()
-  const { data: loja } = useLocationData()
-  const { data: pedidos = [], isLoading } = usePedidos(locationId)
-  const qc = useQueryClient()
+  const { pedidos, isLoading, ocupado, avancar, imprimir, cancelar } = useDelivery()
   const [simulando, setSimulando] = useState(false)
 
-  const mudar = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: StatusDelivery }) => {
-      const { error } = await supabase.from('delivery_orders').update({ status }).eq('id', id)
-      if (error) throw error
-      // Aviso no WhatsApp do cliente; falhar aqui não desfaz a mudança de fase.
-      supabase.functions.invoke('delivery-agente', { body: { avisar: id } }).catch(() => {})
-    },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['delivery-orders', locationId] }),
-    onError: () => toast.error('Não consegui atualizar o pedido. Confira a internet.'),
-  })
-
   if (ligado === false) return <Navigate to="/pos" replace />
-
-  const nomeLoja = loja?.brand_name ?? loja?.name ?? ''
-  const imprimir = (p: PedidoDelivery) =>
-    imprimirConta(contaDoDelivery(p, nomeLoja)).catch(() =>
-      toast.error('Impressora não respondeu. Ligada e pareada?')
-    )
-
-  function avancar(p: PedidoDelivery) {
-    const proximo = PROXIMO[p.status]
-    if (!proximo) return
-    mudar.mutate({ id: p.id, status: proximo })
-    if (p.status === 'novo') imprimir(p)
-  }
 
   const finalizados = pedidos.filter((p) => p.status === 'entregue' || p.status === 'cancelado')
 
@@ -152,10 +55,10 @@ export default function Delivery() {
                   <CartaoPedido
                     key={p.id}
                     pedido={p}
-                    ocupado={mudar.isPending}
+                    ocupado={ocupado}
                     onAvancar={() => avancar(p)}
                     onImprimir={() => imprimir(p)}
-                    onCancelar={() => mudar.mutate({ id: p.id, status: 'cancelado' })}
+                    onCancelar={() => cancelar(p)}
                   />
                 ))}
               </section>

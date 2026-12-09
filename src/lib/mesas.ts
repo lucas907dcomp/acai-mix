@@ -66,3 +66,23 @@ export function comandaDoPedido(p: PedidoMesa, loja: string): Conta {
 
 export const minutosDesde = (iso: string, agora = Date.now()) =>
   Math.max(0, Math.round((agora - new Date(iso).getTime()) / 60_000))
+
+/** Pedido que acabou de chegar: ainda não imprimiu ou tem menos de `novoMin` minutos. */
+export const pedidoNovo = (p: PedidoMesa, agora = Date.now(), novoMin = 2) =>
+  !p.cancelado && (!p.impresso || minutosDesde(p.created_at, agora) < novoMin)
+
+export type Situacao = 'novo' | 'ok' | 'atencao' | 'atrasado'
+
+/** Situação da mesa pelo último pedido: chegou agora, ou há quanto tempo (a cor muda com o atraso). */
+export function situacaoMesa(
+  c: ContaMesa,
+  agora = Date.now(),
+  limites = { atencao: 10, atrasado: 20 }
+): { tipo: Situacao; min: number } {
+  const vivos = c.pedidos.filter((p) => !p.cancelado)
+  if (!vivos.length) return { tipo: 'ok', min: 0 }
+  const ultimo = vivos.reduce((a, p) => (p.created_at > a ? p.created_at : a), vivos[0].created_at)
+  const min = minutosDesde(ultimo, agora)
+  if (vivos.some((p) => pedidoNovo(p, agora))) return { tipo: 'novo', min }
+  return { tipo: min >= limites.atrasado ? 'atrasado' : min >= limites.atencao ? 'atencao' : 'ok', min }
+}

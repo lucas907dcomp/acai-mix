@@ -4,6 +4,10 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        fraunces: ['Fraunces', 'serif'],
+        sora: ['Sora', 'sans-serif'],
+      },
       colors: {
         pdv: {
           fundo: 'rgb(var(--pdv-fundo) / <alpha-value>)',

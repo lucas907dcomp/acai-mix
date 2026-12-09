@@ -59,11 +59,10 @@ export default function POS() {
     return <ShiftOpenScreen />
   }
 
-  // Lanchonete com açaí: lanches e balança na mesma tela, um pedido só.
+  // Loja com garçom: açaí, salão e delivery numa tela só (o turno vai no topo dela).
   if (lanchonete) {
     return (
-      <div className="h-full flex flex-col p-4 gap-4 min-h-0">
-        <ShiftStatusBar />
+      <div className="h-full flex min-h-0">
         <PdvLanchonete />
         <ManualModeDialog />
       </div>
