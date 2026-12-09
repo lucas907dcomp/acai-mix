@@ -88,9 +88,19 @@ export function AppLayout() {
   const extras = [...(garcomEnabled ? [MESAS_LINK] : []), ...(deliveryEnabled ? [DELIVERY_LINK] : [])]
   const comDelivery = comFinanceiro.flatMap((l) => (l.to === '/pos' ? [l, ...extras] : [l]))
   // Só em loja com locations.employee_consumption_hidden.
-  const links = consumptionHidden
-    ? comDelivery.filter((l) => l.to !== '/employee-consumption')
-    : comDelivery
+  // Loja com garçom (Pepi): menu enxuto, só o que o caixa usa no dia. Configurações vai no rodapé.
+  const podeConfigurar = profile?.role === 'owner' || profile?.role === 'admin'
+  const links = garcomEnabled
+    ? [
+        STAFF_LINKS[0],
+        MESAS_LINK,
+        ...(deliveryEnabled ? [DELIVERY_LINK] : []),
+        // Histórico é tela de admin (a rota barra o staff).
+        ...(podeConfigurar ? [{ to: '/sales-history', label: 'Histórico', icon: History }] : []),
+      ]
+    : consumptionHidden
+      ? comDelivery.filter((l) => l.to !== '/employee-consumption')
+      : comDelivery
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -142,6 +152,27 @@ export function AppLayout() {
         {navItems}
       </nav>
 
+      {garcomEnabled ? (
+        <div className="flex items-center gap-1 px-4 py-4 border-t border-pdv-borda text-pdv-suave">
+          <div className="flex-1 min-w-0 px-2">
+            <OfflineIndicator />
+          </div>
+          {podeConfigurar && (
+            <NavLink
+              to="/admin/settings"
+              onClick={() => setMobileOpen(false)}
+              title="Configurações"
+              aria-label="Configurações"
+              className={({ isActive }) => cn('p-2 rounded-lg transition-colors hover:text-white hover:bg-pdv-borda', isActive && 'text-white bg-pdv-borda')}
+            >
+              <Settings className="w-4 h-4" />
+            </NavLink>
+          )}
+          <button onClick={handleLogout} title="Sair" aria-label="Sair" className="p-2 rounded-lg transition-colors hover:text-red-400 hover:bg-red-950/20">
+            <LogOut className="w-4 h-4" />
+          </button>
+        </div>
+      ) : (
       <div className="px-4 py-4 border-t border-pdv-borda">
         <div className="px-3 py-2 mb-2">
           <p className="text-sm text-white font-medium truncate">
@@ -160,6 +191,7 @@ export function AppLayout() {
           Sair
         </button>
       </div>
+      )}
     </div>
   )
 
