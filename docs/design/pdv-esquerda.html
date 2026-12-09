@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa Pepi · coluna do açaí (2 caminhos)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,800&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { font-family: 'Sora', sans-serif; background: #140608; color: #fff; -webkit-font-smoothing: antialiased; }
+  .fr { font-family: 'Fraunces', serif; }
+  .num { font-variant-numeric: tabular-nums; }
+  .op { display: none; } .op.on { display: grid; }
+  @keyframes pulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(242,163,27,.55) } 70% { box-shadow: 0 0 0 10px rgba(242,163,27,0) } }
+  .pulsa { animation: pulsa 1.8s cubic-bezier(.32,.72,0,1) infinite; }
+  .mola { transition: all .35s cubic-bezier(.32,.72,0,1); }
+  .rolar { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a1f2a transparent; }
+  .folha { transform: translateY(100%); opacity: 0; pointer-events: none; }
+  .folha.on { transform: none; opacity: 1; pointer-events: auto; }
+  #seletor button.on { background: #fff; color: #140608; }
+  .mesa.alvo { outline: 2px solid #D6B4FF; outline-offset: 2px; background: rgba(214,180,255,.12); }
+  .toast { transform: translate(-50%, 20px); opacity: 0; } .toast.on { transform: translate(-50%, 0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- seletor A / B -->
+<div id="seletor" class="fixed bottom-3 left-[60%] -translate-x-1/2 z-50 flex items-center gap-1 rounded-full bg-black/70 p-1.5 ring-1 ring-white/15 backdrop-blur-xl text-sm">
+  <button data-op="a" class="mola rounded-full px-4 py-1.5 font-semibold on">A · Escolhe no fim</button>
+  <button data-op="b" class="mola rounded-full px-4 py-1.5 font-semibold">B · Toca na mesa primeiro</button>
+</div>
+
+<div class="h-screen flex">
+  <!-- menu lateral de verdade, só para a proporção ficar a da tela dele -->
+  <nav class="w-64 shrink-0 border-r border-white/[.06] bg-[#230a0d] p-5 text-sm text-[#DEB68C]/80 space-y-4">
+    <div class="flex items-center gap-3 text-white font-semibold"><img src="https://acai-mix.vercel.app/lojas/pepi/logo.png" class="h-11 w-11 rounded-full bg-white p-0.5 object-contain" alt="">Pepi Burguer</div>
+    <p class="rounded-lg bg-[#961623] px-3 py-2 text-white">Caixa (PDV)</p><p class="px-3">Mesas (garçom)</p><p class="px-3">Delivery</p><p class="px-3">Histórico</p>
+  </nav>
+
+  <div class="flex-1 min-w-0 relative">
+
+    <!-- =========================== A · ESCOLHE NO FIM =========================== -->
+    <div id="a" class="op on h-full grid-cols-[minmax(360px,1fr)_2fr]">
+      <aside class="relative overflow-hidden bg-gradient-to-b from-[#1F0A36] via-[#150726] to-[#0B0414] border-r border-white/[.06] flex flex-col p-5 pb-4 min-h-0">
+        <div class="pointer-events-none absolute -left-24 bottom-24 h-80 w-80 rounded-full bg-[#8B3DFF]/25 blur-[100px]"></div>
+        <div class="relative flex items-center justify-between">
+          <p class="fr text-[28px] font-extrabold leading-none">Rei do <span class="italic text-[#D6B4FF]">Açaí</span></p>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="flex items-center gap-1.5 text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>balança</span>
+            <button class="rounded-full border border-white/10 px-2.5 py-1 text-white/55 hover:text-white">digitar valor</button>
+          </div>
+        </div>
+
+        <!-- peso -->
+        <div class="relative mt-5">
+          <p class="fr num text-[96px] font-extrabold leading-[.8]">412<span class="text-3xl text-white/40"> g</span></p>
+          <div class="mt-3 flex items-end justify-between">
+            <p class="text-sm text-white/45 num">R$ 59,99 o quilo</p>
+            <p class="fr num text-4xl font-extrabold text-[#D6B4FF]">R$ 24,72</p>
+          </div>
+          <div class="mt-3 flex gap-2 text-xs">
+            <button class="mola flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-white/70 hover:border-[#D6B4FF]/60"><i class="ph-light ph-ice-cream text-base"></i>+ casquinha R$ 3,00</button>
+            <button class="mola flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-white/70 hover:border-white/30"><i class="ph-light ph-arrows-clockwise text-base"></i>pesar de novo</button>
+          </div>
+        </div>
+
+        <!-- avulsos -->
+        <div class="relative mt-5">
+          <p class="text-xs text-white/45">Junto com o açaí</p>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-[13px]">
+            <button class="avulso mola rounded-full bg-white/[.06] px-3 py-1.5 hover:bg-white/[.12]" data-n="Água" data-p="3">Água <b class="num text-white/60">3,00</b></button>
+            <button class="avulso mola rounded-full bg-white/[.06] px-3 py-1.5 hover:bg-white/[.12]" data-n="Coca lata" data-p="6">Coca lata <b class="num text-white/60">6,00</b></button>
+            <button class="avulso mola rounded-full bg-white/[.06] px-3 py-1.5 hover:bg-white/[.12]" data-n="Picolé" data-p="5">Picolé <b class="num text-white/60">5,00</b></button>
+            <button class="avulso mola rounded-full bg-white/[.06] px-3 py-1.5 hover:bg-white/[.12]" data-n="Leite ninho" data-p="4">Leite ninho <b class="num text-white/60">4,00</b></button>
+          </div>
+        </div>
+
+        <!-- venda atual -->
+        <ul id="a-itens" class="relative mt-4 rolar min-h-0 flex-1 space-y-1 text-sm">
+          <li class="flex justify-between"><span>Açaí 412 g</span><span class="num">24,72</span></li>
+        </ul>
+
+        <!-- ações -->
+        <div class="relative mt-3 grid grid-cols-[1fr_auto] gap-2">
+          <button id="a-cobrar" class="mola flex items-center justify-between rounded-full bg-[#D6B4FF] pl-6 pr-2 py-2 text-lg font-bold text-[#150726] active:scale-[.98]">
+            <span>Cobrar <span class="num a-total">R$ 24,72</span></span><span class="grid h-10 w-10 place-items-center rounded-full bg-[#150726] text-[#D6B4FF]"><i class="ph-bold ph-check"></i></span>
+          </button>
+          <button id="a-mesa" class="mola rounded-full border border-[#D6B4FF]/50 px-5 font-semibold text-[#D6B4FF] hover:bg-[#D6B4FF]/10"><i class="ph-light ph-fork-knife"></i> Na mesa</button>
+        </div>
+
+        <!-- últimas vendas -->
+        <div class="relative mt-3 border-t border-white/[.07] pt-2.5 text-xs">
+          <div class="flex justify-between text-white/45"><span>Últimas vendas</span><button class="hover:text-white">ver todas (23)</button></div>
+          <ul class="mt-1.5 space-y-1 text-white/70 num">
+            <li class="flex justify-between"><span>21:42 · Pix</span><span>24,72</span></li>
+            <li class="flex justify-between"><span>21:38 · Dinheiro</span><span>18,00</span></li>
+            <li class="flex justify-between"><span>21:31 · Mesa 7 · Pix</span><span>55,00</span></li>
+          </ul>
+        </div>
+
+        <!-- folha: pagamento -->
+        <div id="a-pagar" class="folha mola absolute inset-x-0 bottom-0 z-10 rounded-t-[2rem] border-t border-white/10 bg-[#1a0a2c] p-5 shadow-[0_-30px_60px_rgba(0,0,0,.5)]">
+          <div class="flex items-center justify-between"><p class="fr text-2xl font-extrabold">Como vai pagar?</p><button class="fechar text-white/50 hover:text-white"><i class="ph-light ph-x text-xl"></i></button></div>
+          <p class="fr num mt-1 text-4xl font-extrabold text-[#D6B4FF] a-total">R$ 24,72</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button class="forma mola rounded-2xl border border-[#D6B4FF]/60 bg-[#D6B4FF]/15 py-4 font-semibold"><i class="ph-light ph-qr-code text-2xl block"></i>Pix</button>
+            <button class="forma mola rounded-2xl border border-white/10 py-4 text-white/75"><i class="ph-light ph-credit-card text-2xl block"></i>Crédito</button>
+            <button class="forma mola rounded-2xl border border-white/10 py-4 text-white/75"><i class="ph-light ph-bank text-2xl block"></i>Débito</button>
+            <button class="forma mola rounded-2xl border border-white/10 py-4 text-white/75" data-din><i class="ph-light ph-money text-2xl block"></i>Dinheiro</button>
+          </div>
+          <div id="a-troco" class="hidden mt-3 rounded-2xl bg-white/[.05] p-3 text-sm">
+            <p class="text-white/55">Recebeu</p>
+            <div class="mt-1.5 flex gap-1.5 num"><button class="rounded-full bg-white/10 px-3 py-1">25</button><button class="rounded-full bg-white/10 px-3 py-1">30</button><button class="rounded-full bg-white/10 px-3 py-1">50</button><button class="rounded-full bg-white/10 px-3 py-1">100</button></div>
+            <p class="mt-2">Troco <b class="num text-emerald-300">R$ 5,28</b></p>
+          </div>
+          <button class="mt-2 text-xs text-white/50 hover:text-white">Dividir em duas formas</button>
+          <button class="fechar confirmar mola mt-3 w-full rounded-full bg-[#D6B4FF] py-3.5 text-lg font-bold text-[#150726]">Confirmar venda</button>
+        </div>
+
+        <!-- folha: mesa -->
+        <div id="a-mesas" class="folha mola absolute inset-x-0 bottom-0 z-10 rounded-t-[2rem] border-t border-white/10 bg-[#1a0a2c] p-5 shadow-[0_-30px_60px_rgba(0,0,0,.5)]">
+          <div class="flex items-center justify-between"><p class="fr text-2xl font-extrabold">Em qual mesa?</p><button class="fechar text-white/50 hover:text-white"><i class="ph-light ph-x text-xl"></i></button></div>
+          <p class="mt-1 text-sm text-white/50">Entra na conta da mesa. O garçom cobra junto no celular.</p>
+          <div class="mt-4 grid grid-cols-4 gap-2 num" id="a-grade"></div>
+        </div>
+      </aside>
+
+      <!-- lado da Pepi (igual nos dois caminhos) -->
+      <main class="pepi relative overflow-hidden p-5 flex flex-col gap-4 min-h-0"></main>
+    </div>
+
+    <!-- =========================== B · TOCA NA MESA PRIMEIRO =========================== -->
+    <div id="b" class="op h-full grid-cols-[minmax(360px,1fr)_2fr]">
+      <aside class="relative overflow-hidden bg-gradient-to-b from-[#1F0A36] via-[#150726] to-[#0B0414] border-r border-white/[.06] flex flex-col p-5 pb-4 min-h-0">
+        <div class="pointer-events-none absolute -left-24 bottom-24 h-80 w-80 rounded-full bg-[#8B3DFF]/25 blur-[100px]"></div>
+        <div class="relative flex items-center justify-between">
+          <p class="fr text-[28px] font-extrabold leading-none">Rei do <span class="italic text-[#D6B4FF]">Açaí</span></p>
+          <span class="flex items-center gap-1.5 text-xs text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>balança</span>
+        </div>
+
+        <!-- destino -->
+        <div class="relative mt-4 flex items-center gap-2 rounded-2xl bg-white/[.05] p-1.5 text-sm">
+          <span class="pl-2 text-white/45">Para</span>
+          <button id="b-balcao" class="mola rounded-xl bg-white px-4 py-2 font-semibold text-[#150726]">Balcão</button>
+          <span id="b-mesa" class="hidden mola items-center gap-2 rounded-xl bg-[#D6B4FF] px-4 py-2 font-semibold text-[#150726]"><span id="b-mesa-nome">Mesa 4</span><button id="b-limpa"><i class="ph-bold ph-x"></i></button></span>
+          <span id="b-dica" class="text-xs text-white/40">ou toque numa mesa →</span>
+        </div>
+
+        <div class="relative mt-4">
+          <p class="fr num text-[96px] font-extrabold leading-[.8]">412<span class="text-3xl text-white/40"> g</span></p>
+          <div class="mt-3 flex items-end justify-between">
+            <p class="text-sm text-white/45 num">R$ 59,99 o quilo</p>
+            <p class="fr num text-4xl font-extrabold text-[#D6B4FF]">R$ 24,72</p>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5 text-[13px]">
+            <button class="mola rounded-full border border-white/10 px-3 py-1.5 text-white/70"><i class="ph-light ph-ice-cream"></i> casquinha 3,00</button>
+            <button class="mola rounded-full bg-white/[.06] px-3 py-1.5">Água <b class="num text-white/60">3,00</b></button>
+            <button class="mola rounded-full bg-white/[.06] px-3 py-1.5">Coca lata <b class="num text-white/60">6,00</b></button>
+            <button class="mola rounded-full bg-white/[.06] px-3 py-1.5">Picolé <b class="num text-white/60">5,00</b></button>
+            <button class="mola rounded-full border border-white/10 px-3 py-1.5 text-white/55">digitar valor</button>
+          </div>
+        </div>
+
+        <div class="flex-1"></div>
+
+        <!-- últimas vendas: uma linha, abre a lista inteira -->
+        <button class="relative mb-3 flex items-center justify-between rounded-xl bg-white/[.04] px-3 py-2 text-xs text-white/55 hover:text-white">
+          <span>Última venda <b class="num text-white/80">21:42 · Pix · 24,72</b></span><span>ver todas (23)</span>
+        </button>
+
+        <!-- pagamento só no balcão -->
+        <div id="b-formas" class="relative grid grid-cols-4 gap-1.5 text-xs">
+          <button class="mola rounded-xl border border-[#D6B4FF]/60 bg-[#D6B4FF]/15 py-2.5"><i class="ph-light ph-qr-code text-xl block"></i>Pix</button>
+          <button class="mola rounded-xl border border-white/10 py-2.5 text-white/70"><i class="ph-light ph-credit-card text-xl block"></i>Crédito</button>
+          <button class="mola rounded-xl border border-white/10 py-2.5 text-white/70"><i class="ph-light ph-bank text-xl block"></i>Débito</button>
+          <button class="mola rounded-xl border border-white/10 py-2.5 text-white/70"><i class="ph-light ph-money text-xl block"></i>Dinheiro</button>
+        </div>
+        <button id="b-ok" class="relative mola mt-3 flex items-center justify-between rounded-full bg-[#D6B4FF] pl-6 pr-2 py-2 text-lg font-bold text-[#150726] active:scale-[.98]">
+          <span id="b-ok-txt">Cobrar R$ 24,72</span><span class="grid h-10 w-10 place-items-center rounded-full bg-[#150726] text-[#D6B4FF]"><i class="ph-bold ph-check"></i></span>
+        </button>
+      </aside>
+
+      <main class="pepi relative overflow-hidden p-5 flex flex-col gap-4 min-h-0"></main>
+    </div>
+
+    <div id="toast" class="toast mola fixed bottom-6 left-[60%] z-50 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#140608] shadow-xl"></div>
+  </div>
+</div>
+
+<!-- lado da Pepi: um molde, usado nos dois caminhos -->
+<template id="lado-pepi">
+  <div class="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#7A0B14]/35 blur-[120px]"></div>
+  <header class="relative flex items-center gap-3">
+    <img src="https://acai-mix.vercel.app/lojas/pepi/logo.png" class="h-11 w-11 rounded-full bg-white object-contain p-0.5" alt="">
+    <p class="fr text-2xl font-extrabold leading-none">Pepi Burguer</p>
+    <span class="flex items-center gap-1.5 rounded-full border border-[#F2A31B]/40 bg-[#F2A31B]/10 px-3 py-1 text-xs font-semibold text-[#F2A31B]"><i class="ph-light ph-bell-ringing"></i> 2 novos</span>
+    <div class="ml-auto flex items-center gap-4 rounded-full border border-white/10 bg-white/[.03] px-4 py-1.5 text-xs text-white/55">
+      <span>Turno 2 · desde 19:32</span><span class="num">23 vendas <b class="text-emerald-300">R$ 1.284,50</b></span><button class="text-[#FF8A7A]">Encerrar</button>
+    </div>
+  </header>
+
+  <section class="relative">
+    <div class="flex items-baseline gap-3"><h2 class="fr text-xl font-extrabold">Salão</h2><span class="text-sm text-white/40">4 de 10 mesas</span><span class="dica-b hidden ml-auto text-xs text-[#D6B4FF]">toque na mesa para lançar o açaí nela</span></div>
+    <div class="mt-2.5 grid grid-cols-5 gap-2 num">
+      <button class="mesa mola text-left rounded-2xl border border-[#F2A31B]/60 bg-[#F2A31B]/10 p-3 pulsa" data-m="4"><p class="fr text-xl font-extrabold leading-none">Mesa 4</p><p class="mt-1.5 font-semibold valor">R$ 80,00</p><p class="text-xs font-semibold text-[#F2A31B]">pedido novo</p></button>
+      <button class="mesa mola text-left rounded-2xl border border-[#FF8A7A]/50 bg-[#FF8A7A]/[.09] p-3" data-m="2"><p class="fr text-xl font-extrabold leading-none">Mesa 2</p><p class="mt-1.5 font-semibold valor">R$ 81,00</p><p class="text-xs font-semibold text-[#FF8A7A]">há 24 min</p></button>
+      <button class="mesa mola text-left rounded-2xl border border-orange-400/40 bg-orange-400/[.07] p-3" data-m="7"><p class="fr text-xl font-extrabold leading-none">Mesa 7</p><p class="mt-1.5 font-semibold valor">R$ 55,00</p><p class="text-xs font-semibold text-orange-300">há 12 min</p></button>
+      <button class="mesa mola text-left rounded-2xl border border-white/10 bg-white/[.04] p-3" data-m="9"><p class="fr text-xl font-extrabold leading-none">Mesa 9</p><p class="mt-1.5 font-semibold valor">R$ 23,00</p><p class="text-xs text-white/50">há 4 min</p></button>
+      <div class="rounded-2xl border border-dashed border-white/10 p-3 text-white/40"><p class="text-xs">6 livres</p><p class="mt-1 text-sm text-white/55">1 · 3 · 5 · 6 · 8 · 10</p></div>
+    </div>
+  </section>
+
+  <div class="relative grid flex-1 min-h-0 grid-cols-[1fr_1fr_.9fr] gap-3">
+    <div class="flex flex-col gap-2.5 min-h-0">
+      <p class="flex items-center gap-2 text-xs text-[#F2A31B]"><span class="h-1.5 w-1.5 rounded-full bg-[#F2A31B] pulsa"></span>Chegou</p>
+      <article class="rounded-[1.3rem] border border-[#F2A31B]/40 bg-gradient-to-b from-[#F2A31B]/[.12] to-transparent p-3.5">
+        <div class="flex items-baseline justify-between"><span class="fr text-xl font-extrabold">Mesa 4</span><span class="text-xs text-white/45">agora</span></div>
+        <ul class="mt-2 space-y-1 text-sm"><li><b class="text-[#F2A31B]">2</b> Pepi Salada 180g <span class="text-white/45">· cheddar</span></li><li><b class="text-[#F2A31B]">1</b> Pepinho 90g <span class="text-white/45">· sem cebola</span></li></ul>
+        <p class="mt-2 flex items-center gap-1.5 text-xs text-emerald-300"><i class="ph-light ph-printer"></i> impresso</p>
+      </article>
+    </div>
+    <div class="flex flex-col gap-2.5 min-h-0 rolar">
+      <p class="flex items-center gap-2 text-xs text-white/45"><i class="ph-light ph-cooking-pot"></i>Na cozinha</p>
+      <article class="rounded-[1.3rem] border border-white/10 bg-white/[.04] p-3.5"><div class="flex items-baseline justify-between"><span class="fr text-xl font-extrabold">Mesa 7</span><span class="text-xs text-white/45">há 12 min</span></div><p class="mt-1.5 text-sm text-white/80">1 Pepi BBQ 180g · 1 Pepi Bacon 90g</p></article>
+      <article class="rounded-[1.3rem] border border-white/10 bg-white/[.04] p-3.5"><div class="flex items-baseline justify-between"><span class="fr text-xl font-extrabold">Mesa 2</span><span class="text-xs font-semibold text-[#FF8A7A]">há 24 min</span></div><p class="mt-1.5 text-sm text-white/80">3 Pepi Caipira 180g</p></article>
+    </div>
+    <!-- delivery enxuto: só o que pede ação; o resto é um link -->
+    <div class="flex flex-col gap-2.5 min-h-0">
+      <p class="flex items-center gap-2 text-xs text-white/45"><i class="ph-light ph-moped"></i>Delivery</p>
+      <article class="rounded-[1.3rem] border border-[#F2A31B]/40 bg-[#F2A31B]/[.06] p-3.5">
+        <div class="flex justify-between text-sm"><b>#208 Marina</b><span class="text-white/40">2 min</span></div>
+        <p class="fr num mt-0.5 text-xl font-extrabold">R$ 64,00</p>
+        <p class="text-xs text-emerald-300">Pix pago · entrega</p>
+        <button class="mola mt-2.5 w-full rounded-full bg-[#F2A31B] py-2 text-sm font-bold text-black">Aceitar e imprimir</button>
+      </article>
+      <a class="rounded-[1.3rem] border border-white/10 p-3.5 text-sm text-white/60 hover:border-white/25">2 em preparo · 1 na rua<br><span class="text-xs text-white/40">abrir Delivery para endereço, fases e cancelar</span></a>
+    </div>
+  </div>
+</template>
+
+<script>
+  // lado da Pepi nos dois caminhos
+  document.querySelectorAll('.pepi').forEach(m => m.append(document.getElementById('lado-pepi').content.cloneNode(true)))
+
+  const toast = t => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el.t); el.t = setTimeout(() => el.classList.remove('on'), 2200) }
+  const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',')
+
+  // seletor
+  const bts = document.querySelectorAll('#seletor button')
+  bts.forEach(b => b.onclick = () => {
+    bts.forEach(x => x.classList.toggle('on', x === b))
+    document.querySelectorAll('.op').forEach(s => s.classList.toggle('on', s.id === b.dataset.op))
+  })
+  if (location.hash === '#b') bts[1].click()
+
+  // ---- A
+  let total = 24.72
+  const itens = document.getElementById('a-itens')
+  document.querySelectorAll('#a .avulso').forEach(b => b.onclick = () => {
+    total += +b.dataset.p
+    itens.insertAdjacentHTML('beforeend', `<li class="flex justify-between"><span>1 ${b.dataset.n}</span><span class="num">${(+b.dataset.p).toFixed(2).replace('.', ',')}</span></li>`)
+    document.querySelectorAll('.a-total').forEach(e => e.textContent = brl(total))
+  })
+  const folha = id => document.getElementById(id).classList.add('on')
+  document.getElementById('a-cobrar').onclick = () => folha('a-pagar')
+  document.getElementById('a-mesa').onclick = () => folha('a-mesas')
+  document.querySelectorAll('#a .fechar').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#a .folha').forEach(f => f.classList.remove('on'))
+    if (b.classList.contains('confirmar')) toast(`Venda de ${brl(total)} confirmada`)
+  })
+  document.querySelectorAll('#a .forma').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#a .forma').forEach(x => x.className = x.className.replace('border-[#D6B4FF]/60 bg-[#D6B4FF]/15', 'border-white/10'))
+    b.className = b.className.replace('border-white/10', 'border-[#D6B4FF]/60 bg-[#D6B4FF]/15')
+    document.getElementById('a-troco').classList.toggle('hidden', !b.hasAttribute('data-din'))
+  })
+  const grade = document.getElementById('a-grade')
+  const ocupadas = { 2: 'R$ 81', 4: 'R$ 80', 7: 'R$ 55', 9: 'R$ 23' }
+  for (let i = 1; i <= 10; i++) grade.insertAdjacentHTML('beforeend',
+    `<button data-m="${i}" class="mola rounded-2xl border ${ocupadas[i] ? 'border-[#D6B4FF]/40 bg-[#D6B4FF]/10' : 'border-white/10'} py-3"><p class="fr text-xl font-extrabold">${i}</p><p class="text-[11px] text-white/45">${ocupadas[i] ?? 'livre'}</p></button>`)
+  grade.insertAdjacentHTML('beforeend', `<button data-m="Balcão" class="col-span-2 rounded-2xl border border-white/10 py-3 text-sm">Balcão (viagem)</button>`)
+  grade.querySelectorAll('button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#a .folha').forEach(f => f.classList.remove('on'))
+    toast(`Açaí ${brl(total)} lançado na ${isNaN(b.dataset.m) ? b.dataset.m : 'Mesa ' + b.dataset.m}`)
+  })
+
+  // ---- B
+  const B = document.getElementById('b')
+  B.querySelector('.dica-b').classList.remove('hidden')
+  const okTxt = document.getElementById('b-ok-txt'), formas = document.getElementById('b-formas')
+  function destino(m) {
+    B.querySelectorAll('.mesa').forEach(x => x.classList.toggle('alvo', x.dataset.m === m))
+    document.getElementById('b-balcao').className = m ? 'mola rounded-xl px-4 py-2 font-semibold text-white/55' : 'mola rounded-xl bg-white px-4 py-2 font-semibold text-[#150726]'
+    const chip = document.getElementById('b-mesa'); chip.classList.toggle('hidden', !m); chip.classList.toggle('flex', !!m)
+    document.getElementById('b-mesa-nome').textContent = 'Mesa ' + m
+    document.getElementById('b-dica').classList.toggle('hidden', !!m)
+    formas.classList.toggle('hidden', !!m)
+    okTxt.textContent = m ? `Lançar na Mesa ${m}` : 'Cobrar R$ 24,72'
+    B.dataset.m = m || ''
+  }
+  B.querySelectorAll('.mesa').forEach(x => x.onclick = () => destino(x.dataset.m))
+  document.getElementById('b-balcao').onclick = () => destino(null)
+  document.getElementById('b-limpa').onclick = e => { e.stopPropagation(); destino(null) }
+  document.getElementById('b-ok').onclick = () => { toast(B.dataset.m ? `Açaí R$ 24,72 lançado na Mesa ${B.dataset.m}` : 'Venda de R$ 24,72 confirmada'); destino(null) }
+</script>
+</body>
+</html>
