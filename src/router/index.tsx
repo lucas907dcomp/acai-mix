@@ -64,6 +64,10 @@ export const router = createBrowserRouter([
             element: <ProtectedRoute requiredRole="owner" />,
             children: [
               {
+                path: '/ao-vivo',
+                lazy: () => import('@/pages/AoVivo').then((m) => ({ Component: m.default })),
+              },
+              {
                 path: '/overview',
                 lazy: () => import('@/pages/OwnerOverview').then((m) => ({ Component: m.default })),
               },

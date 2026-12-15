@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { BarChart2, Bike, Boxes, History, LayoutGrid, LogOut, Menu, Package, Settings, ShoppingCart, UtensilsCrossed, X } from 'lucide-react'
+import { Activity, BarChart2, Bike, Boxes, History, LayoutGrid, LogOut, Menu, Package, Settings, ShoppingCart, UtensilsCrossed, X } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/stores/authStore'
 import { useShiftStore } from '@/stores/shiftStore'
@@ -24,9 +24,11 @@ const ADMIN_LINKS = [
 
 // EPIC-11 / Story 11.4 — owner ganha "Visão Geral" além dos links de admin
 // (opera como admin na loja ativa, mais a visão consolidada multi-loja).
+// Dono não usa o Caixa (tela do PC da loja, quebra no celular): vê as vendas em /ao-vivo.
 const OWNER_LINKS = [
   { to: '/overview', label: 'Visão Geral', icon: LayoutGrid },
-  ...ADMIN_LINKS,
+  { to: '/ao-vivo', label: 'Vendas ao vivo', icon: Activity },
+  ...ADMIN_LINKS.filter((l) => l.to !== '/pos'),
 ]
 
 // Só em loja com locations.finance_enabled.
